@@ -146,7 +146,7 @@ export function Lightbox({
         <img
           src={item.src}
           alt={item.alt}
-          className="max-h-full max-w-full w-auto h-auto object-contain"
+          className="archive-viewer-artwork"
           style={{ aspectRatio: item.ratio }}
         />
         <figcaption className="flex items-center gap-3 shrink-0">

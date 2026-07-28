@@ -176,7 +176,7 @@ export function ArchiveFocus({
               playsInline
               preload="metadata"
               aria-label={item.title}
-              className="max-h-full max-w-full w-auto h-auto object-contain"
+              className="archive-viewer-artwork"
             />
           ) : (
             <img
@@ -184,7 +184,7 @@ export function ArchiveFocus({
               alt={item.title}
               width={item.width}
               height={item.height}
-              className="max-h-full max-w-full w-auto h-auto object-contain"
+              className="archive-viewer-artwork"
             />
           )}
         </figure>
