@@ -1,0 +1,1145 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   VISUAL TOKENS
+   ========================================================================== */
+
+@theme {
+  /* Typography — font family tokens.
+     The inner var() is injected by next/font (see src/lib/fonts.ts). */
+  --font-display: var(--font-instrument-serif), "Georgia", serif;
+  --font-sans: var(--font-manrope), "Helvetica Neue", "Arial", sans-serif;
+
+  /* Type scale — every font-size in the site resolves to one of these.
+
+     --text-project-title is capped at 2.25rem (36px) rather than 2.5rem
+     because the longest title word, "carousels", measures 4.356em in Manrope;
+     at weight 500 with -0.02em tracking that is ~161px at 36px and ~178px at
+     40px. The panel's text column resolves to 157-173px between roughly
+     1600-1780px viewport, so a 40px cap would overflow the column there. */
+  --text-display: clamp(4.5rem, 17vw, 18rem);
+  --text-project-title: clamp(1.5rem, 2.5vw, 2.25rem);
+  --text-section-title: clamp(1.5rem, 2vw, 1.875rem);
+  --text-body-large: clamp(1.5rem, 2.8vw, 2.25rem);
+  --text-nav: 0.875rem;
+  --text-body: 0.875rem;
+  --text-body-sm: 0.75rem;
+  --text-label: 0.75rem;
+  --text-metadata: 0.6875rem;
+  --text-micro: 0.625rem;
+
+  /* Line heights.
+
+     --leading-display is derived from Instrument Serif Italic's real metrics,
+     read from the font binary (unitsPerEm 1000):
+       hhea ascent            =  0.990em
+       hhea descent           = -0.310em   (content box = 1.300em, lineGap 0)
+       deepest glyph in use   = -0.215em   (the "j" of "ranjan")
+       tallest glyph in use   =  0.743em   (the "l"/"h")
+
+     For a single line, the space below the baseline inside the block box is
+     (line-height / 2) - 0.34em. Solving (LH/2) - 0.34 >= 0.215 gives a hard
+     minimum of LH = 1.11, but that leaves only 0.005em of clearance (~0.4px at
+     the mobile 72px size) which antialiasing can eat. LH = 1.18 gives 0.035em
+     of real clearance — about 2.5px at 72px and 10px at 288px — while staying
+     tight enough to read as display type. Ascender headroom is 0.93em against
+     0.743em of ink, so nothing clips at the top either.
+
+     This font's hhea ascent (0.990em) sits well above its actual lowercase ink
+     (0.743em), so some optical space above the wordmark is inherent to the
+     face. It is metric space, not padding. */
+  --leading-display: 1.18;
+  --leading-tight-display: 1.15;
+  --leading-body: 1.6;
+  --leading-snug: 1.35;
+
+  /* Weights — restrained two-step hierarchy.
+       500 (medium)  hero statement, project titles, section titles, primary nav
+       400 (regular) descriptions, metadata, footer, utility labels, small links
+       600           reserved for rare emphasis; 700-900 are never used. */
+  --font-weight-body: 400;
+  --font-weight-medium: 500;
+  --font-weight-emphasis: 600;
+
+  /* Color system */
+  --color-bg: #f8f7f4;
+  --color-bg-card: #ffffff;
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #6b6b6b;
+  --color-text-muted: #999999;
+  --color-accent: #2b5cff;
+  --color-accent-hover: #1a45d4;
+  --color-grid-line: rgba(0, 0, 0, 0.06);
+  --color-border: rgba(0, 0, 0, 0.08);
+
+  /* Spacing scale */
+  --spacing-grid-gap: 1px;
+  --spacing-section: 0px;
+  --spacing-page-x: 20px;
+  --spacing-page-x-lg: 40px;
+
+  /* ------------------------------------------------------------------
+     HERO VERTICAL RHYTHM
+
+     Every vertical gap in the hero resolves to one of these, so the whole
+     composition can be compressed as ONE system by the viewport-height tiers
+     near the bottom of this file. Defaults are the large-desktop values and
+     are what tall screens keep.
+     ------------------------------------------------------------------ */
+  --hero-wordmark-py: 1.5rem;   /* space above/below the wordmark */
+  --hero-row-pt: 2rem;          /* top of the 3-column content row */
+  --hero-row-pb: 3.5rem;        /* breathing room under 04 Experiments */
+  --hero-col-gap: 1.5rem;       /* between blocks within a hero column */
+  --hero-status-gap: 0.5rem;    /* inside the "currently" block */
+  --hero-folder-w: 11rem;       /* selected-work folder */
+  --hero-folder-h: 8rem;
+
+  /* Grid */
+  --grid-columns: 12;
+  --grid-line-width: 1px;
+
+  /* ------------------------------------------------------------------
+     MOTION SYSTEM
+     Every transition in the site resolves to one of these durations and
+     one of these curves. Nothing defines its own timing inline.
+     ------------------------------------------------------------------ */
+
+  /* Durations */
+  --motion-fast: 180ms;     /* dots, small icon shifts, colour changes */
+  --motion-medium: 240ms;   /* artwork hover, lift, underlines */
+  --motion-slow: 320ms;     /* folder open, larger hover composites */
+  --motion-large: 560ms;    /* carousel travel, lightbox entrance */
+  --motion-reveal: 480ms;   /* scroll reveals — barely noticeable by design */
+  --motion-photo: 520ms;    /* wordmark photo reveal */
+  --motion-page: 380ms;     /* route transitions */
+
+  /* Curves — refined ease-out, no bounce or overshoot */
+  --ease-standard: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out-refined: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Interaction magnitudes — kept deliberately small */
+  --lift-distance: -5px;
+  --lift-scale: 1.02;
+  --art-hover-scale: 1.025;
+  --nudge: 3px;
+  --dot-hover-scale: 1.3;
+  --reveal-distance: 12px;
+}
+
+/* ==========================================================================
+   BASE STYLES
+   ========================================================================== */
+
+html {
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Anchor links (the hero down-arrow, folder, category links) glide rather
+     than jump. Disabled under prefers-reduced-motion further down. */
+  scroll-behavior: smooth;
+
+  /* Hide the scrollbar CHROME only — the page stays a normal scroll container.
+     Overflow is untouched, so the wheel, trackpad, touch, arrow keys, Page
+     Up/Down, Home/End, anchor links and programmatic scrolling all behave
+     exactly as the browser intends. Nothing is hijacked and no custom
+     scrollbar replaces it. */
+  scrollbar-width: none;        /* Firefox */
+  -ms-overflow-style: none;     /* legacy Edge */
+}
+
+/* WebKit / Blink. Applied to the document and to any nested scroll area so the
+   treatment is consistent, again without changing overflow behaviour. */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   TYPOGRAPHY UTILITIES
+
+   Reusable text styles. Components should use these instead of hardcoding
+   font-size / weight / leading. Family, size, weight and leading all resolve
+   from the tokens in @theme above.
+   ========================================================================== */
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-sans,
+.font-body {
+  font-family: var(--font-sans);
+}
+
+/* DISPLAY — the wordmark only. Instrument Serif italic, oversized.
+   line-height is set to fully contain Instrument Serif's ascender and
+   descender so the "j" in "ranjan" is never clipped. */
+.type-display {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--text-display);
+  line-height: var(--leading-display);
+  letter-spacing: -0.02em;
+}
+
+/* PROJECT TITLE — sans, never the display serif. Medium for confidence. */
+.type-project-title {
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--text-project-title);
+  line-height: var(--leading-tight-display);
+  letter-spacing: -0.02em;
+}
+
+/* SECTION TITLE — smaller sans heading, e.g. the "work" label. */
+.type-section-title {
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--text-section-title);
+  line-height: var(--leading-tight-display);
+  letter-spacing: -0.02em;
+}
+
+/* NAV — header and primary links. */
+.type-nav {
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--text-nav);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+/* BODY LARGE — the hero statement. */
+.type-body-large {
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--text-body-large);
+  line-height: var(--leading-snug);
+  letter-spacing: -0.02em;
+}
+
+/* BODY — default interface text. */
+.type-body {
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-snug);
+}
+
+/* BODY SMALL — project descriptions, footer lists. */
+.type-body-sm {
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-body);
+  font-size: var(--text-body-sm);
+  line-height: var(--leading-body);
+}
+
+/* LABEL — utility labels and small links. Regular weight, not medium. */
+.type-label {
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-body);
+  font-size: var(--text-label);
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+/* INDEX — the 01 / 02 / 03 numerals. Tabular so they align in a column. */
+.type-index {
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-body);
+  font-size: var(--text-body);
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+/* METADATA — footer bottom row, status strings. */
+.type-metadata {
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-body);
+  font-size: var(--text-metadata);
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+/* MICRO — the smallest supporting text. */
+.type-micro {
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-body);
+  font-size: var(--text-micro);
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+}
+
+/* Rare emphasis — 600. Avoid 700-900 entirely. */
+.type-emphasis {
+  font-weight: var(--font-weight-emphasis);
+}
+
+/* ==========================================================================
+   GRID LINES — visible editorial grid
+   ========================================================================== */
+
+.editorial-grid-bg {
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      var(--color-grid-line) 0,
+      var(--color-grid-line) var(--grid-line-width),
+      transparent var(--grid-line-width),
+      transparent calc(100% / 12)
+    );
+  background-size: 100% 100%;
+}
+
+/* Horizontal rules for the editorial grid */
+.grid-row-line {
+  border-top: var(--grid-line-width) solid var(--color-grid-line);
+}
+
+/* ==========================================================================
+   HERO VIEWPORT-HEIGHT TIERS
+
+   The wordmark is sized from `17vw` — width only — so a short laptop viewport
+   used to get a full-height wordmark with no compensation, pushing the 01-04
+   category list below the fold. These tiers make the hero height-aware.
+
+   Every tier compresses the SAME system: display size, the gaps above and
+   below the wordmark, the content row's padding, the gap between the role block
+   and the category list, and the folder. It is the one composition being
+   squeezed intelligently, not a second layout.
+
+   Scoped to `min-width: 1024px` on purpose. This is a desktop/laptop viewport
+   HEIGHT problem; phones are tall and narrow and already stack, so they must not
+   be caught by a max-height rule. The tiers are ordered shortest last so the
+   most specific compression wins.
+   ========================================================================== */
+
+/* Desktop baseline for the folder (was lg:w-56 lg:h-40). Declared before the
+   height tiers so those tiers can compress it on shorter viewports. */
+@media (min-width: 1024px) {
+  :root {
+    --hero-folder-w: 14rem;
+    --hero-folder-h: 10rem;
+  }
+}
+
+/* Tall laptops / short desktops — approx 1440x900, 1700x900 */
+@media (min-width: 1024px) and (max-height: 900px) {
+  :root {
+    --text-display: clamp(4rem, 14.5vw, 15rem);
+    --hero-wordmark-py: 1.25rem;
+    --hero-row-pt: 1.5rem;
+    --hero-row-pb: 2.5rem;
+    --hero-col-gap: 1.25rem;
+    --hero-status-gap: 0.4rem;
+    --hero-folder-w: 12rem;
+    --hero-folder-h: 8.5rem;
+  }
+}
+
+/* Common laptops — approx 1366x768, 1280x800, 1440x900, 1700x900.
+   The most-used tier, so the name is kept as large as the height allows rather
+   than compressed to the minimum that merely fits. */
+@media (min-width: 1024px) and (max-height: 820px) {
+  :root {
+    --text-display: clamp(3.75rem, 13.5vw, 13rem);
+    --hero-wordmark-py: 1.1rem;
+    --hero-row-pt: 1.25rem;
+    --hero-row-pb: 2rem;
+    --hero-col-gap: 1rem;
+    --hero-status-gap: 0.35rem;
+    --hero-folder-w: 10.5rem;
+    --hero-folder-h: 7.5rem;
+  }
+}
+
+/* Shorter laptop viewports once browser chrome is subtracted */
+@media (min-width: 1024px) and (max-height: 740px) {
+  :root {
+    --text-display: clamp(3rem, 11vw, 10rem);
+    --hero-wordmark-py: 0.75rem;
+    --hero-row-pt: 1rem;
+    --hero-row-pb: 1.5rem;
+    --hero-col-gap: 0.75rem;
+    --hero-status-gap: 0.3rem;
+    --hero-folder-w: 9rem;
+    --hero-folder-h: 6.5rem;
+  }
+}
+
+/* Very short windows — keeps everything in view rather than cropping it */
+@media (min-width: 1024px) and (max-height: 660px) {
+  :root {
+    --text-display: clamp(2.75rem, 9.5vw, 8rem);
+    --hero-wordmark-py: 0.5rem;
+    --hero-row-pt: 0.75rem;
+    --hero-row-pb: 1.25rem;
+    --hero-col-gap: 0.625rem;
+    --hero-status-gap: 0.25rem;
+    --hero-folder-w: 8rem;
+    --hero-folder-h: 5.75rem;
+  }
+}
+
+/* ==========================================================================
+   SCREEN READER ONLY (accessibility utility)
+   ========================================================================== */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ==========================================================================
+   INTERACTION SYSTEM
+
+   Reusable behaviours built from the motion tokens. Components apply these
+   classes instead of writing their own timings, so every interaction on the
+   site shares one language.
+   ========================================================================== */
+
+/* Base: anything that reacts to pointer or focus. */
+.interactive {
+  transition-property: color, background-color, border-color, opacity, transform;
+  transition-duration: var(--motion-fast);
+  transition-timing-function: var(--ease-standard);
+}
+
+/* --- Links -------------------------------------------------------------- */
+
+/* Blue underline that wipes in from the left. Uses background-size so it
+   never affects layout or line-height. */
+.link-line {
+  background-image: linear-gradient(var(--color-accent), var(--color-accent));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size var(--motion-medium) var(--ease-out-refined),
+              color var(--motion-fast) var(--ease-standard);
+}
+.link-line:hover,
+.link-line:focus-visible,
+.group:hover .link-line {
+  background-size: 100% 1px;
+}
+
+/* Icon inside a link nudges along the reading direction on hover. */
+.link-nudge {
+  transition: transform var(--motion-medium) var(--ease-out-refined);
+}
+.group:hover .link-nudge,
+.link-group:hover .link-nudge {
+  transform: translateX(var(--nudge));
+}
+/* Backward variant, for "prev" controls. */
+.link-nudge-back {
+  transition: transform var(--motion-medium) var(--ease-out-refined);
+}
+.group:hover .link-nudge-back {
+  transform: translateX(calc(var(--nudge) * -1));
+}
+/* Vertical variants, for down-arrows and the back-to-top control. */
+.link-nudge-y,
+.link-nudge-up {
+  transition: transform var(--motion-medium) var(--ease-out-refined);
+}
+.group:hover .link-nudge-y {
+  transform: translateY(var(--nudge));
+}
+.group:hover .link-nudge-up {
+  transform: translateY(calc(var(--nudge) * -1));
+}
+
+/* Label shifts right slightly — used by the numbered category list. */
+.label-shift {
+  transition: transform var(--motion-fast) var(--ease-standard),
+              color var(--motion-fast) var(--ease-standard);
+}
+.group:hover .label-shift {
+  transform: translateX(4px);
+}
+
+/* --- Blue dot system ---------------------------------------------------- */
+
+/* Dots react to their associated element, never animate on their own. */
+.dot-react {
+  transition: transform var(--motion-fast) var(--ease-out-refined),
+              opacity var(--motion-fast) var(--ease-standard);
+  transform-origin: center;
+}
+.group:hover .dot-react,
+.group:focus-visible .dot-react {
+  transform: scale(var(--dot-hover-scale));
+}
+
+/* --- Tools cluster -------------------------------------------------------- */
+
+/* Small personal metadata beside "currently". Idle: muted, desaturated, and
+   very slightly rotated so each mark reads as a small object rather than a
+   row of skill badges. Hover/focus: full colour, a 2px lift, and the name
+   fades in — restrained, no card, no background. */
+.tool-item {
+  --tool-rotate: 0deg;
+  transform: rotate(var(--tool-rotate));
+  transition: transform 200ms var(--ease-out-refined);
+  cursor: default;
+  outline: none;
+}
+.tool-item:hover,
+.tool-item:focus-visible {
+  transform: rotate(var(--tool-rotate)) translateY(-2.5px);
+}
+.tool-item:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.tool-icon {
+  filter: grayscale(0.85) opacity(0.68);
+  transition: filter 220ms var(--ease-standard);
+}
+.tool-item:hover .tool-icon,
+.tool-item:focus-visible .tool-icon {
+  filter: grayscale(0) opacity(1);
+}
+
+.tool-label {
+  opacity: 0;
+  transform: translateY(-2px);
+  transition:
+    opacity 200ms var(--ease-standard),
+    transform 200ms var(--ease-out-refined);
+}
+.tool-item:hover .tool-label,
+.tool-item:focus-visible .tool-label {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- Surfaces ----------------------------------------------------------- */
+
+/* Small physical lift. Used by the folder and carousel covers.
+   Three selectors are needed because the focusable node is sometimes the
+   .lift element itself (the folder) and sometimes an ancestor (a cover link). */
+.lift {
+  transition: transform var(--motion-slow) var(--ease-out-refined);
+  will-change: transform;
+}
+.group:hover .lift,
+.group:focus-within .lift,
+.lift:focus-visible {
+  transform: translateY(var(--lift-distance)) scale(var(--lift-scale));
+}
+
+/* Artwork hover: scale up, and let siblings recede slightly. The recede is
+   driven by the container so only non-hovered pieces dim. */
+.art-item {
+  transition: transform var(--motion-medium) var(--ease-out-refined),
+              opacity var(--motion-medium) var(--ease-standard);
+}
+.art-item:hover,
+.art-item:focus-visible {
+  transform: scale(var(--art-hover-scale));
+  z-index: 2;
+}
+.art-grid:hover .art-item:not(:hover) {
+  opacity: 0.72;
+}
+
+/* --- Selected Work folder ---------------------------------------------- */
+
+/* The folder graphic is untouched; these rules only move its existing layers
+   and drive the sheets that emerge from behind it.
+
+   Shadows are custom properties so hover can strengthen them — the layers set
+   them inline, and inline styles would otherwise win over any class rule. */
+:root {
+  --folder-body-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --folder-flap-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+/* Folder-specific lift, kept separate from the shared .lift so tuning the
+   folder never affects the carousel covers that also use it. */
+.folder-lift {
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.folder-shell:hover .folder-lift,
+.folder-shell:focus-within .folder-lift {
+  transform: translateY(-4px);
+}
+
+.folder-layer-back,
+.folder-layer-tab,
+.folder-layer-body,
+.folder-layer-flap {
+  transition:
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hover/focus: the rear layers rise and separate from the front face, and the
+   shadows deepen slightly — as if the folder is just beginning to open. */
+.folder-shell:hover .folder-layer-tab,
+.folder-shell:focus-within .folder-layer-tab {
+  transform: translateY(-9px);
+}
+.folder-shell:hover .folder-layer-body,
+.folder-shell:focus-within .folder-layer-body {
+  transform: translateY(-6px);
+}
+.folder-shell:hover .folder-layer-flap,
+.folder-shell:focus-within .folder-layer-flap {
+  transform: translateY(-3px);
+}
+.folder-shell:hover {
+  --folder-body-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  --folder-flap-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+}
+
+.folder-lift:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: 0.75rem;
+}
+
+/* --- Selected Work index rows ------------------------------------------- */
+
+/* Each row is one link. Hovering or focusing it shifts the title, lifts the
+   blue number's prominence, scales the visual a touch, and reveals a small
+   "view project" indicator. Magnitudes stay small on purpose — the row itself
+   never scales. */
+
+.sw-title {
+  transition: transform var(--motion-medium) var(--ease-out-refined);
+}
+.group:hover .sw-title,
+.group:focus-visible .sw-title {
+  transform: translateX(4px);
+}
+
+/* The number is already accent blue; hover only firms it up. */
+.sw-number {
+  opacity: 0.72;
+  transition: opacity var(--motion-medium) var(--ease-standard);
+}
+.group:hover .sw-number,
+.group:focus-visible .sw-number {
+  opacity: 1;
+}
+
+/* Visual: 1.02 scale plus an optional pointer-driven offset. The offset is
+   written to --sw-x / --sw-y by the component and is clamped there to <=8px,
+   so the preview stays anchored to the grid. */
+.sw-visual {
+  --sw-x: 0px;
+  --sw-y: 0px;
+  transition: transform var(--motion-medium) var(--ease-out-refined);
+  transform: translate3d(var(--sw-x), var(--sw-y), 0);
+}
+.group:hover .sw-visual,
+.group:focus-visible .sw-visual {
+  transform: translate3d(var(--sw-x), var(--sw-y), 0) scale(1.02);
+}
+
+/* "view project" indicator — hidden until the row is engaged. */
+.sw-view {
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity var(--motion-medium) var(--ease-standard),
+              transform var(--motion-medium) var(--ease-out-refined);
+}
+.group:hover .sw-view,
+.group:focus-visible .sw-view {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Visual Archive: stack view ----------------------------------------- */
+
+/* The deck viewport clips everything inside it. This is the structural reason a
+   scaled or rotated card can never intrude on the sticky category nav above. */
+.arc-stack {
+  contain: paint;
+  touch-action: pan-y;
+}
+.arc-stack:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+/* Cards. Transform and opacity are driven per-card from the component; only the
+   easing lives here so it matches the rest of the site. The artwork is the
+   object: no card background, no radius, no border, no shadow. */
+.arc-card {
+  transform-origin: bottom center;
+  transition:
+    transform var(--motion-medium) var(--ease-out-refined),
+    opacity var(--motion-medium) var(--ease-standard),
+    left var(--motion-medium) var(--ease-out-refined);
+}
+.arc-card:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  z-index: 200;
+}
+
+/* --- Gravity Carousels: project viewer ----------------------------------- */
+
+/* Optional desktop affordance: the cursor hints at the left/right navigation
+   zones over the artwork without any custom cursor graphic. */
+.carousel-viewer {
+  cursor: default;
+}
+@media (hover: hover) and (pointer: fine) {
+  .carousel-viewer {
+    cursor: pointer;
+  }
+}
+
+/* Slide transition: a restrained cross-slide, not a dropdown or a spring.
+   Forward travels from the right, backward from the left; the outgoing frame
+   is unmounted by React's `key` swap, so only the entrance half is animated. */
+.carousel-slide-enter {
+  animation: carousel-slide-in-forward 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.carousel-slide-enter[data-direction="backward"] {
+  animation-name: carousel-slide-in-backward;
+}
+@keyframes carousel-slide-in-forward {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes carousel-slide-in-backward {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Filmstrip: horizontally scrollable, no visible browser scrollbar, but the
+   track remains a real scroll container so keyboard/assistive scrolling and
+   scrollIntoView both keep working. */
+.filmstrip-scroll {
+  scrollbar-width: none;
+}
+.filmstrip-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* --- Visual Archive: category index ------------------------------------- */
+
+/* Rows shift a hair on engagement. No row background, no border. */
+.arc-row {
+  transition:
+    color var(--motion-fast) var(--ease-standard),
+    transform var(--motion-fast) var(--ease-standard);
+}
+.arc-row:hover,
+.arc-row:focus-visible {
+  transform: translateX(3px);
+}
+
+/* Anchored preview. The outgoing frame is replaced rather than animated out —
+   React swaps on `key` — so this is the settle-in half of the cross-fade:
+   the new piece arrives from +10px and fades up. */
+.arc-preview {
+  animation: arc-preview-in var(--motion-medium) var(--ease-out-refined) both;
+}
+@keyframes arc-preview-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --- Visual Archive: focus mode ----------------------------------------- */
+
+/* Focus mode dims the archive rather than replacing it: a translucent charcoal
+   scrim, so the surrounding artwork stays faintly visible underneath and the
+   selected piece reads as lifted out of the stack it came from. */
+.focus-mode {
+  background-color: rgba(14, 14, 14, 0.9);
+  animation: arc-focus-in var(--motion-medium) var(--ease-standard) both;
+}
+@keyframes arc-focus-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.focus-art {
+  animation: arc-art-in var(--motion-medium) var(--ease-out-refined) both;
+}
+@keyframes arc-art-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --- Wordmark photo reveal (easter egg) --------------------------------- */
+
+/* The name itself is the control — no button chrome is added. Hover gives the
+   faintest lean, just enough to suggest the glyphs respond. */
+.wordmark-trigger {
+  cursor: pointer;
+  transition: transform var(--motion-slow) var(--ease-out-refined);
+}
+@media (hover: hover) and (pointer: fine) {
+  .wordmark-trigger:hover {
+    transform: translateX(2px) skewX(-1.2deg);
+  }
+}
+.wordmark-trigger:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 6px;
+}
+
+/* --- Virus mark: "again?" hover hint ------------------------------------ */
+
+/* Absolutely positioned to the LEFT of the mark — the mark itself sits at
+   the right edge of the viewport, so a right-side hint would overflow past
+   it. Never affects layout or reserves space. Hidden by default; only
+   revealed by the fine-pointer hover rule below, or by keyboard focus (so
+   the hint stays reachable without a mouse), never by a touch tap. */
+.virus-hint {
+  position: absolute;
+  right: 100%;
+  bottom: 50%;
+  transform: translate(-0.5rem, 50%);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--motion-fast) var(--ease-standard),
+              transform var(--motion-fast) var(--ease-standard);
+}
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .virus-hint {
+    opacity: 1;
+    transform: translate(-0.75rem, 50%);
+  }
+}
+.group:focus-visible .virus-hint {
+  opacity: 1;
+  transform: translate(-0.75rem, 50%);
+}
+
+/* The photo sits BEHIND the typography (lower z-index than the h1), so the
+   large letters stay dominant and visibly cross in front of it.
+   Absolutely positioned and never mounted with reserved space, so revealing
+   and closing cause no layout shift whatsoever. */
+.reveal-photo {
+  opacity: 0;
+  transform: translateY(24px) scale(0.92) rotate(-3deg);
+  pointer-events: none;
+  transition:
+    opacity var(--motion-photo) var(--ease-out-refined),
+    transform var(--motion-photo) var(--ease-out-refined);
+}
+[data-photo="open"] .reveal-photo {
+  opacity: 1;
+  transform: translateY(0) scale(1) rotate(2deg);
+  pointer-events: auto;
+}
+
+/* Caption follows the photo in slightly. */
+.reveal-caption {
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity var(--motion-medium) var(--ease-out-refined),
+    transform var(--motion-medium) var(--ease-out-refined);
+}
+[data-photo="open"] .reveal-caption {
+  opacity: 1;
+  transform: none;
+  transition-delay: 100ms;
+}
+
+/* --- Virus signature mark ----------------------------------------------- */
+
+/* Small persistent personal mark. Reacts only on interaction: no pulse, no
+   spin, no glow. */
+.virus-mark {
+  transition:
+    transform var(--motion-fast) var(--ease-out-refined),
+    opacity var(--motion-fast) var(--ease-standard);
+}
+.group:hover .virus-mark,
+.group:focus-visible .virus-mark {
+  transform: rotate(8deg) scale(1.05);
+}
+
+/* --- Scroll reveal ------------------------------------------------------ */
+
+/* Server-rendered hidden, flipped to visible by IntersectionObserver.
+   A <noscript> rule in the document head forces these visible when JS is
+   unavailable so content is never permanently hidden.
+
+   Major compositions reveal as ONE unit — the whole Gravity Product block, the
+   whole footer — rather than animating their individual text elements. */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(var(--reveal-distance));
+  transition: opacity var(--motion-reveal) var(--ease-out-refined),
+              transform var(--motion-reveal) var(--ease-out-refined);
+}
+[data-reveal="shown"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Tight stagger, used only inside the Visual Archive where a little more
+   expression is wanted. One observer on the container drives every child; the
+   delays are pure CSS, so there is no per-element JavaScript and no work tied
+   to the scroll event. Capped at 8 steps so a long list never turns into a
+   waterfall, and cleared afterwards so artwork stays completely stable. */
+[data-reveal] .stagger-child {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--motion-reveal) var(--ease-out-refined),
+              transform var(--motion-reveal) var(--ease-out-refined);
+}
+[data-reveal="shown"] .stagger-child {
+  opacity: 1;
+  transform: none;
+}
+[data-reveal="shown"] .stagger-child:nth-child(1) { transition-delay: 0ms; }
+[data-reveal="shown"] .stagger-child:nth-child(2) { transition-delay: 35ms; }
+[data-reveal="shown"] .stagger-child:nth-child(3) { transition-delay: 70ms; }
+[data-reveal="shown"] .stagger-child:nth-child(4) { transition-delay: 105ms; }
+[data-reveal="shown"] .stagger-child:nth-child(5) { transition-delay: 140ms; }
+[data-reveal="shown"] .stagger-child:nth-child(6) { transition-delay: 175ms; }
+[data-reveal="shown"] .stagger-child:nth-child(7) { transition-delay: 210ms; }
+[data-reveal="shown"] .stagger-child:nth-child(n + 8) { transition-delay: 245ms; }
+
+/* --- Page transition ---------------------------------------------------- */
+
+.page-enter {
+  animation: page-in var(--motion-page) var(--ease-out-refined) both;
+}
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* --- Lightbox ----------------------------------------------------------- */
+
+.lightbox-backdrop {
+  animation: lb-fade var(--motion-medium) var(--ease-standard) both;
+}
+.lightbox-figure {
+  animation: lb-rise var(--motion-large) var(--ease-out-refined) both;
+}
+@keyframes lb-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes lb-rise {
+  from { opacity: 0; transform: scale(0.985); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* --- Custom cursor label ----------------------------------------------- */
+
+/* Only shown for major work previews, and only for fine pointers. */
+.cursor-label {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  pointer-events: none;
+  transform: translate3d(-100px, -100px, 0);
+  transition: opacity var(--motion-fast) var(--ease-standard);
+}
+@media (hover: none), (pointer: coarse) {
+  .cursor-label { display: none !important; }
+}
+
+/* ==========================================================================
+   FOCUS & ACCESSIBILITY
+   ========================================================================== */
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Keyboard users get the same affordances as pointer users. */
+.art-item:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   REDUCED MOTION
+
+   Decorative motion is removed entirely. Interactions still communicate
+   state through colour and opacity, so nothing becomes unusable.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Revealed content is simply present. */
+  [data-reveal],
+  [data-reveal="shown"],
+  [data-reveal] .stagger-child,
+  [data-reveal="shown"] .stagger-child {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* No transforms at all — hover still reads via colour/opacity. */
+  .group:hover .lift,
+  .group:focus-within .lift,
+  .lift:focus-visible,
+  .art-item:hover,
+  .art-item:focus-visible,
+  .arc-row:hover,
+  .arc-row:focus-visible,
+  .group:hover .label-shift,
+  .group:hover .link-nudge,
+  .group:hover .link-nudge-back,
+  .group:hover .link-nudge-y,
+  .group:hover .link-nudge-up,
+  .group:hover .dot-react,
+  .group:focus-visible .dot-react,
+  .tool-item:hover,
+  .tool-item:focus-visible,
+  .tool-label,
+  .tool-item:hover .tool-label,
+  .tool-item:focus-visible .tool-label,
+  .group:hover .sw-title,
+  .group:focus-visible .sw-title,
+  .group:hover .sw-view,
+  .group:focus-visible .sw-view,
+  .group:hover .folder-layer-back,
+  .group:hover .folder-layer-tab,
+  .group:hover .folder-layer-body,
+  .group:hover .folder-layer-flap,
+  .group:focus-within .folder-layer-back,
+  .group:focus-within .folder-layer-tab,
+  .group:focus-within .folder-layer-body,
+  .group:focus-within .folder-layer-flap,
+  .folder-shell:hover .folder-lift,
+  .folder-shell:focus-within .folder-lift,
+  .folder-shell:hover .folder-layer-back,
+  .folder-shell:hover .folder-layer-tab,
+  .folder-shell:hover .folder-layer-body,
+  .folder-shell:hover .folder-layer-flap,
+  .folder-shell:focus-within .folder-layer-back,
+  .folder-shell:focus-within .folder-layer-tab,
+  .folder-shell:focus-within .folder-layer-body,
+  .folder-shell:focus-within .folder-layer-flap {
+    transform: none !important;
+  }
+
+  /* Underline appears without wiping. */
+  .link-line:hover,
+  .link-line:focus-visible,
+  .group:hover .link-line {
+    background-size: 100% 1px;
+  }
+
+  /* No pointer-follow and no visual scale; the preview simply sits still. */
+  .sw-visual,
+  .group:hover .sw-visual,
+  .group:focus-visible .sw-visual {
+    --sw-x: 0px !important;
+    --sw-y: 0px !important;
+    transform: none !important;
+  }
+
+  /* The "view project" indicator must not depend on motion to be readable. */
+  .sw-view {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* Archive: the stack keeps working, it just stops tilting, rising and
+     scaling. The component also skips its eased follow, so scrubbing is
+     instant rather than interpolated. Functionality is unchanged. */
+  .arc-card {
+    transform: none !important;
+  }
+
+  /* Photo reveal keeps working — it just fades. No rotation, scale or travel,
+     and the name stops leaning on hover. */
+  .wordmark-trigger:hover {
+    transform: none !important;
+  }
+  .reveal-photo,
+  [data-photo="open"] .reveal-photo,
+  .reveal-caption,
+  [data-photo="open"] .reveal-caption {
+    transform: none !important;
+  }
+  [data-photo="open"] .reveal-caption {
+    transition-delay: 0ms !important;
+  }
+
+  /* Virus mark reacts through colour/opacity only. */
+  .group:hover .virus-mark,
+  .group:focus-visible .virus-mark {
+    transform: none !important;
+  }
+  /* Previews and focus mode keep a plain opacity fade — no translation. */
+  .arc-preview,
+  .focus-art,
+  .carousel-slide-enter {
+    animation: arc-fade-only 0.01ms both;
+  }
+  @keyframes arc-fade-only {
+    from { opacity: 1; transform: none; }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .cursor-label { display: none !important; }
+}
+

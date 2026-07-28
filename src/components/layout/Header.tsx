@@ -1,0 +1,61 @@
+/**
+ * Header
+ *
+ * Extremely minimal utility header.
+ * LEFT: "designer & visual creator"
+ * RIGHT: music control + "view code portfolio </> →"
+ *
+ * The Code Portfolio link is a placeholder route for future connection.
+ * The music control is a second surface onto the same shared AudioProvider
+ * state as the footer player (see HeaderMusicControl) — it is always
+ * rendered, starting in a "play music" state, and never depends on whether
+ * a track happens to be loaded yet.
+ */
+
+import { HeaderMusicControl } from "@/components/audio/HeaderMusicControl";
+
+export function Header() {
+  return (
+    <header className="grid-row-line flex items-center justify-between px-[var(--spacing-page-x)] lg:px-[var(--spacing-page-x-lg)] py-4">
+      <div className="flex items-center gap-2">
+        <span
+          className="inline-block w-2 h-2 rounded-full bg-[var(--color-text-primary)]"
+          aria-hidden="true"
+        />
+        <span className="type-body text-[var(--color-text-secondary)]">
+          designer & visual creator
+        </span>
+      </div>
+
+      <div className="flex items-center gap-5">
+        <HeaderMusicControl />
+
+        <a
+          href="#"
+          className="group flex items-center gap-2 type-nav text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] interactive"
+          aria-label="View Code Portfolio"
+        >
+          <span className="hidden sm:inline link-line">view code portfolio</span>
+          <span className="type-label">&lt;/&gt;</span>
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            className="text-[var(--color-accent)] link-nudge"
+            aria-hidden="true"
+          >
+            <circle cx="8" cy="8" r="7.5" stroke="currentColor" />
+            <path
+              d="M6 5l3 3-3 3"
+              stroke="currentColor"
+              strokeWidth="1.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </a>
+      </div>
+    </header>
+  );
+}
