@@ -6,9 +6,9 @@ import { VirusMark } from "@/components/layout/VirusMark";
 import "@/styles/globals.css";
 
 export const metadata: Metadata = {
-  title: "Nilesh Ranjan — Design Portfolio",
+  title: "Nilesh Ranjan",
   description:
-    "Design portfolio of Nilesh Ranjan — products, brands, and visual experiences.",
+    "Designer & visual creator.",
 };
 
 export default function RootLayout({
