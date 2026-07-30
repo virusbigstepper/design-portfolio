@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import type { Artwork } from "@/data/archive";
 
 /**
@@ -98,7 +99,7 @@ export function Lightbox({
 
   if (!item) return null;
 
-  return (
+  return createPortal(
     <div
       ref={dialogRef}
       role="dialog"
@@ -201,5 +202,5 @@ export function Lightbox({
         </button>
       </div>
     </div>
-  );
+  , document.body);
 }
