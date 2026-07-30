@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import type { ArchiveItem } from "@/data/visualArchive";
 
 /**
@@ -49,7 +50,7 @@ export function ArchiveFocus({
 
   useEffect(() => {
     restoreRef.current = document.activeElement as HTMLElement | null;
-    closeRef.current?.focus();
+    closeRef.current?.focus({ preventScroll: true });
     return () => restoreRef.current?.focus?.();
   }, []);
 
@@ -107,7 +108,7 @@ export function ArchiveFocus({
 
   if (!item) return null;
 
-  return (
+  return createPortal(
     <div
       ref={dialogRef}
       role="dialog"
@@ -164,7 +165,7 @@ export function ArchiveFocus({
         {/* key restarts the subtle enter animation on every navigation */}
         <figure
           key={item.id}
-          className="focus-art flex-1 min-w-0 h-full flex items-center justify-center"
+          className="focus-art flex-1 min-w-0 min-h-0 self-stretch flex items-center justify-center"
           onClick={(e) => e.stopPropagation()}
         >
           {item.kind === "video" ? (
@@ -184,6 +185,7 @@ export function ArchiveFocus({
               alt={item.title}
               width={item.width}
               height={item.height}
+              style={{ aspectRatio: item.ratio }}
               className="archive-viewer-artwork"
             />
           )}
@@ -235,5 +237,5 @@ export function ArchiveFocus({
         </div>
       </div>
     </div>
-  );
+  , document.body);
 }
