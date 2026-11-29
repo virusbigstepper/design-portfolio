@@ -6,6 +6,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { projects } from "@/data/projects";
 
 export const metadata: Metadata = {
+  robots: { index: false },
   title: "Gravity Identity — Nilesh Ranjan",
   description: "Brand identity and logo design for Gravity.",
 };

@@ -33,7 +33,12 @@ export interface SelectedWorkEntry {
   previewLabel: string;
 }
 
-export const selectedWork: SelectedWorkEntry[] = [
+export interface SelectedWorkEntryInternal extends SelectedWorkEntry {
+  /** Hidden until real assets exist. */
+  hidden?: boolean;
+}
+
+const allSelectedWork: SelectedWorkEntryInternal[] = [
   {
     number: "01",
     title: "gravity\nproduct",
@@ -42,6 +47,7 @@ export const selectedWork: SelectedWorkEntry[] = [
     description:
       "Designing and improving the experience of building and managing AI agents.",
     route: "/work/gravity-product",
+    hidden: true,
     preview: "placeholder-landscape",
     previewLabel: "gravity product — awaiting assets",
   },
@@ -52,6 +58,7 @@ export const selectedWork: SelectedWorkEntry[] = [
     year: "2026",
     description: "Identity exploration and visual direction for Gravity.",
     route: "/work/gravity-identity",
+    hidden: true,
     preview: "placeholder-square",
     previewLabel: "gravity identity — awaiting assets",
   },
@@ -77,5 +84,12 @@ export const selectedWork: SelectedWorkEntry[] = [
     previewLabel: "Visual archive artwork",
   },
 ];
+
+export const selectedWork: SelectedWorkEntry[] = allSelectedWork
+  .filter((e) => !e.hidden)
+  .map(({ hidden: _hidden, ...e }, i) => ({
+    ...e,
+    number: String(i + 1).padStart(2, "0"),
+  }));
 
 export const PROJECT_COUNT = selectedWork.length;
