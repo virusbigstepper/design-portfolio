@@ -3,6 +3,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Wordmark } from "@/components/hero/Wordmark";
 import { Intro } from "@/components/hero/Intro";
+import { HeroThumb } from "@/components/hero/HeroThumb";
 import { CurrentStatus } from "@/components/hero/CurrentStatus";
 import { WorkCategories } from "@/components/hero/WorkCategories";
 import { DesktopFolder } from "@/components/hero/DesktopFolder";
@@ -39,6 +40,7 @@ export default function Home() {
             {/* Left column: Intro + selected work label */}
             <div className="py-6 lg:pt-[var(--hero-row-pt)] lg:pb-[var(--hero-row-pb)] lg:pr-6 flex flex-col justify-between gap-6 lg:gap-[var(--hero-col-gap)] lg:border-r lg:border-[var(--color-grid-line)]">
               <Intro />
+              <HeroThumb />
               <div className="flex items-end justify-between">
                 <div className="group">
                   <span className="type-label text-[var(--color-text-secondary)]">
