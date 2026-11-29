@@ -5,7 +5,8 @@ import {
   archiveItems,
   archiveSequence,
   ARCHIVE_CATEGORIES,
-  type ArchiveCategory,
+  BEST_IDS,
+  type ArchiveFilter,
 } from "@/data/visualArchive";
 import { ArchiveStack } from "./ArchiveStack";
 import { ArchiveIndex } from "./ArchiveIndex";
@@ -34,11 +35,11 @@ import { ArchiveFocus } from "./ArchiveFocus";
  * duplicating the archive as a separate page.
  */
 export function ArchiveBrowser({
-  initialCategory = "all",
+  initialCategory = "best",
 }: {
-  initialCategory?: "all" | ArchiveCategory;
+  initialCategory?: ArchiveFilter;
 }) {
-  const [filter, setFilter] = useState<"all" | ArchiveCategory>(initialCategory);
+  const [filter, setFilter] = useState<ArchiveFilter>(initialCategory);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   /** Counts derived from the data, never hardcoded. */
@@ -64,6 +65,11 @@ export function ArchiveBrowser({
     for (const item of archiveItems) {
       if (!ordered.some((o) => o.id === item.id)) ordered.push(item);
     }
+    if (filter === "best") {
+      return BEST_IDS.map((id) => byId.get(id)).filter(
+        (i): i is NonNullable<typeof i> => Boolean(i),
+      );
+    }
     return filter === "all"
       ? ordered
       : ordered.filter((i) => i.category === filter);
@@ -84,7 +90,11 @@ export function ArchiveBrowser({
         <div className="px-[var(--spacing-page-x)] lg:px-[var(--spacing-page-x-lg)] py-3 flex flex-wrap items-baseline gap-x-5 gap-y-2">
           {ARCHIVE_CATEGORIES.map((cat) => {
             const n =
-              cat.id === "all" ? archiveItems.length : (counts.get(cat.id) ?? 0);
+              cat.id === "all"
+                ? archiveItems.length
+                : cat.id === "best"
+                  ? BEST_IDS.length
+                  : (counts.get(cat.id) ?? 0);
             if (n === 0) return null;
             const active = filter === cat.id;
             return (
@@ -122,10 +132,10 @@ export function ArchiveBrowser({
           Begins below the nav in normal flow. Nothing here can reach upward. */}
       <div className="px-[var(--spacing-page-x)] lg:px-[var(--spacing-page-x-lg)] pt-8 lg:pt-10 pb-16 lg:pb-24">
         <p className="type-metadata uppercase tracking-wider text-[var(--color-text-muted)] mb-5">
-          {filter === "all" ? "stack view" : `index view — ${activeLabel}`}
+          {filter === "all" || filter === "best" ? "stack view" : `index view — ${activeLabel}`}
         </p>
 
-        {filter === "all" ? (
+        {filter === "all" || filter === "best" ? (
           <ArchiveStack items={collection} onOpen={setOpenIndex} />
         ) : (
           <ArchiveIndex

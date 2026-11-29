@@ -1106,7 +1106,25 @@ export const archiveSequence: ArchiveSequenceEntry[] = [
 
 export const ARCHIVE_COUNT = archiveItems.length;
 
-export const ARCHIVE_CATEGORIES: { id: "all" | ArchiveCategory; label: string }[] = [
+/**
+ * PROPOSAL: the best 8, shown first for recruiters. Order here is display order.
+ * Everything else stays in "all" and the category filters. Edit freely.
+ */
+export const BEST_IDS: string[] = [
+  "click-that",
+  "frank",
+  "vagabondposter",
+  "poster-define",
+  "kombucha-ad",
+  "akshay-saini-poster",
+  "moneyonmoney",
+  "20thcenturyboys",
+];
+
+export type ArchiveFilter = "all" | "best" | ArchiveCategory;
+
+export const ARCHIVE_CATEGORIES: { id: ArchiveFilter; label: string }[] = [
+  { id: "best", label: "best 8" },
   { id: "all", label: "all" },
   { id: "posters", label: "posters" },
   { id: "headers", label: "headers" },

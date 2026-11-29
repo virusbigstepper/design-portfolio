@@ -4,7 +4,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Reveal } from "@/components/motion/Reveal";
 import { ArchiveBrowser } from "@/components/archive/ArchiveBrowser";
-import { ARCHIVE_COUNT, ARCHIVE_CATEGORIES, type ArchiveCategory } from "@/data/visualArchive";
+import { ARCHIVE_COUNT, ARCHIVE_CATEGORIES, type ArchiveFilter } from "@/data/visualArchive";
 
 export const metadata: Metadata = {
   title: "Visual Archive — Nilesh Ranjan",
@@ -34,7 +34,7 @@ export default async function ArchivePage({
      filter. Anything unrecognised falls back to the full archive. */
   const { category } = await searchParams;
   const valid = ARCHIVE_CATEGORIES.some((c) => c.id === category);
-  const initialCategory = (valid ? category : "all") as "all" | ArchiveCategory;
+  const initialCategory = (valid ? category : "best") as ArchiveFilter;
 
   return (
     <Grid>
