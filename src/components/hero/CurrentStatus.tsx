@@ -20,7 +20,7 @@ export function CurrentStatus() {
     <div className="flex flex-col gap-1">
       <div className="group flex items-center gap-1.5 w-fit">
         <span className="type-label text-[var(--color-text-secondary)]">
-          currently
+          previously
         </span>
         <span
           className="inline-block w-1.5 h-1.5 rounded-full bg-[var(--color-accent)] dot-react"
@@ -29,14 +29,17 @@ export function CurrentStatus() {
       </div>
       <div className="mt-[var(--hero-status-gap)]">
         <p className="type-body font-medium text-[var(--color-text-primary)]">
-          Graphic Design Intern
+          Design Intern
         </p>
         <p className="type-body text-[var(--color-accent)]">
           @ Gravity.fast
         </p>
+        <p className="type-body-sm text-[var(--color-text-secondary)]">
+          jul - nov 2026
+        </p>
       </div>
-      <p className="type-body-sm text-[var(--color-text-secondary)] mt-[var(--hero-status-gap)]">
-        building, learning and creating every day.
+      <p className="type-body-sm font-medium text-[var(--color-text-primary)] mt-[var(--hero-status-gap)]">
+        open to product design internships.
       </p>
       <div className="mt-[var(--hero-status-gap)]">
         <ToolsCluster />

@@ -29,31 +29,19 @@ export function Header() {
 
       <div className="flex items-center gap-5">
         <HeaderMusicControl />
-
         <a
-          href="#"
-          className="group flex items-center gap-2 type-nav text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] interactive"
-          aria-label="View Code Portfolio"
+          href="/Nilesh%20Resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="type-nav text-[var(--color-text-primary)] hover:text-[var(--color-accent)] link-line interactive"
         >
-          <span className="hidden sm:inline link-line">view code portfolio</span>
-          <span className="type-label">&lt;/&gt;</span>
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 16 16"
-            fill="none"
-            className="text-[var(--color-accent)] link-nudge"
-            aria-hidden="true"
-          >
-            <circle cx="8" cy="8" r="7.5" stroke="currentColor" />
-            <path
-              d="M6 5l3 3-3 3"
-              stroke="currentColor"
-              strokeWidth="1.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+          resume
+        </a>
+        <a
+          href="mailto:nileshranjan2005@gmail.com"
+          className="hidden sm:inline type-nav text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] link-line interactive"
+        >
+          nileshranjan2005@gmail.com
         </a>
       </div>
     </header>

@@ -19,9 +19,10 @@ export function Intro() {
   return (
     <div>
       <p className="type-body-large text-[var(--color-text-primary)]">
-        I design products, brands and visual experiences that are{" "}
-        <UnderlinedWord>minimal</UnderlinedWord>,{" "}
-        <UnderlinedWord>intentional</UnderlinedWord> and impactful.
+        I&apos;m a design student in Delhi. I design{" "}
+        <UnderlinedWord>product UI</UnderlinedWord> and{" "}
+        <UnderlinedWord>brand visuals</UnderlinedWord>, and I was a design
+        intern at Gravity.
       </p>
     </div>
   );

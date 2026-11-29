@@ -514,7 +514,7 @@ body {
 }
 
 .tool-icon {
-  filter: grayscale(0.85) opacity(0.68);
+  filter: none;
   transition: filter 220ms var(--ease-standard);
 }
 .tool-item:hover .tool-icon,
@@ -523,8 +523,8 @@ body {
 }
 
 .tool-label {
-  opacity: 0;
-  transform: translateY(-2px);
+  opacity: 1;
+  transform: translateY(0);
   transition:
     opacity 200ms var(--ease-standard),
     transform 200ms var(--ease-out-refined);

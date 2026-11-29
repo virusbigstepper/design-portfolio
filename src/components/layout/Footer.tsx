@@ -97,7 +97,7 @@ export function Footer() {
           arrive together rather than as a dozen separate animations. */}
       <Reveal>
         {/* Four primary columns */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 px-[var(--spacing-page-x)] lg:px-[var(--spacing-page-x-lg)] py-10 lg:py-14 gap-y-10 gap-x-6 lg:gap-x-0">
+        <div className="grid grid-cols-2 lg:grid-cols-3 px-[var(--spacing-page-x)] lg:px-[var(--spacing-page-x-lg)] py-10 lg:py-14 gap-y-10 gap-x-6 lg:gap-x-0">
         {/* Column 1 — read more */}
 <div className="lg:pr-6 lg:border-r lg:border-[var(--color-grid-line)]">
   <ColumnHeading>read more</ColumnHeading>
@@ -111,25 +111,8 @@ export function Footer() {
         random thoughts
       </a>
     </li>
-    <li className="type-body-sm text-[var(--color-text-primary)] w-fit interactive hover:text-[var(--color-text-secondary)]">
-      fiction
-    </li>
-
-    <li className="type-body-sm text-[var(--color-text-primary)] w-fit interactive hover:text-[var(--color-text-secondary)]">
-      design books
-    </li>
-
-    <li className="type-body-sm text-[var(--color-text-primary)] w-fit interactive hover:text-[var(--color-text-secondary)]">
-      essays
-    </li>
   </ul>
 </div>
-
-        {/* Column 2 — make stuff */}
-        <div className="lg:px-6 lg:border-r lg:border-[var(--color-grid-line)]">
-          <ColumnHeading>make stuff</ColumnHeading>
-          <PlainList items={["process", "resources", "downloads"]} />
-        </div>
 
         {/* Column 3 — listen (+ music player) */}
         <div className="lg:px-6 lg:border-r lg:border-[var(--color-grid-line)]">
