@@ -59,7 +59,7 @@ export default async function ArchivePage({
 
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <span className="type-index text-[var(--color-accent)]">03</span>
+              <span className="type-index text-[var(--color-accent)]">01</span>
               <h1 className="type-project-title text-[var(--color-text-primary)] mt-1">
                 visual archive
               </h1>

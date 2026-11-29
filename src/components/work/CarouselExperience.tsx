@@ -209,9 +209,14 @@ export function CarouselExperience({
                     loading="lazy"
                   />
                 </div>
-                <span className="type-body-sm text-[var(--color-text-primary)] leading-snug">
-                  {set.title}
-                </span>
+                <div className="flex flex-col gap-1 min-w-0">
+                  <span className="type-body-sm text-[var(--color-text-primary)] leading-snug">
+                    {set.title}
+                  </span>
+                  <span className="type-metadata text-[var(--color-text-secondary)] italic leading-snug line-clamp-2">
+                    {set.hook}
+                  </span>
+                </div>
               </div>
             </button>
           ))}

@@ -41,7 +41,7 @@ export const projects: Project[] = [
   },
   {
     id: "visual-archive",
-    number: "03",
+    number: "01",
     title: "visual\narchive",
     category: "Graphic Design / Visual",
     description:
@@ -63,7 +63,7 @@ export const projects: Project[] = [
   },
   {
     id: "gravity-carousels",
-    number: "04",
+    number: "02",
     title: "gravity\ncarousels",
     category: "Graphic Design / Social",
     description: "Social media carousels designed for Gravity.",
