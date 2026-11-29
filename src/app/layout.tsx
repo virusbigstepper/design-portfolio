@@ -5,10 +5,27 @@ import { PageTransition } from "@/components/motion/PageTransition";
 import { VirusMark } from "@/components/layout/VirusMark";
 import "@/styles/globals.css";
 
+const SITE_URL = "https://nileshranjan.me";
+const TITLE = "Nilesh Ranjan | Product & Visual Designer";
+const DESCRIPTION =
+  "Design student in Delhi designing product UI and brand visuals. Previously design intern at Gravity. Open to product design internships.";
+
 export const metadata: Metadata = {
-  title: "Nilesh Ranjan",
-  description:
-    "Designer & visual creator.",
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: "Nilesh Ranjan",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
+  twitter: {
+    card: "summary",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
 };
 
 export default function RootLayout({
