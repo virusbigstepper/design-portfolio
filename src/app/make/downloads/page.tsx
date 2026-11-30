@@ -33,7 +33,7 @@ export default function DownloadsPage() {
           </h1>
 
           <p className="type-body-sm text-[var(--color-text-secondary)] mt-3 max-w-[380px]">
-            digital products and resources, on payhip.
+            twitter/x header packs, on payhip.
           </p>
         </Reveal>
       </GridSection>
