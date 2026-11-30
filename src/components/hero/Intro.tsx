@@ -21,8 +21,7 @@ export function Intro() {
       <p className="type-body-large text-[var(--color-text-primary)]">
         I&apos;m a design student in Delhi. I design{" "}
         <UnderlinedWord>product UI</UnderlinedWord> and{" "}
-        <UnderlinedWord>brand visuals</UnderlinedWord>, and I was a design
-        intern at Gravity.
+        <UnderlinedWord>brand visuals</UnderlinedWord>.
       </p>
       <img
         src="/images/doodles/squiggle.png"
