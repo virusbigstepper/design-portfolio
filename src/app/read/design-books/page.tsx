@@ -40,19 +40,29 @@ export default function DesignBooksPage() {
             </h2>
             <ul className="flex flex-col gap-6">
               {books.map((book, i) => (
-                <li key={i}>
-                  <p className="type-body text-[var(--color-text-primary)] max-w-[620px]">
-                    {book.title}
-                    <span className="text-[var(--color-text-secondary)]">
-                      {" "}
-                      — {book.author}
-                    </span>
-                  </p>
-                  {book.note && (
-                    <p className="type-body-sm text-[var(--color-text-muted)] mt-1 max-w-[520px]">
-                      {book.note}
-                    </p>
+                <li key={i} className="flex items-start gap-5">
+                  {book.image && (
+                    <img
+                      src={book.image}
+                      alt={`${book.title} cover`}
+                      className="w-14 lg:w-16 h-auto object-cover shrink-0"
+                      loading="lazy"
+                    />
                   )}
+                  <div>
+                    <p className="type-body text-[var(--color-text-primary)] max-w-[620px]">
+                      {book.title}
+                      <span className="text-[var(--color-text-secondary)]">
+                        {" "}
+                        — {book.author}
+                      </span>
+                    </p>
+                    {book.note && (
+                      <p className="type-body-sm text-[var(--color-text-muted)] mt-1 max-w-[520px]">
+                        {book.note}
+                      </p>
+                    )}
+                  </div>
                 </li>
               ))}
             </ul>

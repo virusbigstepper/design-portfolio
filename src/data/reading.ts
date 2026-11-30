@@ -8,18 +8,33 @@ export type BookEntry = {
   title: string;
   author: string;
   note?: string;
+  /** Cover art in /public/images/reading/ */
+  image?: string;
 };
 
 export type CourseEntry = {
   title: string;
   instructor: string;
   platform?: string;
+  image?: string;
 };
 
 export const books: BookEntry[] = [
-  { title: "Change by Design", author: "Tim Brown" },
-  { title: "The Design of Everyday Things", author: "Don Norman" },
-  { title: "Universal Principles of Design", author: "William Lidwell, Kritina Holden & Jill Butler" },
+  {
+    title: "Change by Design",
+    author: "Tim Brown",
+    image: "/images/reading/change-by-design.jpg",
+  },
+  {
+    title: "The Design of Everyday Things",
+    author: "Don Norman",
+    image: "/images/reading/the-design-of-everyday-things.jpg",
+  },
+  {
+    title: "Universal Principles of Design",
+    author: "William Lidwell, Kritina Holden & Jill Butler",
+    image: "/images/reading/universal-principles-of-design.jpg",
+  },
 ];
 
 export const courses: CourseEntry[] = [
