@@ -30,9 +30,10 @@ export default function ProcessPage() {
             process
           </h1>
 
-          {/* TODO(nilesh): one intro line in your words, or delete. */}
+          {/* DRAFT intro for Nilesh to rewrite, or delete. */}
           <p className="type-body-sm text-[var(--color-text-secondary)] mt-3 max-w-[380px]">
-            [how i approach design - one line, your words]
+            graphic designer learning to think like a product designer.
+            here&apos;s how i work.
           </p>
         </Reveal>
       </GridSection>

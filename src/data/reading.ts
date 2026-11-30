@@ -38,20 +38,21 @@ export type ProcessStep = {
   text: string;
 };
 
+// DRAFT copy for Nilesh to rewrite in his own words (titles + text).
 export const processSteps: ProcessStep[] = [
   {
     id: "01",
-    title: "[step one]",
-    text: "[how you approach a new brief - your words here]",
+    title: "sit with the brief",
+    text: "before i open figma i figure out what this actually needs to say, and who has to get it in the first three seconds.",
   },
   {
     id: "02",
-    title: "[step two]",
-    text: "[what happens next - your words here]",
+    title: "explore in the open",
+    text: "type, grids, references, ugly first versions. most of it gets deleted. the good ten percent survives and gets refined.",
   },
   {
     id: "03",
-    title: "[step three]",
-    text: "[how you know it is done - your words here]",
+    title: "the mom test",
+    text: "it's done when someone who doesn't care about design gets it without me explaining anything.",
   },
 ];
