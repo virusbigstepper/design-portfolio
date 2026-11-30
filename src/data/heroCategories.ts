@@ -37,14 +37,13 @@ const allHeroCategories: HeroCategory[] = [
   },
   {
     number: "03",
-    label: "Graphic Design",
+    label: "visual archive",
     route: "/archive",
   },
   {
     number: "04",
-    label: "Experiments",
-    // The archive's own experiments filter, rather than a duplicate page.
-    route: "/archive?category=experiments",
+    label: "carousels",
+    route: "/work/gravity-carousels",
   },
 ];
 
