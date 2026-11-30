@@ -97,7 +97,7 @@ export function Footer() {
           arrive together rather than as a dozen separate animations. */}
       <Reveal>
         {/* Four primary columns */}
-        <div className="grid grid-cols-2 lg:grid-cols-3 px-[var(--spacing-page-x)] lg:px-[var(--spacing-page-x-lg)] py-10 lg:py-14 gap-y-10 gap-x-6 lg:gap-x-0">
+        <div className="grid grid-cols-2 lg:grid-cols-4 px-[var(--spacing-page-x)] lg:px-[var(--spacing-page-x-lg)] py-10 lg:py-14 gap-y-10 gap-x-6 lg:gap-x-0">
         {/* Column 1 — read more */}
 <div className="lg:pr-6 lg:border-r lg:border-[var(--color-grid-line)]">
   <ColumnHeading>read more</ColumnHeading>
@@ -111,8 +111,47 @@ export function Footer() {
         random thoughts
       </a>
     </li>
+    <li>
+      <a
+        href="/read/fiction"
+        className="type-body-sm text-[var(--color-text-primary)] hover:text-[var(--color-accent)] link-line inline-block w-fit interactive"
+      >
+        fiction
+      </a>
+    </li>
+    <li>
+      <a
+        href="/read/design-books"
+        className="type-body-sm text-[var(--color-text-primary)] hover:text-[var(--color-accent)] link-line inline-block w-fit interactive"
+      >
+        design books
+      </a>
+    </li>
   </ul>
 </div>
+
+        {/* Column 2 — make stuff */}
+        <div className="lg:px-6 lg:border-r lg:border-[var(--color-grid-line)]">
+          <ColumnHeading>make stuff</ColumnHeading>
+          <ul className="flex flex-col gap-1.5">
+            <li>
+              <a
+                href="/make/process"
+                className="type-body-sm text-[var(--color-text-primary)] hover:text-[var(--color-accent)] link-line inline-block w-fit interactive"
+              >
+                process
+              </a>
+            </li>
+            <li>
+              <a
+                href="/make/downloads"
+                className="type-body-sm text-[var(--color-text-primary)] hover:text-[var(--color-accent)] link-line inline-block w-fit interactive"
+              >
+                downloads
+              </a>
+            </li>
+          </ul>
+        </div>
 
         {/* Column 3 — listen (+ music player) */}
         <div className="lg:px-6 lg:border-r lg:border-[var(--color-grid-line)]">
