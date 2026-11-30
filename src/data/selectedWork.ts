@@ -64,14 +64,14 @@ const allSelectedWork: SelectedWorkEntryInternal[] = [
   },
   {
     number: "03",
-    title: "gravity\ncarousels",
+    title: "carousels",
     discipline: "Graphic Design",
     year: "2026",
     description:
       "Editorial social media systems and visual storytelling for Gravity.",
     route: "/work/gravity-carousels",
     preview: "carousels",
-    previewLabel: "Gravity carousel covers",
+    previewLabel: "carousel covers",
   },
   {
     number: "04",

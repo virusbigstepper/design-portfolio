@@ -64,7 +64,7 @@ export const projects: Project[] = [
   {
     id: "gravity-carousels",
     number: "02",
-    title: "gravity\ncarousels",
+    title: "carousels",
     category: "Graphic Design / Social",
     description: "Social media carousels designed for Gravity.",
     route: "/work/gravity-carousels",

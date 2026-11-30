@@ -8,7 +8,7 @@
 const THUMB = {
   src: "/images/gravity-carousels/c3-1.png",
   alt: "Gravity carousel cover: you will never understand how AI works. relax.",
-  label: "gravity carousels",
+  label: "carousels",
   href: "/work/gravity-carousels",
 };
 
