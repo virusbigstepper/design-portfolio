@@ -111,16 +111,21 @@ export function Footer() {
         random thoughts
       </a>
     </li>
-    <li className="type-body-sm text-[var(--color-text-primary)] w-fit interactive hover:text-[var(--color-text-secondary)]">
-      fiction
+    <li>
+      <a
+        href="/read/fiction"
+        className="type-body-sm text-[var(--color-text-primary)] hover:text-[var(--color-accent)] link-line inline-block w-fit interactive"
+      >
+        fiction
+      </a>
     </li>
-
-    <li className="type-body-sm text-[var(--color-text-primary)] w-fit interactive hover:text-[var(--color-text-secondary)]">
-      design books
-    </li>
-
-    <li className="type-body-sm text-[var(--color-text-primary)] w-fit interactive hover:text-[var(--color-text-secondary)]">
-      essays
+    <li>
+      <a
+        href="/read/design-books"
+        className="type-body-sm text-[var(--color-text-primary)] hover:text-[var(--color-accent)] link-line inline-block w-fit interactive"
+      >
+        design books
+      </a>
     </li>
   </ul>
 </div>
@@ -128,7 +133,24 @@ export function Footer() {
         {/* Column 2 — make stuff */}
         <div className="lg:px-6 lg:border-r lg:border-[var(--color-grid-line)]">
           <ColumnHeading>make stuff</ColumnHeading>
-          <PlainList items={["process", "resources", "downloads"]} />
+          <ul className="flex flex-col gap-1.5">
+            <li>
+              <a
+                href="/make/process"
+                className="type-body-sm text-[var(--color-text-primary)] hover:text-[var(--color-accent)] link-line inline-block w-fit interactive"
+              >
+                process
+              </a>
+            </li>
+            <li>
+              <a
+                href="/make/downloads"
+                className="type-body-sm text-[var(--color-text-primary)] hover:text-[var(--color-accent)] link-line inline-block w-fit interactive"
+              >
+                downloads
+              </a>
+            </li>
+          </ul>
         </div>
 
         {/* Column 3 — listen (+ music player) */}

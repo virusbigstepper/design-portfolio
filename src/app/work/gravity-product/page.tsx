@@ -6,6 +6,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { projects } from "@/data/projects";
 
 export const metadata: Metadata = {
+  robots: { index: false },
   title: "Gravity Product — Nilesh Ranjan",
   description:
     "Designing and improving the experience of building and managing AI agents.",

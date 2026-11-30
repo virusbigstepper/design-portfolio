@@ -17,19 +17,23 @@ export interface HeroCategory {
   label: string;
   route: string;
   soon?: boolean;
+  /** Hidden until real content exists. Kept in the list so it is one flag to bring back. */
+  hidden?: boolean;
 }
 
-export const heroCategories: HeroCategory[] = [
+const allHeroCategories: HeroCategory[] = [
   {
     number: "01",
     label: "Product Design",
     route: "/work/gravity-product",
+    hidden: true,
   },
   {
     number: "02",
     label: "Branding",
     route: "/work/gravity-identity",
     soon: true,
+    hidden: true,
   },
   {
     number: "03",
@@ -43,3 +47,8 @@ export const heroCategories: HeroCategory[] = [
     route: "/archive?category=experiments",
   },
 ];
+
+/** Visible categories, renumbered so the list never starts at 03. */
+export const heroCategories: HeroCategory[] = allHeroCategories
+  .filter((c) => !c.hidden)
+  .map((c, i) => ({ ...c, number: String(i + 1).padStart(2, "0") }));

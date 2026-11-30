@@ -78,6 +78,9 @@ function ProjectText({
   );
 }
 
+/** Flip to true once the Gravity product and identity case studies have real assets. */
+const SHOW_UNFINISHED_PROJECTS = false;
+
 export function SelectedWork() {
   const [gravityProduct, gravityIdentity, visualArchive, gravityCarousels] =
     projects;
@@ -89,6 +92,7 @@ export function SelectedWork() {
       </h2>
 
       {/* Row 1: Gravity Product (2/3 width) + Gravity Identity (1/3 width) */}
+      {SHOW_UNFINISHED_PROJECTS && (
       <div className="grid-row-line grid grid-cols-1 lg:grid-cols-3">
         {/* Gravity Product — primary, large landscape */}
         <div className="lg:col-span-2 grid grid-cols-1 lg:grid-cols-[auto_1fr] lg:border-r lg:border-[var(--color-grid-line)]">
@@ -130,6 +134,7 @@ export function SelectedWork() {
           </Reveal>
         </div>
       </div>
+      )}
 
       {/*
         Row 2: Visual Archive + Gravity Carousels — two equal showcase panels.
@@ -157,7 +162,7 @@ export function SelectedWork() {
         <Reveal className="lg:border-r lg:border-[var(--color-grid-line)] px-[var(--spacing-page-x)] lg:pl-[var(--spacing-page-x-lg)] lg:pr-6 py-6 lg:py-8">
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(168px,0.85fr)_3fr] gap-6 lg:gap-4 items-start">
             <ProjectText
-              number={visualArchive.number}
+              number={SHOW_UNFINISHED_PROJECTS ? visualArchive.number : "01"}
               title={visualArchive.title}
               category={visualArchive.category}
               description={visualArchive.description}
@@ -184,7 +189,7 @@ export function SelectedWork() {
         <Reveal className="px-[var(--spacing-page-x)] lg:pl-6 lg:pr-[var(--spacing-page-x-lg)] py-6 lg:py-8">
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(168px,0.85fr)_3fr] gap-6 lg:gap-4 items-start">
             <ProjectText
-              number={gravityCarousels.number}
+              number={SHOW_UNFINISHED_PROJECTS ? gravityCarousels.number : "02"}
               title={gravityCarousels.title}
               category={gravityCarousels.category}
               description={gravityCarousels.description}

@@ -7,7 +7,7 @@ import { projects } from "@/data/projects";
 import { carouselSets } from "@/data/archive";
 
 export const metadata: Metadata = {
-  title: "Gravity Carousels — Nilesh Ranjan",
+  title: "Carousels — Nilesh Ranjan",
   description: "Social media carousels designed for Gravity.fast.",
 };
 

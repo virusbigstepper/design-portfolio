@@ -3,9 +3,8 @@
  *
  * Extremely minimal utility header.
  * LEFT: "designer & visual creator"
- * RIGHT: music control + "view code portfolio </> →"
+ * RIGHT: music control + "view resume →" + email
  *
- * The Code Portfolio link is a placeholder route for future connection.
  * The music control is a second surface onto the same shared AudioProvider
  * state as the footer player (see HeaderMusicControl) — it is always
  * rendered, starting in a "play music" state, and never depends on whether
@@ -29,14 +28,14 @@ export function Header() {
 
       <div className="flex items-center gap-5">
         <HeaderMusicControl />
-
         <a
-          href="#"
+          href="/Nilesh%20Resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
           className="group flex items-center gap-2 type-nav text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] interactive"
-          aria-label="View Code Portfolio"
+          aria-label="View resume (PDF)"
         >
-          <span className="hidden sm:inline link-line">view code portfolio</span>
-          <span className="type-label">&lt;/&gt;</span>
+          <span className="link-line">view resume</span>
           <svg
             width="16"
             height="16"
@@ -54,6 +53,12 @@ export function Header() {
               strokeLinejoin="round"
             />
           </svg>
+        </a>
+        <a
+          href="mailto:nileshranjan2005@gmail.com"
+          className="hidden sm:inline type-nav text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] link-line interactive"
+        >
+          nileshranjan2005@gmail.com
         </a>
       </div>
     </header>

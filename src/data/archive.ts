@@ -137,12 +137,12 @@ export interface CarouselSlide {
 
 /** All slides are 1080x1350 (4:5). */
 export const carouselSlides: CarouselSlide[] = [
-  { src: "/images/gravity-carousels/c1-1.png", alt: "Gravity carousel — AI works, slide 1" },
-  { src: "/images/gravity-carousels/c2-1.png", alt: "Gravity carousel — founders are lying, slide 1" },
-  { src: "/images/gravity-carousels/c3-1.png", alt: "Gravity carousel — faking productivity, slide 1" },
-  { src: "/images/gravity-carousels/c1-2.png", alt: "Gravity carousel — AI works, slide 2" },
-  { src: "/images/gravity-carousels/c2-2.png", alt: "Gravity carousel — founders are lying, slide 2" },
-  { src: "/images/gravity-carousels/c3-2.png", alt: "Gravity carousel — faking productivity, slide 2" },
+  { src: "/images/gravity-carousels/c1-1.png", alt: "Gravity carousel — founders are lying, slide 1" },
+  { src: "/images/gravity-carousels/c2-1.png", alt: "Gravity carousel — faking productivity, slide 1" },
+  { src: "/images/gravity-carousels/c3-1.png", alt: "Gravity carousel — AI works, slide 1" },
+  { src: "/images/gravity-carousels/c1-2.png", alt: "Gravity carousel — founders are lying, slide 2" },
+  { src: "/images/gravity-carousels/c2-2.png", alt: "Gravity carousel — faking productivity, slide 2" },
+  { src: "/images/gravity-carousels/c3-2.png", alt: "Gravity carousel — AI works, slide 2" },
 ];
 
 export const CAROUSEL_RATIO = 1080 / 1350;
@@ -159,32 +159,37 @@ export interface CarouselSet {
   id: string;
   /** Short, neutral title derived from the set's own hook line. */
   title: string;
+  /** A line quoted from the carousel itself, shown in the set picker. */
+  hook: string;
   slides: CarouselSlide[];
 }
 
 export const carouselSets: CarouselSet[] = [
   {
-    id: "ai-works",
-    title: "you'll never understand how AI works",
-    slides: Array.from({ length: 10 }, (_, i) => ({
-      src: `/images/gravity-carousels/c1-${i + 1}.png`,
-      alt: `Gravity carousel — AI works, slide ${i + 1} of 10`,
-    })),
-  },
-  {
     id: "founders-lying",
     title: "founders are lying to themselves",
-    slides: Array.from({ length: 6 }, (_, i) => ({
-      src: `/images/gravity-carousels/c2-${i + 1}.png`,
-      alt: `Gravity carousel — founders are lying, slide ${i + 1} of 6`,
+    hook: "\u201cIf your mom can\u2019t use it in 10 seconds, it\u2019s not her problem. It\u2019s your design.\u201d",
+    slides: Array.from({ length: 10 }, (_, i) => ({
+      src: `/images/gravity-carousels/c1-${i + 1}.png`,
+      alt: `Gravity carousel — founders are lying, slide ${i + 1} of 10`,
     })),
   },
   {
     id: "faking-productivity",
     title: "everyone is faking productivity",
+    hook: "\u201cAnswering emails at 11PM is not dedication.\u201d",
+    slides: Array.from({ length: 6 }, (_, i) => ({
+      src: `/images/gravity-carousels/c2-${i + 1}.png`,
+      alt: `Gravity carousel — faking productivity, slide ${i + 1} of 6`,
+    })),
+  },
+  {
+    id: "ai-works",
+    title: "you'll never understand how AI works",
+    hook: "\u201cThe engineers who built it can\u2019t fully explain it either.\u201d",
     slides: Array.from({ length: 6 }, (_, i) => ({
       src: `/images/gravity-carousels/c3-${i + 1}.png`,
-      alt: `Gravity carousel — faking productivity, slide ${i + 1} of 6`,
+      alt: `Gravity carousel — AI works, slide ${i + 1} of 6`,
     })),
   },
 ];
