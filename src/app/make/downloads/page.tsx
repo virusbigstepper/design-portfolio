@@ -9,8 +9,23 @@ export const metadata: Metadata = {
   description: "Digital products and resources.",
 };
 
-/** TODO(nilesh): replace with your real Payhip store URL. */
 const PAYHIP_URL = "https://payhip.com/virusdzn";
+
+const PRODUCTS = [
+  { id: "g6nxD", name: "choso header", price: "$10", image: "/images/downloads/g6nxD.jpg" },
+  { id: "MhEod", name: "ye header", price: "$10", image: "/images/downloads/MhEod.jpg" },
+  { id: "O5A9U", name: "elden ring header", price: "$10", image: "/images/downloads/O5A9U.jpg" },
+  { id: "To7dK", name: "monster header", price: "$15", image: "/images/downloads/To7dK.jpg" },
+  { id: "T3XI2", name: "20th century boys header", price: "$15", image: "/images/downloads/T3XI2.jpg" },
+  { id: "5ZHNf", name: "vagabond header", price: "$15", image: "/images/downloads/5ZHNf.jpg" },
+  { id: "JIqgE", name: "initial - d header", price: "$15", image: "/images/downloads/JIqgE.jpg" },
+  { id: "l2bVv", name: "attack on titan header", price: "$15", image: "/images/downloads/l2bVv.jpg" },
+  { id: "p2MiG", name: "cyberpunk header", price: "$15", image: "/images/downloads/p2MiG.jpg" },
+  { id: "VfdHx", name: "evangelion header", price: "$15", image: "/images/downloads/VfdHx.jpg" },
+  { id: "a96Dz", name: "mf doomz header", price: "$10", image: "/images/downloads/a96Dz.png" },
+  { id: "gr2N5", name: "archive header", price: "$10", image: "/images/downloads/gr2N5.jpg" },
+  { id: "y4LSv", name: "cozy header", price: "$10", image: "/images/downloads/y4LSv.jpg" },
+];
 
 export default function DownloadsPage() {
   return (
@@ -56,22 +71,46 @@ export default function DownloadsPage() {
       </GridSection>
 
       <GridSection>
-        <Reveal className="px-[var(--spacing-page-x)] lg:px-[var(--spacing-page-x-lg)] py-12 lg:py-20">
+        <Reveal className="px-[var(--spacing-page-x)] lg:px-[var(--spacing-page-x-lg)] py-12 lg:py-16">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
+            {PRODUCTS.map((p) => (
+              <li key={p.id}>
+                <a
+                  href={`https://payhip.com/b/${p.id}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block interactive"
+                >
+                  <img
+                    src={p.image}
+                    alt={p.name}
+                    className="w-full h-auto lift"
+                    loading="lazy"
+                  />
+                  <div className="flex items-baseline justify-between gap-4 mt-3">
+                    <span className="type-body-sm text-[var(--color-text-primary)] group-hover:text-[var(--color-accent)] link-line">
+                      {p.name}
+                    </span>
+                    <span className="type-label text-[var(--color-text-secondary)]">
+                      {p.price}
+                    </span>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      </GridSection>
+
+      <GridSection>
+        <Reveal className="px-[var(--spacing-page-x)] lg:px-[var(--spacing-page-x-lg)] py-10 lg:py-14">
           <a
             href={PAYHIP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="group block w-fit interactive"
+            className="type-label text-[var(--color-text-secondary)] hover:text-[var(--color-accent)] interactive link-line"
           >
-            <img
-              src="/images/payhip-store.png"
-              alt="the virus payhip store"
-              className="w-full max-w-[460px] h-auto lift"
-              loading="lazy"
-            />
-            <span className="inline-block mt-4 text-[clamp(2rem,4vw,4.5rem)] leading-[0.98] tracking-[-0.035em] text-[var(--color-text-primary)] group-hover:text-[var(--color-accent)] link-line w-fit">
-              visit the store ↗
-            </span>
+            visit the store ↗
           </a>
         </Reveal>
       </GridSection>

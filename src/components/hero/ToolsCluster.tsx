@@ -1,7 +1,7 @@
 /**
  * ToolsCluster
  *
- * A quiet piece of personal metadata next to "currently" — the three tools
+ * A quiet piece of personal metadata next to "currently" — the tools
  * used day to day. Deliberately restrained: no cards, no pills, no
  * proficiency bars. Icons sit at reduced visual intensity until hovered, at
  * which point the true brand colour and the tool's name appear.
@@ -48,6 +48,26 @@ const tools: Tool[] = [
           d="M15.9 15.7c-1.5 0-2.5-.7-2.6-1.9h1.5c.1.5.5.8 1.1.8.6 0 1-.3 1-.6 0-1.1-3.4-.4-3.4-2.7 0-1.1 1-1.9 2.4-1.9 1.4 0 2.4.7 2.5 1.9h-1.5c-.1-.4-.4-.7-1-.7-.5 0-.9.2-.9.6 0 1.1 3.4.3 3.4 2.7 0 1.2-1 2-2.5 1.8Z"
           fill="#31A8FF"
         />
+      </svg>
+    ),
+  },
+  {
+    name: "Illustrator",
+    rotate: "-1.5deg",
+    icon: (
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+        <rect x="1.5" y="3.5" width="21" height="17" rx="2" fill="#330000" />
+        <text
+          x="12"
+          y="15.6"
+          textAnchor="middle"
+          fontSize="9.5"
+          fontWeight="700"
+          fontFamily="Helvetica, Arial, sans-serif"
+          fill="#FF9A00"
+        >
+          Ai
+        </text>
       </svg>
     ),
   },

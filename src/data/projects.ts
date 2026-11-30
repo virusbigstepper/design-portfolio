@@ -85,6 +85,6 @@ export const projects: Project[] = [
 export const workCategories = [
   { number: "01", label: "Product Design" },
   { number: "02", label: "Branding" },
-  { number: "03", label: "Graphic Design" },
-  { number: "04", label: "Experiments" },
+  { number: "03", label: "visual archive" },
+  { number: "04", label: "carousels" },
 ];
