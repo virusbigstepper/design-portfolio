@@ -28,6 +28,12 @@ export function HeroThumb() {
       <span className="type-micro text-[var(--color-text-secondary)] link-line w-fit whitespace-nowrap">
         {THUMB.label}
       </span>
+      <img
+        src="/images/doodles/arrow.png"
+        alt=""
+        aria-hidden="true"
+        className="w-8 h-auto -scale-y-100 rotate-[200deg] -mt-1 ml-6"
+      />
     </a>
   );
 }

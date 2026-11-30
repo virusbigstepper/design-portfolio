@@ -38,6 +38,12 @@ export default function FictionPage() {
           <p className="text-[clamp(2rem,4vw,4.5rem)] leading-[0.98] tracking-[-0.035em] text-[var(--color-text-primary)] max-w-[900px]">
             no stories here yet. instead, a game: there are 3 easter eggs
             hidden on this site. good luck.
+            <img
+              src="/images/doodles/smiley.png"
+              alt=""
+              aria-hidden="true"
+              className="inline-block w-8 lg:w-10 h-auto ml-3 align-middle"
+            />
           </p>
         </Reveal>
       </GridSection>

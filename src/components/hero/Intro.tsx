@@ -24,6 +24,12 @@ export function Intro() {
         <UnderlinedWord>brand visuals</UnderlinedWord>, and I was a design
         intern at Gravity.
       </p>
+      <img
+        src="/images/doodles/squiggle.png"
+        alt=""
+        aria-hidden="true"
+        className="w-40 h-auto mt-2"
+      />
     </div>
   );
 }

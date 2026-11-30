@@ -48,9 +48,17 @@ export default function RandomThoughtsPage() {
 
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <h1 className="type-project-title text-[var(--color-text-primary)]">
-                random thoughts
-              </h1>
+              <div className="flex items-center gap-3">
+                <h1 className="type-project-title text-[var(--color-text-primary)]">
+                  random thoughts
+                </h1>
+                <img
+                  src="/images/doodles/asterisk.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="w-7 lg:w-9 h-auto -rotate-12"
+                />
+              </div>
 
               <p className="type-body-sm text-[var(--color-text-secondary)] mt-3 max-w-[380px]">
                 things that probably didn&apos;t need an essay.

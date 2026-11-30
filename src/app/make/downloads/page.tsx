@@ -40,6 +40,13 @@ export default function DownloadsPage() {
 
       <GridSection>
         <Reveal className="px-[var(--spacing-page-x)] lg:px-[var(--spacing-page-x-lg)] py-12 lg:py-20">
+          <img
+            src="/images/doodles/arrow.png"
+            alt=""
+            aria-hidden="true"
+            className="hidden lg:block w-14 h-auto ml-10 mb-6 rotate-6"
+          />
+          <br />
           <a
             href={PAYHIP_URL}
             target="_blank"
