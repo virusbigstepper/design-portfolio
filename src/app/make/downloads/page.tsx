@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 /** TODO(nilesh): replace with your real Payhip store URL. */
-const PAYHIP_URL = "[payhip link]";
+const PAYHIP_URL = "https://payhip.com/virusdzn";
 
 export default function DownloadsPage() {
   return (

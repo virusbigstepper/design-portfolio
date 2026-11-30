@@ -17,9 +17,9 @@ export type CourseEntry = {
 };
 
 export const books: BookEntry[] = [
-  { title: "[book title]", author: "[author]" },
-  { title: "[book title]", author: "[author]" },
-  { title: "[book title]", author: "[author]" },
+  { title: "Change by Design", author: "Tim Brown" },
+  { title: "The Design of Everyday Things", author: "Don Norman" },
+  { title: "Universal Principles of Design", author: "William Lidwell, Kritina Holden & Jill Butler" },
 ];
 
 export const courses: CourseEntry[] = [
