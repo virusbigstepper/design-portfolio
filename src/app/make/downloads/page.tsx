@@ -40,20 +40,21 @@ export default function DownloadsPage() {
 
       <GridSection>
         <Reveal className="px-[var(--spacing-page-x)] lg:px-[var(--spacing-page-x-lg)] py-12 lg:py-20">
-          <img
-            src="/images/doodles/arrow.png"
-            alt=""
-            aria-hidden="true"
-            className="hidden lg:block w-14 h-auto ml-10 mb-6 rotate-6"
-          />
-          <br />
           <a
             href={PAYHIP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[clamp(2rem,4vw,4.5rem)] leading-[0.98] tracking-[-0.035em] text-[var(--color-text-primary)] hover:text-[var(--color-accent)] link-line inline-block w-fit interactive"
+            className="group block w-fit interactive"
           >
-            visit the store ↗
+            <img
+              src="/images/payhip-store.png"
+              alt="the virus payhip store"
+              className="w-full max-w-[460px] h-auto lift"
+              loading="lazy"
+            />
+            <span className="inline-block mt-4 text-[clamp(2rem,4vw,4.5rem)] leading-[0.98] tracking-[-0.035em] text-[var(--color-text-primary)] group-hover:text-[var(--color-accent)] link-line w-fit">
+              visit the store ↗
+            </span>
           </a>
         </Reveal>
       </GridSection>
