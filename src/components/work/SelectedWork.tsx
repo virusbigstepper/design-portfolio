@@ -224,6 +224,38 @@ export function SelectedWork() {
           </div>
         </Reveal>
       </div>
+      {/* Row 3: Gravity brand book — cover plus the first pages, links to the full book. */}
+      <div className="grid-row-line">
+        <Reveal className="px-[var(--spacing-page-x)] lg:px-[var(--spacing-page-x-lg)] py-6 lg:py-8">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(168px,0.85fr)_3fr] gap-6 lg:gap-4 items-start">
+            <ProjectText
+              number="03"
+              title={gravityIdentity.title}
+              category={gravityIdentity.category}
+              description={gravityIdentity.description}
+              route={gravityIdentity.route}
+              linkLabel="open the book"
+            />
+            <div className="grid grid-cols-3 gap-2 lg:gap-2.5 w-full">
+              {["cover", "mark", "colour-primary"].map((p) => (
+                <a
+                  key={p}
+                  href={gravityIdentity.route}
+                  aria-label="Open the Gravity brand book"
+                  className="group block overflow-hidden"
+                >
+                  <img
+                    src={`/images/gravity-brand-book/${p}.png`}
+                    alt="Gravity brand book page"
+                    className="w-full h-auto border border-[var(--color-border)] lift"
+                    loading="lazy"
+                  />
+                </a>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+      </div>
     </section>
   );
 }

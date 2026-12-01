@@ -30,13 +30,13 @@ export const projects: Project[] = [
   },
   {
     id: "gravity-identity",
-    number: "02",
-    title: "gravity\nidentity",
+    number: "03",
+    title: "brand\nbook",
     category: "Brand Identity",
-    description: "Brand identity and logo design for Gravity.",
+    description: "Brand guidelines covering the mark, colour and type.",
     route: "/work/gravity-identity",
-    previewImage: null,
-    hasAssets: false,
+    previewImage: "/images/gravity-brand-book/cover.png",
+    hasAssets: true,
     weight: "secondary",
   },
   {
@@ -66,7 +66,7 @@ export const projects: Project[] = [
     number: "02",
     title: "carousels",
     category: "Graphic Design / Social",
-    description: "Social media carousels designed for Gravity.",
+    description: "Social media carousels, posts and more.",
     route: "/work/gravity-carousels",
     previewImage: null,
     previewImages: [
