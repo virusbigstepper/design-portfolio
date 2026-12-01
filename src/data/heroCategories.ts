@@ -45,6 +45,11 @@ const allHeroCategories: HeroCategory[] = [
     label: "carousels",
     route: "/work/gravity-carousels",
   },
+  {
+    number: "05",
+    label: "brand book",
+    route: "/work/gravity-identity",
+  },
 ];
 
 /** Visible categories, renumbered so the list never starts at 03. */
