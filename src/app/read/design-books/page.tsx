@@ -55,24 +55,32 @@ export default function DesignBooksPage() {
             <h2 className="type-label text-[var(--color-text-secondary)] mb-6">
               books
             </h2>
-            <ul className="flex flex-col gap-6">
+            <ul className="flex flex-col gap-14 lg:gap-20 pl-3 lg:pl-4">
               {books.map((book, i) => (
-                <li key={i} className="flex items-start gap-5">
+                <li
+                  key={i}
+                  className={[
+                    "flex items-center gap-6 lg:gap-10",
+                    i % 2 === 1 ? "lg:ml-[16%]" : "",
+                  ].join(" ")}
+                >
                   {book.image && (
                     <img
                       src={book.image}
                       alt={`${book.title} cover`}
-                      className="w-14 lg:w-16 h-auto object-cover shrink-0"
+                      className={[
+                        "w-24 lg:w-36 h-auto object-cover shrink-0 transition-transform duration-300 ease-out hover:-translate-y-2",
+                        ["-rotate-[5deg]", "rotate-[4deg]", "-rotate-[2deg]"][i % 3],
+                      ].join(" ")}
                       loading="lazy"
                     />
                   )}
                   <div>
-                    <p className="type-body text-[var(--color-text-primary)] max-w-[620px]">
+                    <p className="text-[clamp(1.75rem,3.4vw,3.5rem)] leading-[1] tracking-[-0.03em] text-[var(--color-text-primary)] max-w-[760px]">
                       {book.title}
-                      <span className="text-[var(--color-text-secondary)]">
-                        {" "}
-                        — {book.author}
-                      </span>
+                    </p>
+                    <p className="type-body-sm text-[var(--color-text-secondary)] mt-3">
+                      {book.author}
                     </p>
                     {book.note && (
                       <p className="type-body-sm text-[var(--color-text-muted)] mt-1 max-w-[520px]">
@@ -92,13 +100,12 @@ export default function DesignBooksPage() {
             <ul className="flex flex-col gap-6">
               {courses.map((course, i) => (
                 <li key={i}>
-                  <p className="type-body text-[var(--color-text-primary)] max-w-[620px]">
+                  <p className="text-[clamp(2rem,4.6vw,4.75rem)] leading-[0.98] tracking-[-0.035em] text-[var(--color-text-primary)] max-w-[900px]">
                     {course.title}
-                    <span className="text-[var(--color-text-secondary)]">
-                      {" "}
-                      — {course.instructor}
-                      {course.platform ? `, ${course.platform}` : ""}
-                    </span>
+                  </p>
+                  <p className="type-body-sm text-[var(--color-text-secondary)] mt-3">
+                    {course.instructor}
+                    {course.platform ? `, ${course.platform}` : ""}
                   </p>
                 </li>
               ))}

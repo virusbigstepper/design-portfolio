@@ -84,11 +84,11 @@ export default function DownloadsPage() {
                   <img
                     src={p.image}
                     alt={p.name}
-                    className="w-full h-auto lift"
+                    className="w-full h-auto transition-transform duration-300 ease-out group-hover:-translate-y-1.5 group-hover:-rotate-[0.8deg]"
                     loading="lazy"
                   />
                   <div className="flex items-baseline justify-between gap-4 mt-3">
-                    <span className="type-body-sm text-[var(--color-text-primary)] group-hover:text-[var(--color-accent)] link-line">
+                    <span className="text-[clamp(1.125rem,1.6vw,1.5rem)] leading-[1.1] tracking-[-0.02em] text-[var(--color-text-primary)] group-hover:text-[var(--color-accent)] link-line">
                       {p.name}
                     </span>
                     <span className="type-label text-[var(--color-text-secondary)]">

@@ -78,31 +78,41 @@ export default function ProcessPage() {
               src="/images/doodles/arrow.png"
               alt=""
               aria-hidden="true"
-              className="hidden lg:block w-14 h-auto ml-10 mt-6 rotate-6"
+              className="hidden lg:block w-14 h-auto ml-[13%] mt-6 -scale-x-100 -rotate-[2deg]"
             />
           </Reveal>
-          {processSteps.map((step) => (
+          {processSteps.map((step, i) => (
             <Reveal
               key={step.id}
-              className="relative border-b border-[var(--color-border)] py-12 lg:py-16"
+              className="relative border-b border-[var(--color-border)] py-14 lg:py-24"
             >
-              <p className="type-label text-[var(--color-accent)] tabular-nums">
-                {step.id}
-              </p>
-              <p className="type-body text-[var(--color-text-primary)] max-w-[620px] mt-3">
-                {step.title}
-              </p>
-              <p className="type-body-sm text-[var(--color-text-muted)] mt-1 max-w-[520px]">
-                {step.text}
-                {step.id === "03" && (
-                  <img
-                    src="/images/doodles/smiley.png"
-                    alt=""
-                    aria-hidden="true"
-                    className="inline-block w-5 h-auto ml-2 align-middle"
-                  />
-                )}
-              </p>
+              <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-8">
+                <p className="type-index text-[var(--color-accent)] tabular-nums lg:col-span-2">
+                  {step.id}
+                </p>
+                <div
+                  className={
+                    i % 2 === 1
+                      ? "lg:col-start-5 lg:col-span-8"
+                      : "lg:col-start-3 lg:col-span-9"
+                  }
+                >
+                  <p className="text-[clamp(2rem,4.6vw,4.75rem)] leading-[0.98] tracking-[-0.035em] text-[var(--color-text-primary)]">
+                    {step.title}
+                    {step.id === "03" && (
+                      <img
+                        src="/images/doodles/smiley.png"
+                        alt=""
+                        aria-hidden="true"
+                        className="inline-block w-7 lg:w-10 h-auto ml-3 align-middle rotate-6"
+                      />
+                    )}
+                  </p>
+                  <p className="type-body-sm text-[var(--color-text-muted)] mt-5 max-w-[420px]">
+                    {step.text}
+                  </p>
+                </div>
+              </div>
             </Reveal>
           ))}
         </div>
