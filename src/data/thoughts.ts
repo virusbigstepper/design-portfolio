@@ -12,6 +12,12 @@ export type Thought = {
   layout: ThoughtLayout;
   image?: string;
   caption?: string;
+  /** Bigger body text for entries that read too small at the default size. */
+  bigText?: boolean;
+  /** A word inside `text` that gets painted a specific colour. */
+  accent?: { word: string; color: string };
+  /** An album cover that floats on hover and opens a link (easter egg). */
+  cover?: { src: string; alt: string; href: string };
 };
 
 export const thoughts: Thought[] = [
@@ -20,12 +26,19 @@ export const thoughts: Thought[] = [
     meta: "28.07.26",
     text: "i was designing one day and realized i hate yellow.",
     layout: "small",
+    bigText: true,
   },
   {
     id: "006",
     meta: "listening",
     text: "one more night is an insanely good track.",
     layout: "right",
+    bigText: true,
+    cover: {
+      src: "/images/reading/overexposed.jpg",
+      alt: "Maroon 5, Overexposed album cover",
+      href: "https://www.youtube.com/watch?v=fwK7ggA3-bU",
+    },
   },
   {
     id: "005",
@@ -37,6 +50,7 @@ export const thoughts: Thought[] = [
     id: "004",
     text: "manchester is red.",
     layout: "large",
+    accent: { word: "red", color: "#E10600" },
   },
   {
     id: "003",
