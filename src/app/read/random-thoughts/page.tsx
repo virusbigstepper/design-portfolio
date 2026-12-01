@@ -114,15 +114,52 @@ export default function RandomThoughtsPage() {
                       : "",
                   ].join(" ")}
                 >
+                  <div className={thought.cover ? "flex items-center gap-6 lg:gap-8" : undefined}>
                   <p
                     className={
                       thought.layout === "large"
                         ? "text-[clamp(2rem,4vw,4.5rem)] leading-[0.98] tracking-[-0.035em] text-[var(--color-text-primary)]"
-                        : "type-body text-[var(--color-text-primary)] max-w-[620px]"
+                        : thought.bigText
+                          ? "text-[clamp(1.5rem,2.4vw,2.25rem)] leading-[1.15] tracking-[-0.02em] text-[var(--color-text-primary)] max-w-[620px]"
+                          : "type-body text-[var(--color-text-primary)] max-w-[620px]"
                     }
                   >
-                    {thought.text}
+                    {thought.accent
+                      ? thought.text
+                          .split(thought.accent.word)
+                          .flatMap((part, i, arr) =>
+                            i < arr.length - 1
+                              ? [
+                                  part,
+                                  <span
+                                    key={i}
+                                    style={{ color: thought.accent!.color }}
+                                  >
+                                    {thought.accent!.word}
+                                  </span>,
+                                ]
+                              : [part],
+                          )
+                      : thought.text}
                   </p>
+                  {thought.cover && (
+                    <a
+                      href={thought.cover.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="open one more night on youtube"
+                      className="group block shrink-0 w-[88px] lg:w-[104px] rotate-[7deg]"
+                    >
+                      <Image
+                        src={thought.cover.src}
+                        alt={thought.cover.alt}
+                        width={500}
+                        height={454}
+                        className="w-full h-auto transition-transform duration-300 ease-out group-hover:-translate-y-2"
+                      />
+                    </a>
+                  )}
+                  </div>
 
                         {thought.image && (
                         <figure className="mt-8 lg:mt-10 w-full max-w-[460px] lg:ml-16">
