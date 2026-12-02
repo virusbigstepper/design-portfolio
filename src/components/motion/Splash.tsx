@@ -56,7 +56,7 @@ export function Splash() {
   return (
     <div className="splash-overlay" aria-hidden="true">
       {/* Same asset as the persistent VirusMark so the landing reads as the
-          mark "dropping" into its corner. Sized to the mark's real 36px so
+          mark "dropping" into its corner. Laid out at 180px (scaled down by CSS) so
           the travel ends exactly on the live control underneath. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img

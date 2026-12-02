@@ -1218,23 +1218,26 @@ html.has-splash body {
   overflow: hidden;
 }
 
-/* Starts at the VirusMark's exact resting geometry (36px image centred in
-   its 44px hit area) translated to viewport centre at 5x. */
+/* Laid out at its BIG size (180px) so the browser rasterizes it sharp at
+   centre, then scaled DOWN to 0.2 (= 36px) on the pan. Its centre is kept
+   on the corner mark's centre, so translate(0,0) scale(0.2) lands exactly
+   on the live VirusMark. */
 .splash-mark {
   position: absolute;
-  right: calc(var(--spacing-page-x) + 4px);
-  bottom: 36px;
-  width: 36px;
+  right: calc(var(--spacing-page-x) + 22px - 90px);
+  bottom: calc(36px + 10px - 50px);
+  width: 180px;
   height: auto;
   opacity: 0;
+  will-change: transform, opacity;
   filter: brightness(0) invert(1);
   --splash-cx: calc(42px - 50vw);
   --splash-cy: calc(46px - 50vh);
 }
 @media (min-width: 1024px) {
   .splash-mark {
-    right: calc(var(--spacing-page-x-lg) + 4px);
-    bottom: 44px;
+    right: calc(var(--spacing-page-x-lg) + 22px - 90px);
+    bottom: calc(44px + 10px - 50px);
     --splash-cx: calc(62px - 50vw);
     --splash-cy: calc(54px - 50vh);
   }
@@ -1254,27 +1257,22 @@ html.has-splash .splash-mark {
   0%, 22% {
     opacity: 0;
     filter: brightness(0) invert(1);
-    transform: translate(var(--splash-cx), var(--splash-cy)) scale(4.6);
+    transform: translate(var(--splash-cx), var(--splash-cy)) scale(0.92);
   }
-  50% {
+  50%, 58% {
     opacity: 0.95;
     filter: brightness(0) invert(1);
-    transform: translate(var(--splash-cx), var(--splash-cy)) scale(5);
-  }
-  58% {
-    opacity: 0.95;
-    filter: brightness(0) invert(1);
-    transform: translate(var(--splash-cx), var(--splash-cy)) scale(5);
+    transform: translate(var(--splash-cx), var(--splash-cy)) scale(1);
   }
   90% {
     opacity: 0.7;
     filter: brightness(1) invert(0);
-    transform: translate(0, 0) scale(1);
+    transform: translate(0, 0) scale(0.2);
   }
   100% {
     opacity: 0;
     filter: brightness(1) invert(0);
-    transform: translate(0, 0) scale(1);
+    transform: translate(0, 0) scale(0.2);
   }
 }
 
