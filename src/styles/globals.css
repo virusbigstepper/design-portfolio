@@ -1281,3 +1281,47 @@ html.has-splash .splash-mark {
     display: none;
   }
 }
+
+/* Hero chrome-script wordmark (mock, no band). The h1's real text keeps
+   its layout box but is transparent; his transparent-background artwork is
+   painted over it via an inline SVG whose xMinYMid meet fitting matches
+   `left center / contain` exactly, at every viewport. Hover crossfades to
+   his deep-blue export. The fullstop easter-egg trigger is the transparent
+   circle on the artwork's own dot. The egg sequence, the photo click egg
+   and all keyboard behaviour are untouched. */
+.wordmark-art {
+  color: transparent;
+}
+.wordmark-art span {
+  color: transparent !important;
+}
+.wordmark-art-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.wordmark-art-blue,
+.wordmark-art-silver-nodot,
+.wordmark-art-blue-nodot {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.wordmark-art:hover .wordmark-art-blue {
+  opacity: 1;
+}
+/* While the fullstop egg runs, swap to the dotless artwork so the name
+   genuinely loses its dot (in whichever colour state is showing). */
+.wordmark-art.egg-running .wordmark-art-silver,
+.wordmark-art.egg-running .wordmark-art-blue {
+  opacity: 0;
+}
+.wordmark-art.egg-running .wordmark-art-silver-nodot {
+  opacity: 1;
+}
+.wordmark-art.egg-running:hover .wordmark-art-silver-nodot {
+  opacity: 0;
+}
+.wordmark-art.egg-running:hover .wordmark-art-blue-nodot {
+  opacity: 1;
+}

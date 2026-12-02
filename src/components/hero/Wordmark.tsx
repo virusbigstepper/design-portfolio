@@ -114,7 +114,7 @@ export function Wordmark() {
   /* Hidden period easter egg                                           */
   /* ------------------------------------------------------------------ */
 
-  const periodRef = useRef<HTMLSpanElement>(null);
+  const periodRef = useRef<SVGCircleElement>(null);
   const [eggEnabled, setEggEnabled] = useState(false);
   /** idle -> the real period is visible and interaction is possible.
    *  running -> real period is hidden; the temporary layer owns the visual
@@ -139,6 +139,23 @@ export function Wordmark() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setEggEnabled(finePointer && !reduced);
   }, []);
+
+  /* The dotless artwork variants and the falling-dot slice are only needed
+     once the fullstop egg can run. Prefetch them in the background on
+     capable devices so they are cached by the time anyone hovers, and mount
+     the <image> nodes only while the egg runs (keeps ~750KB off first paint
+     on mobile, where the egg never runs). */
+  useEffect(() => {
+    if (!eggEnabled) return;
+    for (const src of [
+      "/images/personal/name-chrome-nodot.png",
+      "/images/personal/name-chrome-blue-nodot.png",
+      "/images/personal/name-chrome-dot.png",
+    ]) {
+      const img = new Image();
+      img.src = src;
+    }
+  }, [eggEnabled]);
 
   const clearHoverTimer = useCallback(() => {
     if (hoverTimerRef.current !== null) {
@@ -368,21 +385,44 @@ export function Wordmark() {
             toggle();
           }
         }}
-        className="wordmark-trigger type-display text-[var(--color-text-primary)] select-none relative z-10 w-fit"
+        className={`wordmark-art ${eggPhase === "running" ? "egg-running" : ""} wordmark-trigger type-display text-[var(--color-text-primary)] select-none relative z-10 w-fit`}
       >
         nilesh ranjan
-        <span
-          ref={periodRef}
-          onPointerEnter={onPeriodPointerEnter}
-          onPointerLeave={onPeriodPointerLeave}
-          style={{
-            opacity: eggPhase === "running" && !restoring ? 0 : 1,
-            transition: `opacity ${TEMP_PERIOD_FADE_MS}ms ease`,
-          }}
-          className="text-[var(--color-accent)]"
+        <span className="text-[var(--color-accent)]">.</span>
+        {/* Artwork layer: his silver chrome wordmark, his deep-blue export
+            on hover, and the fullstop easter-egg trigger re-aimed at the
+            artwork's own dot. An inline SVG with xMinYMid meet fitting
+            matches a `left center / contain` background at every viewport,
+            so the transparent circle always sits on the painted fullstop
+            (dot measured in the asset: center 1123.6, 174.5 of 1150x315).
+            periodRef and the hover handlers move onto the circle unchanged;
+            the egg sequence itself is untouched. */}
+        <svg
+          aria-hidden="true"
+          className="wordmark-art-svg"
+          viewBox="0 0 1150 315"
+          preserveAspectRatio="xMinYMid meet"
         >
-          .
-        </span>
+          <image href="/images/personal/name-chrome.png" width="1150" height="315" className="wordmark-art-silver" />
+          <image href="/images/personal/name-chrome-blue.png" width="1150" height="315" className="wordmark-art-blue" />
+          {eggPhase === "running" && (
+            <>
+              <image href="/images/personal/name-chrome-nodot.png" width="1150" height="315" className="wordmark-art-silver-nodot" />
+              <image href="/images/personal/name-chrome-blue-nodot.png" width="1150" height="315" className="wordmark-art-blue-nodot" />
+            </>
+          )}
+          <circle
+            ref={periodRef}
+            onPointerEnter={onPeriodPointerEnter}
+            onPointerLeave={onPeriodPointerLeave}
+            className="wordmark-art-dot"
+            cx={1123.6}
+            cy={174.5}
+            r={35}
+            fill="transparent"
+            pointerEvents="all"
+          />
+        </svg>
       </h1>
 
       {/* Hidden period easter egg — temporary layer. Both pieces are
@@ -393,19 +433,24 @@ export function Wordmark() {
           Neither ever affects layout. */}
       {eggPhase === "running" && eggBox && (
         <>
+          {/* The falling piece is the artwork's own fullstop (sliced from
+              his blue export, with its glow), sized and centred on the
+              measured trigger box so it starts exactly on the painted dot
+              at any viewport. Same timing and fall as before. */}
           <span
             ref={fallingPeriodRef}
             aria-hidden="true"
-            className="type-display text-[var(--color-accent)] fixed z-10 select-none pointer-events-none"
+            className="fixed z-10 select-none pointer-events-none"
             style={{
-              left: eggBox.left,
-              top: eggBox.top,
+              left: eggBox.left + (eggBox.width * (1 - 53 / 70)) / 2,
+              top: eggBox.top + (eggBox.height * (1 - 51 / 70)) / 2,
+              width: (eggBox.width * 53) / 70,
+              height: (eggBox.height * 51) / 70,
+              background: 'url("/images/personal/name-chrome-dot.png") center / contain no-repeat',
               opacity: restoring ? 0 : 1,
               transition: `opacity ${TEMP_PERIOD_FADE_MS}ms ease`,
             }}
-          >
-            .
-          </span>
+          />
 
           {/* Positioning wrapper: fixed at the settled period's vertical
               center, on whichever side has room. The reveal motion itself
