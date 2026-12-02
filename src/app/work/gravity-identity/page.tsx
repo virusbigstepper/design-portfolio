@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { GridSection } from "@/components/layout/Grid";
 import { WorkPageShell } from "@/components/work/WorkPageShell";
 import { Reveal } from "@/components/motion/Reveal";
+import { AutoScrollStrip } from "@/components/work/AutoScrollStrip";
 import { projects } from "@/data/projects";
 
 export const metadata: Metadata = {
@@ -88,7 +89,7 @@ export default function GravityIdentityPage() {
               scroll sideways →
             </span>
           </div>
-          <div className="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-px-[var(--spacing-page-x-lg)] pb-2">
+          <AutoScrollStrip className="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-px-[var(--spacing-page-x-lg)] pb-2">
             {SPREADS.map((spread, i) => (
               <figure
                   key={spread.src}
@@ -113,7 +114,7 @@ export default function GravityIdentityPage() {
                 </figcaption>
               </figure>
             ))}
-          </div>
+          </AutoScrollStrip>
         </div>
       </GridSection>
 
