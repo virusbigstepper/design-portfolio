@@ -3,6 +3,7 @@ import { fontDisplay, fontBody } from "@/lib/fonts";
 import { AudioProvider } from "@/components/audio/AudioProvider";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { VirusMark } from "@/components/layout/VirusMark";
+import { Splash } from "@/components/motion/Splash";
 import "@/styles/globals.css";
 
 const SITE_URL = "https://nileshranjan.me";
@@ -44,6 +45,18 @@ export default function RootLayout({
         <noscript>
           <style>{`[data-reveal],[data-reveal] .stagger-child{opacity:1 !important;transform:none !important}`}</style>
         </noscript>
+        {/*
+          Splash gate (mock): decides BEFORE first paint whether the intro
+          plays, so the blue overlay covers the very first frame with no flash
+          of the page beneath. Homepage only, once per session, never under
+          reduced motion; `?splash` forces it for demos. Any storage error
+          just means the splash plays again next load.
+        */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(location.pathname==="/"&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&(new URLSearchParams(location.search).has("splash")||!sessionStorage.getItem("nr-splash-seen")))document.documentElement.classList.add("has-splash")}catch(e){}`,
+          }}
+        />
       </head>
       <body>
         {/*
@@ -53,6 +66,10 @@ export default function RootLayout({
         */}
         <AudioProvider>
           <PageTransition>{children}</PageTransition>
+          {/* Splash intro overlay (mock). Renders markup only; the inline
+              gate above and CSS decide visibility and timing. Sits outside
+              PageTransition like VirusMark so navigation never replays it. */}
+          <Splash />
           {/* Persistent personal signature mark / home control. Outside the
               PageTransition so it never re-animates on navigation. */}
           <VirusMark />

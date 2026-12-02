@@ -1185,3 +1185,101 @@ body {
   .cursor-label { display: none !important; }
 }
 
+
+/* -------------------------------------------------------------------------
+   Splash intro v2 (mock) — ~1.9s. Blue screen; white virus mark fades in
+   softly at centre; it then pans to the VirusMark's bottom-right spot while
+   the blue FADES out (no slide) and the mark turns from white to its normal
+   black. At the end it sits exactly on the real VirusMark and fades out in
+   place, so there is a hand-off, never a second lingering copy.
+   Only active when the inline layout script adds `has-splash` (homepage,
+   once per session, never under reduced motion).
+   ------------------------------------------------------------------------- */
+.splash-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 80; /* above content and VirusMark (z-40), below Focus Mode (z-100) */
+  cursor: pointer;
+}
+.splash-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent);
+}
+html.has-splash .splash-overlay {
+  display: block;
+}
+html.has-splash .splash-overlay::before {
+  animation: splash-bg 2600ms ease-in-out forwards;
+}
+html.has-splash body {
+  overflow: hidden;
+}
+
+/* Starts at the VirusMark's exact resting geometry (36px image centred in
+   its 44px hit area) translated to viewport centre at 5x. */
+.splash-mark {
+  position: absolute;
+  right: calc(var(--spacing-page-x) + 4px);
+  bottom: 36px;
+  width: 36px;
+  height: auto;
+  opacity: 0;
+  filter: brightness(0) invert(1);
+  --splash-cx: calc(42px - 50vw);
+  --splash-cy: calc(46px - 50vh);
+}
+@media (min-width: 1024px) {
+  .splash-mark {
+    right: calc(var(--spacing-page-x-lg) + 4px);
+    bottom: 44px;
+    --splash-cx: calc(62px - 50vw);
+    --splash-cy: calc(54px - 50vh);
+  }
+}
+html.has-splash .splash-mark {
+  animation: splash-mark 2600ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@keyframes splash-bg {
+  0%, 56% { opacity: 1; }
+  95%, 100% { opacity: 0; }
+}
+
+/* Blue stands alone for the first ~0.55s, THEN the white mark fades in
+   gradually (22% to 50%), holds, then pans home while the blue fades. */
+@keyframes splash-mark {
+  0%, 22% {
+    opacity: 0;
+    filter: brightness(0) invert(1);
+    transform: translate(var(--splash-cx), var(--splash-cy)) scale(4.6);
+  }
+  50% {
+    opacity: 0.95;
+    filter: brightness(0) invert(1);
+    transform: translate(var(--splash-cx), var(--splash-cy)) scale(5);
+  }
+  58% {
+    opacity: 0.95;
+    filter: brightness(0) invert(1);
+    transform: translate(var(--splash-cx), var(--splash-cy)) scale(5);
+  }
+  90% {
+    opacity: 0.7;
+    filter: brightness(1) invert(0);
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    filter: brightness(1) invert(0);
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.has-splash .splash-overlay {
+    display: none;
+  }
+}
