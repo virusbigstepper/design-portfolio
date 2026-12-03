@@ -10,14 +10,11 @@ import { useAudio } from "@/components/audio/AudioProvider";
  *
  * Display rules:
  * - lowercase
- * - italic (synthesized oblique — Space Grotesk ships upright only)
- * - Space Grotesk 500 (the ONLY place the display face is used)
+ * - Space Grotesk 500, upright (the ONLY place the display face is used)
  * - extremely large — spans ~75-85% of viewport width on desktop
  * - left-aligned
  * - tight tracking (-0.05em)
- * - the full name AND its period carry a selection-style blue highlight
- *   that sweeps in once on load, then persists (see .wm-highlight in
- *   globals.css); the period keeps its own span inside the highlight so the
+ * - plain text, no highlight box; the period keeps its own span so the
  *   fullstop egg still owns it
  *
  * Glyph integrity: all size/leading/tracking still lives in `.type-display`,
@@ -374,7 +371,7 @@ export function Wordmark() {
         }}
         className="wordmark-trigger type-display text-[var(--color-text-primary)] select-none relative z-10 w-fit"
       >
-        <span className="wm-highlight">
+        <span className="wm-nobox">
           nilesh ranjan
           <span
             ref={periodRef}
