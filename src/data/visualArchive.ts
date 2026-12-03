@@ -24,7 +24,7 @@
  * which means an active filter re-packs into the same collage language instead
  * of collapsing into a uniform grid.
  *
- * Counts: 61 pieces — 11 covers, 2 experiments, 4 graphics, 29 headers, 15 posters.
+ * Counts: 62 pieces — 11 covers, 2 experiments, 4 graphics, 30 headers, 15 posters.
  */
 
 export type ArchiveKind = "image" | "animated" | "video";
@@ -265,6 +265,18 @@ export const archiveItems: ArchiveItem[] = [
     "ratio": 1,
     "category": "covers",
     "title": "click that"
+  },
+  {
+    "id": "chrome-type",
+    "source": "chrome type.png",
+    "kind": "image",
+    "src": "/images/archive/w800/chrome-type.webp",
+    "full": "/images/archive/w1600/chrome-type.webp",
+    "width": 1200,
+    "height": 385,
+    "ratio": 3.1169,
+    "category": "headers",
+    "title": "chrome type"
   },
   {
     "id": "codenheimers2",
@@ -800,6 +812,11 @@ export const archiveSequence: ArchiveSequenceEntry[] = [
   {
     "id": "20thcenturyboys",
     "span": 12,
+    "pull": 0
+  },
+  {
+    "id": "chrome-type",
+    "span": 8,
     "pull": 0
   },
   {
