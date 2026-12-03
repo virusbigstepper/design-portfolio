@@ -8,16 +8,20 @@ import { useAudio } from "@/components/audio/AudioProvider";
  *
  * "nilesh ranjan." — the primary visual identity of the portfolio.
  *
- * Display rules (unchanged):
+ * Display rules:
  * - lowercase
- * - italic
- * - Instrument Serif (the ONLY place the display serif is used)
+ * - italic (synthesized oblique — Space Grotesk ships upright only)
+ * - Space Grotesk 500 (the ONLY place the display face is used)
  * - extremely large — spans ~75-85% of viewport width on desktop
  * - left-aligned
- * - includes the period (intentional)
+ * - tight tracking (-0.05em)
+ * - the full name AND its period carry a selection-style blue highlight
+ *   that sweeps in once on load, then persists (see .wm-highlight in
+ *   globals.css); the period keeps its own span inside the highlight so the
+ *   fullstop egg still owns it
  *
  * Glyph integrity: all size/leading/tracking still lives in `.type-display`,
- * whose line-height is tuned to Instrument Serif's real vertical metrics so the
+ * whose line-height is tuned to Space Grotesk's real vertical metrics so the
  * descender of the "j" in "ranjan" renders in full.
  *
  * ---------------------------------------------------------------------------
@@ -370,18 +374,20 @@ export function Wordmark() {
         }}
         className="wordmark-trigger type-display text-[var(--color-text-primary)] select-none relative z-10 w-fit"
       >
-        nilesh ranjan
-        <span
-          ref={periodRef}
-          onPointerEnter={onPeriodPointerEnter}
-          onPointerLeave={onPeriodPointerLeave}
-          style={{
-            opacity: eggPhase === "running" && !restoring ? 0 : 1,
-            transition: `opacity ${TEMP_PERIOD_FADE_MS}ms ease`,
-          }}
-          className="text-[var(--color-accent)]"
-        >
-          .
+        <span className="wm-highlight">
+          nilesh ranjan
+          <span
+            ref={periodRef}
+            onPointerEnter={onPeriodPointerEnter}
+            onPointerLeave={onPeriodPointerLeave}
+            style={{
+              opacity: eggPhase === "running" && !restoring ? 0 : 1,
+              transition: `opacity ${TEMP_PERIOD_FADE_MS}ms ease`,
+            }}
+            className="text-[var(--color-accent)]"
+          >
+            .
+          </span>
         </span>
       </h1>
 

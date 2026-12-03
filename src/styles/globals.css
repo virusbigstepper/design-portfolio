@@ -7,7 +7,7 @@
 @theme {
   /* Typography — font family tokens.
      The inner var() is injected by next/font (see src/lib/fonts.ts). */
-  --font-display: var(--font-instrument-serif), "Georgia", serif;
+  --font-display: var(--font-space-grotesk), "Helvetica Neue", "Arial", sans-serif;
   --font-sans: var(--font-manrope), "Helvetica Neue", "Arial", sans-serif;
 
   /* Type scale — every font-size in the site resolves to one of these.
@@ -17,7 +17,7 @@
      at weight 500 with -0.02em tracking that is ~161px at 36px and ~178px at
      40px. The panel's text column resolves to 157-173px between roughly
      1600-1780px viewport, so a 40px cap would overflow the column there. */
-  --text-display: clamp(4.5rem, 17vw, 18rem);
+  --text-display: clamp(3.5rem, 14vw, 14rem);
   --text-project-title: clamp(1.5rem, 2.5vw, 2.25rem);
   --text-section-title: clamp(1.5rem, 2vw, 1.875rem);
   --text-body-large: clamp(1.5rem, 2.8vw, 2.25rem);
@@ -30,25 +30,23 @@
 
   /* Line heights.
 
-     --leading-display is derived from Instrument Serif Italic's real metrics,
+     --leading-display is derived from Space Grotesk 500's real metrics,
      read from the font binary (unitsPerEm 1000):
-       hhea ascent            =  0.990em
-       hhea descent           = -0.310em   (content box = 1.300em, lineGap 0)
-       deepest glyph in use   = -0.215em   (the "j" of "ranjan")
-       tallest glyph in use   =  0.743em   (the "l"/"h")
+       hhea ascent            =  0.984em
+       hhea descent           = -0.292em   (content box = 1.276em, lineGap 0)
+       deepest glyph in use   = -0.200em   (the "j" of "ranjan")
+       tallest glyph in use   =  0.700em   (the "l"/"h")
 
      For a single line, the space below the baseline inside the block box is
-     (line-height / 2) - 0.34em. Solving (LH/2) - 0.34 >= 0.215 gives a hard
-     minimum of LH = 1.11, but that leaves only 0.005em of clearance (~0.4px at
-     the mobile 72px size) which antialiasing can eat. LH = 1.18 gives 0.035em
-     of real clearance — about 2.5px at 72px and 10px at 288px — while staying
-     tight enough to read as display type. Ascender headroom is 0.93em against
-     0.743em of ink, so nothing clips at the top either.
+     (line-height / 2) - 0.346em. Solving (LH/2) - 0.346 >= 0.200 gives a hard
+     minimum of LH = 1.092. LH = 1.12 gives 0.214em of real clearance — about
+     15px at 72px — so the "j" descender and the selection-highlight box under
+     it render in full.
 
-     This font's hhea ascent (0.990em) sits well above its actual lowercase ink
-     (0.743em), so some optical space above the wordmark is inherent to the
-     face. It is metric space, not padding. */
-  --leading-display: 1.18;
+     This font's hhea ascent (0.984em) sits well above its actual lowercase
+     ink (0.700em), so some optical space above the wordmark is inherent to
+     the face. It is metric space, not padding. */
+  --leading-display: 1.12;
   --leading-tight-display: 1.15;
   --leading-body: 1.6;
   --leading-snug: 1.35;
@@ -181,16 +179,62 @@ body {
   font-family: var(--font-sans);
 }
 
-/* DISPLAY — the wordmark only. Instrument Serif italic, oversized.
-   line-height is set to fully contain Instrument Serif's ascender and
-   descender so the "j" in "ranjan" is never clipped. */
+/* DISPLAY — the wordmark only. Space Grotesk 500, synthesized oblique
+   (the face ships upright only; the italic lean is part of the chosen look),
+   oversized. line-height is set to fully contain Space Grotesk's descender
+   and the selection-highlight box (see --leading-display). */
 .type-display {
   font-family: var(--font-display);
   font-style: italic;
-  font-weight: 400;
+  font-weight: 500;
   font-size: var(--text-display);
   line-height: var(--leading-display);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.05em;
+}
+
+/* WORDMARK SELECTION HIGHLIGHT — the full first+last name sits in a
+   selection-style box in the site blue. On load the box sweeps in left to
+   right once, then persists. Timed off the same `has-splash` gate as the
+   splash so the sweep plays right as the splash lifts (or immediately when
+   the splash is skipped); reduced motion shows the end state instantly.
+
+   Box geometry, from Space Grotesk's metrics: ink runs from -0.20em ("j") to
+   +0.70em ("l"/"h") around the baseline; with line-height 1.12 the baseline
+   sits 0.906em below the span's top edge, so top 0.13em / bottom -0.05em
+   wraps the ink with even breathing room and a slight selection overhang. */
+.wm-highlight {
+  position: relative;
+  color: var(--color-accent);
+}
+
+.wm-highlight::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0.13em;
+  bottom: -0.05em;
+  left: -0.08em;
+  right: -0.05em;
+  background: color-mix(in srgb, var(--color-accent) 22%, transparent);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+html:not(.has-splash) .wm-highlight::before {
+  animation: wm-select 700ms cubic-bezier(0.65, 0, 0.2, 1) 150ms forwards;
+}
+
+@keyframes wm-select {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wm-highlight::before {
+    animation: none;
+    transform: scaleX(1);
+  }
 }
 
 /* PROJECT TITLE — sans, never the display serif. Medium for confidence. */
@@ -337,7 +381,7 @@ body {
 /* Tall laptops / short desktops — approx 1440x900, 1700x900 */
 @media (min-width: 1024px) and (max-height: 900px) {
   :root {
-    --text-display: clamp(4rem, 14.5vw, 15rem);
+    --text-display: clamp(3.5rem, 13.5vw, 12.5rem);
     --hero-wordmark-py: 1.25rem;
     --hero-row-pt: 1.5rem;
     --hero-row-pb: 2.5rem;
@@ -353,7 +397,7 @@ body {
    than compressed to the minimum that merely fits. */
 @media (min-width: 1024px) and (max-height: 820px) {
   :root {
-    --text-display: clamp(3.75rem, 13.5vw, 13rem);
+    --text-display: clamp(3.25rem, 12.5vw, 11rem);
     --hero-wordmark-py: 1.1rem;
     --hero-row-pt: 1.25rem;
     --hero-row-pb: 2rem;
@@ -367,7 +411,7 @@ body {
 /* Shorter laptop viewports once browser chrome is subtracted */
 @media (min-width: 1024px) and (max-height: 740px) {
   :root {
-    --text-display: clamp(3rem, 11vw, 10rem);
+    --text-display: clamp(2.75rem, 10.5vw, 9rem);
     --hero-wordmark-py: 0.75rem;
     --hero-row-pt: 1rem;
     --hero-row-pb: 1.5rem;
@@ -381,7 +425,7 @@ body {
 /* Very short windows — keeps everything in view rather than cropping it */
 @media (min-width: 1024px) and (max-height: 660px) {
   :root {
-    --text-display: clamp(2.75rem, 9.5vw, 8rem);
+    --text-display: clamp(2.5rem, 8.5vw, 7rem);
     --hero-wordmark-py: 0.5rem;
     --hero-row-pt: 0.75rem;
     --hero-row-pb: 1.25rem;

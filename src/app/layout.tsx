@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { fontDisplay, fontBody } from "@/lib/fonts";
+import { fontBody, fontDisplay } from "@/lib/fonts";
 import { AudioProvider } from "@/components/audio/AudioProvider";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { VirusMark } from "@/components/layout/VirusMark";

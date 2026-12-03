@@ -1,4 +1,4 @@
-import { Instrument_Serif, Manrope } from "next/font/google";
+import { Manrope, Space_Grotesk } from "next/font/google";
 
 /**
  * Font loading — single source of truth.
@@ -12,16 +12,15 @@ import { Instrument_Serif, Manrope } from "next/font/google";
  */
 
 /**
- * DISPLAY — Instrument Serif.
- * Used deliberately for ONE element: the "nilesh ranjan." wordmark (italic).
+ * DISPLAY — Space Grotesk (variable 300-700).
+ * Used deliberately for ONE element: the "nilesh ranjan." wordmark.
  * Its rarity is intentional; it is not a general heading face.
- * Instrument Serif ships a single weight (400) in normal + italic.
+ * Space Grotesk ships upright only — the wordmark's italic is the browser's
+ * synthesized oblique, accepted as part of the chosen look.
  */
-export const fontDisplay = Instrument_Serif({
+export const fontDisplay = Space_Grotesk({
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
+  variable: "--font-space-grotesk",
   display: "swap",
 });
 
