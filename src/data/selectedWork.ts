@@ -64,6 +64,16 @@ const allSelectedWork: SelectedWorkEntryInternal[] = [
   },
   {
     number: "03",
+    title: "visual\narchive",
+    discipline: "Experimental Graphics",
+    year: "ongoing",
+    description: "Posters, layouts, covers and visual experiments.",
+    route: "/archive",
+    preview: "archive",
+    previewLabel: "Visual archive artwork",
+  },
+  {
+    number: "04",
     title: "carousels",
     discipline: "Graphic Design",
     year: "2026",
@@ -72,16 +82,6 @@ const allSelectedWork: SelectedWorkEntryInternal[] = [
     route: "/work/gravity-carousels",
     preview: "carousels",
     previewLabel: "carousel covers",
-  },
-  {
-    number: "04",
-    title: "visual\narchive",
-    discipline: "Experimental Graphics",
-    year: "ongoing",
-    description: "Posters, layouts, covers and visual experiments.",
-    route: "/archive",
-    preview: "archive",
-    previewLabel: "Visual archive artwork",
   },
 ];
 

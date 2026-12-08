@@ -136,6 +136,39 @@ export function SelectedWork() {
       </div>
       )}
 
+      {/* Row 1: Gravity brand book — cover plus the first pages, links to the full book. */}
+      <div className="grid-row-line">
+        <Reveal className="px-[var(--spacing-page-x)] lg:px-[var(--spacing-page-x-lg)] py-6 lg:py-8">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(168px,0.85fr)_3fr] gap-6 lg:gap-4 items-start">
+            <ProjectText
+              number="01"
+              title={gravityIdentity.title}
+              category={gravityIdentity.category}
+              description={gravityIdentity.description}
+              route={gravityIdentity.route}
+              linkLabel="open the book"
+            />
+            <div className="grid grid-cols-3 gap-2 lg:gap-2.5 w-full">
+              {["cover", "mark", "colour-primary"].map((p) => (
+                <a
+                  key={p}
+                  href={gravityIdentity.route}
+                  aria-label="Open the Gravity brand book"
+                  className="group block overflow-hidden"
+                >
+                  <img
+                    src={`/images/gravity-brand-book/${p}.png`}
+                    alt="Gravity brand book page"
+                    className="w-full h-auto border border-[var(--color-border)] lift"
+                    loading="lazy"
+                  />
+                </a>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+      </div>
+
       {/*
         Row 2: Visual Archive + Gravity Carousels — two equal showcase panels.
 
@@ -162,7 +195,7 @@ export function SelectedWork() {
         <Reveal className="lg:border-r lg:border-[var(--color-grid-line)] px-[var(--spacing-page-x)] lg:pl-[var(--spacing-page-x-lg)] lg:pr-6 py-6 lg:py-8">
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(168px,0.85fr)_3fr] gap-6 lg:gap-4 items-start">
             <ProjectText
-              number={SHOW_UNFINISHED_PROJECTS ? visualArchive.number : "01"}
+              number={SHOW_UNFINISHED_PROJECTS ? visualArchive.number : "02"}
               title={visualArchive.title}
               category={visualArchive.category}
               description={visualArchive.description}
@@ -189,7 +222,7 @@ export function SelectedWork() {
         <Reveal className="px-[var(--spacing-page-x)] lg:pl-6 lg:pr-[var(--spacing-page-x-lg)] py-6 lg:py-8">
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(168px,0.85fr)_3fr] gap-6 lg:gap-4 items-start">
             <ProjectText
-              number={SHOW_UNFINISHED_PROJECTS ? gravityCarousels.number : "02"}
+              number={SHOW_UNFINISHED_PROJECTS ? gravityCarousels.number : "03"}
               title={gravityCarousels.title}
               category={gravityCarousels.category}
               description={gravityCarousels.description}
@@ -221,38 +254,6 @@ export function SelectedWork() {
                 ))}
               </div>
             </CursorTarget>
-          </div>
-        </Reveal>
-      </div>
-      {/* Row 3: Gravity brand book — cover plus the first pages, links to the full book. */}
-      <div className="grid-row-line">
-        <Reveal className="px-[var(--spacing-page-x)] lg:px-[var(--spacing-page-x-lg)] py-6 lg:py-8">
-          <div className="grid grid-cols-1 lg:grid-cols-[minmax(168px,0.85fr)_3fr] gap-6 lg:gap-4 items-start">
-            <ProjectText
-              number="03"
-              title={gravityIdentity.title}
-              category={gravityIdentity.category}
-              description={gravityIdentity.description}
-              route={gravityIdentity.route}
-              linkLabel="open the book"
-            />
-            <div className="grid grid-cols-3 gap-2 lg:gap-2.5 w-full">
-              {["cover", "mark", "colour-primary"].map((p) => (
-                <a
-                  key={p}
-                  href={gravityIdentity.route}
-                  aria-label="Open the Gravity brand book"
-                  className="group block overflow-hidden"
-                >
-                  <img
-                    src={`/images/gravity-brand-book/${p}.png`}
-                    alt="Gravity brand book page"
-                    className="w-full h-auto border border-[var(--color-border)] lift"
-                    loading="lazy"
-                  />
-                </a>
-              ))}
-            </div>
           </div>
         </Reveal>
       </div>
