@@ -37,18 +37,18 @@ const allHeroCategories: HeroCategory[] = [
   },
   {
     number: "03",
+    label: "brand book",
+    route: "/work/gravity-identity",
+  },
+  {
+    number: "04",
     label: "visual archive",
     route: "/archive",
   },
   {
-    number: "04",
+    number: "05",
     label: "carousels",
     route: "/work/gravity-carousels",
-  },
-  {
-    number: "05",
-    label: "brand book",
-    route: "/work/gravity-identity",
   },
 ];
 
