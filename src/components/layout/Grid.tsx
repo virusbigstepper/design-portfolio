@@ -25,7 +25,6 @@ export function Grid({ children, className = "" }: GridProps) {
         aria-hidden="true"
       >
         {[
-          { src: "trio", png: true, top: "64px", left: "-2%", width: "22%", minWidth: 200, rotate: -10, opacity: 0.2 },
           { src: "floral", png: true, top: "16%", right: "-6%", width: "30%", minWidth: 260, rotate: 20, flip: true, opacity: 0.2 },
           { src: "floral", png: true, top: "46%", left: "-6%", width: "30%", minWidth: 260, rotate: -20, opacity: 0.2 },
           { src: "floral", png: true, top: "46%", right: "-6%", width: "30%", minWidth: 260, rotate: 20, opacity: 0.2 },
