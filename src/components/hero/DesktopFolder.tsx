@@ -31,7 +31,7 @@ export function DesktopFolder() {
         className="flex w-[var(--hero-folder-w)] h-[var(--hero-folder-h)]"
       />
 
-      <div className="group/label relative z-10 flex items-center gap-2">
+      <div className="group/label relative z-10 mt-[calc(10.625rem-var(--hero-folder-h))] flex items-center gap-2">
         <span
           className="inline-block w-2 h-2 rounded-full bg-[var(--color-accent)] dot-react group-hover/label:scale-[1.3]"
           aria-hidden="true"
