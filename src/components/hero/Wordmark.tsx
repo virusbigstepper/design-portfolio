@@ -69,6 +69,18 @@ import { useAudio } from "@/components/audio/AudioProvider";
  */
 
 const PHOTO_SRC = "/images/personal/nilesh-photo.JPG";
+/* Back-face pick — one item fills the whole back, chosen at random on every
+   flip to the back. `t` feeds the "i love ..." caption under the card. */
+const FAV_CLIPS: { v?: string; img?: string; t: string }[] = [
+  { v: "/images/personal/anime-fav-1.mp4", t: "cowboy bebop" },
+  { v: "/images/personal/anime-fav-2.mp4", t: "hajime no ippo" },
+  { v: "/images/personal/anime-fav-3.mp4", t: "slam dunk" },
+  { v: "/images/personal/anime-fav-4.mp4", t: "initial d" },
+  { v: "/images/personal/anime-fav-5.mp4", t: "monster" },
+  { v: "/images/personal/anime-fav-6.mp4", t: "evangelion" },
+  { img: "/images/personal/fav-barca.jpg", t: "barca" },
+  { img: "/images/personal/fav-united.jpg", t: "united" },
+];
 
 /* Easter-egg timing, all local to this one interaction. */
 const HOVER_TRIGGER_MS = 2500;
@@ -83,9 +95,25 @@ const BOTTOM_PADDING_PX = 40; // desired resting distance above the hero's botto
 
 export function Wordmark() {
   const [open, setOpen] = useState(false);
+  const [flipped, setFlipped] = useState(false);
+  const [loadBack, setLoadBack] = useState(false);
+  const [clipIdx, setClipIdx] = useState(0);
   const rootRef = useRef<HTMLDivElement>(null);
 
   const toggle = useCallback(() => setOpen((v) => !v), []);
+
+  /* Closing the photo always returns it to its front face. */
+  useEffect(() => {
+    if (!open) setFlipped(false);
+  }, [open]);
+
+  const flipPhoto = useCallback(() => {
+    setLoadBack(true); // back-face clips start loading on first flip only
+    setFlipped((v) => {
+      if (!v) setClipIdx(Math.floor(Math.random() * FAV_CLIPS.length));
+      return !v;
+    });
+  }, []);
   const close = useCallback(() => setOpen(false), []);
 
   /* Escape closes. */
@@ -331,27 +359,107 @@ export function Wordmark() {
       */}
       <div
         aria-hidden={!open}
-        className="reveal-photo absolute z-20 right-[var(--spacing-page-x)] top-[calc(100%-1.5rem)] w-[clamp(120px,34vw,150px)] lg:right-[5%] lg:top-[6%] lg:w-[clamp(175px,16.5vw,260px)]"
+        role="button"
+        tabIndex={open ? 0 : -1}
+        aria-label={
+          flipped
+            ? "Flip back to photo of Nilesh Ranjan"
+            : "Flip photo to see favourite anime clips"
+        }
+        onClick={flipPhoto}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            flipPhoto();
+          }
+        }}
+        className="reveal-photo interactive absolute z-20 right-[var(--spacing-page-x)] top-[calc(100%-1.5rem)] w-[clamp(120px,34vw,150px)] lg:right-[5%] lg:top-[6%] lg:w-[clamp(175px,16.5vw,260px)]"
+        style={{ perspective: "900px" }}
       >
-        <img
-          src={PHOTO_SRC}
-          alt="Nilesh Ranjan"
-          width={1280}
-          height={1280}
-          /* Square original, ratio preserved. Not cropped, not framed. */
-          className="w-full h-auto block select-none"
-          draggable={false}
-          loading="lazy"
-          decoding="async"
+        {/*
+          Card flip: clicking the revealed photo rotates it 180deg to a back
+          face carrying two of his favourite anime clips, stacked. The front
+          face stays in flow so the card's size never changes; the back face
+          is absolutely stretched over the same box. Back-face clips mount
+          only after the first flip, so their ~390KB never costs a page load.
+        */}
+        <div
+          className="flip-card relative"
           style={{
-            // Just enough separation to read as a physical print on the page.
-            // Deliberately not a card shadow.
-            boxShadow: "0 2px 12px rgba(0,0,0,0.08)",
+            transformStyle: "preserve-3d",
+            transition: "transform 650ms cubic-bezier(0.33, 0, 0.67, 1)",
+            transform: flipped ? "rotateY(180deg)" : "none",
           }}
-        />
-        <span className="reveal-caption block type-metadata text-[var(--color-text-secondary)] mt-2">
-          yeah, that&apos;s me.
-        </span>
+        >
+          <div style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" }}>
+            <img
+              src={PHOTO_SRC}
+              alt="Nilesh Ranjan"
+              width={1280}
+              height={1280}
+              /* Square original, ratio preserved. Not cropped, not framed. */
+              className="w-full h-auto block select-none"
+              draggable={false}
+              loading="lazy"
+              decoding="async"
+              style={{
+                // Just enough separation to read as a physical print on the page.
+                // Deliberately not a card shadow.
+                boxShadow: "0 2px 12px rgba(0,0,0,0.08)",
+              }}
+            />
+            <span className="reveal-caption block type-metadata text-[var(--color-text-secondary)] mt-2">
+              yeah, that&apos;s me.
+            </span>
+          </div>
+          <div
+            aria-hidden={!flipped}
+            className="absolute inset-0 overflow-hidden"
+            style={{
+              transform: "rotateY(180deg)",
+              backfaceVisibility: "hidden",
+              WebkitBackfaceVisibility: "hidden",
+            }}
+          >
+            <div className="flex flex-col h-full">
+              <div
+                className="relative flex-1 overflow-hidden"
+                style={{
+                  background: "#000",
+                  boxShadow: "0 2px 12px rgba(0,0,0,0.08)",
+                }}
+              >
+                {loadBack &&
+                  (FAV_CLIPS[clipIdx].v ? (
+                    <video
+                      key={clipIdx}
+                      src={FAV_CLIPS[clipIdx].v}
+                      className="absolute inset-0 w-full h-full object-cover block"
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="metadata"
+                      disableRemotePlayback
+                    />
+                  ) : (
+                    <img
+                      key={clipIdx}
+                      src={FAV_CLIPS[clipIdx].img}
+                      alt=""
+                      className="absolute inset-0 w-full h-full object-cover block"
+                      draggable={false}
+                    />
+                  ))}
+              </div>
+              {loadBack && (
+                <span className="reveal-caption block type-metadata text-[var(--color-text-secondary)] mt-2">
+                  i love {FAV_CLIPS[clipIdx].t}
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* The name. Sits above the photo so the glyphs remain dominant. */}

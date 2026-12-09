@@ -1205,6 +1205,9 @@ html:not(.has-splash) .wm-highlight::before {
   [data-photo="open"] .reveal-caption {
     transform: none !important;
   }
+  .flip-card {
+    transition: none !important;
+  }
   [data-photo="open"] .reveal-caption {
     transition-delay: 0ms !important;
   }
