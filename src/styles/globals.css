@@ -130,6 +130,16 @@
 
 html {
   background-color: var(--color-bg);
+  /* Layered backdrop. Layer 0: misty B&W mountains, full strength, fixed.
+     Layer 1: the grayscale marble wash at ~18% alpha over the mountains.
+     Both are pre-softened upscales of small sources. */
+  background-image:
+    linear-gradient(rgba(248, 247, 244, 0.32), rgba(248, 247, 244, 0.32)),
+    url("/images/bg-marble-a.webp"),
+    url("/images/bg-mountains.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
   color: var(--color-text-primary);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
