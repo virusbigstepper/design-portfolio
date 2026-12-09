@@ -22,7 +22,7 @@ export default function Home() {
         whenever the content fits, and grows by the few pixels it needs when it
         does not. No clipping, no overflow:hidden, no hardcoded pixel height.
       */}
-      <div className="flex flex-col min-h-[100dvh]">
+      <div className="hero-bg flex flex-col min-h-[100dvh]">
         {/* Header */}
         <GridSection noBorderTop>
           <Header />

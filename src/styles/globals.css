@@ -124,15 +124,12 @@
   --reveal-distance: 12px;
 }
 
-/* ==========================================================================
-   BASE STYLES
-   ========================================================================== */
-
-html {
-  background-color: var(--color-bg);
-  /* Layered backdrop. Layer 0: misty B&W mountains, full strength, fixed.
-     Layer 1: the grayscale marble wash at ~18% alpha over the mountains.
-     Both are pre-softened upscales of small sources. */
+/* Hero-only layered backdrop. Layer 0: misty B&W mountains; layer 1: the
+   grayscale marble wash at ~18% alpha; a page-colour veil keeps text
+   readable. background-attachment: fixed sizes the cover against the
+   viewport, so the hero shows exactly the framing the full-page version
+   had, clipped to the hero box. Below the hero the page stays plain. */
+.hero-bg {
   background-image:
     linear-gradient(rgba(248, 247, 244, 0.32), rgba(248, 247, 244, 0.32)),
     url("/images/bg-marble-a.webp"),
@@ -140,6 +137,24 @@ html {
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
+}
+
+/* ==========================================================================
+   BASE STYLES
+   ========================================================================== */
+
+html {
+  background-color: var(--color-bg);
+  /* The mountains again, faint (~12%), behind the whole page. The hero
+     paints its own full-strength layered backdrop over this, so this only
+     ever shows below the hero. */
+  background-image:
+    linear-gradient(rgba(248, 247, 244, 0.88), rgba(248, 247, 244, 0.88)),
+    url("/images/bg-mountains.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+
   color: var(--color-text-primary);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
