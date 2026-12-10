@@ -9,6 +9,8 @@
      The inner var() is injected by next/font (see src/lib/fonts.ts). */
   --font-display: var(--font-space-grotesk), "Helvetica Neue", "Arial", sans-serif;
   --font-sans: var(--font-manrope), "Helvetica Neue", "Arial", sans-serif;
+  /* The only serif on the site: the epigraph quote block. */
+  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
 
   /* Type scale — every font-size in the site resolves to one of these.
 
@@ -1351,4 +1353,28 @@ html.has-splash .splash-mark {
   html.has-splash .splash-overlay {
     display: none;
   }
+}
+
+/* ==========================================================================
+   EPIGRAPH — serif quote block (mock)
+
+   The Japanese title glyphs are subset to the five characters actually used
+   (バガボンド) so the quote keeps the original credit without shipping a full
+   CJK family.
+   ========================================================================== */
+
+@font-face {
+  font-family: "NR JP";
+  src: url("/fonts/vagabond-jp.woff2") format("woff2");
+  font-display: swap;
+}
+
+.quote-serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.003em;
+}
+
+.quote-jp {
+  font-family: "NR JP", var(--font-serif);
 }

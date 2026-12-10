@@ -1,4 +1,4 @@
-import { Manrope, Space_Grotesk } from "next/font/google";
+import { Manrope, Source_Serif_4, Space_Grotesk } from "next/font/google";
 
 /**
  * Font loading — single source of truth.
@@ -32,5 +32,16 @@ export const fontDisplay = Space_Grotesk({
 export const fontBody = Manrope({
   subsets: ["latin"],
   variable: "--font-manrope",
+  display: "swap",
+});
+
+/**
+ * QUOTE SERIF — Source Serif 4 (variable).
+ * Used deliberately for ONE thing: the epigraph quote block. Interface text
+ * stays Manrope/Space Grotesk, so the serif reads as an editorial aside.
+ */
+export const fontSerif = Source_Serif_4({
+  subsets: ["latin"],
+  variable: "--font-source-serif",
   display: "swap",
 });

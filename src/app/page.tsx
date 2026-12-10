@@ -7,6 +7,7 @@ import { CurrentStatus } from "@/components/hero/CurrentStatus";
 import { WorkCategories } from "@/components/hero/WorkCategories";
 import { DesktopFolder } from "@/components/hero/DesktopFolder";
 import { SelectedWork } from "@/components/work/SelectedWork";
+import { Epigraph } from "@/components/layout/Epigraph";
 
 export default function Home() {
   return (
@@ -28,9 +29,10 @@ export default function Home() {
           <Header />
         </GridSection>
 
-        {/* Wordmark — dominant identity element */}
+        {/* Wordmark — dominant identity element, with the epigraph beneath it */}
         <GridSection>
           <Wordmark />
+          <Epigraph />
         </GridSection>
 
         {/* Hero content row: 3-column editorial composition — fills remaining space */}

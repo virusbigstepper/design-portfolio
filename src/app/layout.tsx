@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { fontBody, fontDisplay } from "@/lib/fonts";
+import { fontBody, fontDisplay, fontSerif } from "@/lib/fonts";
 import { AudioProvider } from "@/components/audio/AudioProvider";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { VirusMark } from "@/components/layout/VirusMark";
@@ -35,7 +35,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${fontDisplay.variable} ${fontBody.variable}`}>
+    <html lang="en" className={`${fontDisplay.variable} ${fontBody.variable} ${fontSerif.variable}`}>
       <head>
         {/*
           Scroll reveals start hidden and are shown by IntersectionObserver.
