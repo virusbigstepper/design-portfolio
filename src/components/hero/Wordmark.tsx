@@ -479,7 +479,7 @@ export function Wordmark() {
         }}
         className="wordmark-trigger type-display text-[var(--color-text-primary)] select-none relative z-10 w-fit"
       >
-        <span className="wm-nobox">
+        <span className="wm-nobox wordmark-grad">
           nilesh ranjan
           <span
             ref={periodRef}

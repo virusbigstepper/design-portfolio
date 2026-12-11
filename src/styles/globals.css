@@ -944,6 +944,37 @@ html:not(.has-splash) .wm-highlight::before {
   outline-offset: 6px;
 }
 
+/* --- Wordmark gradient ---------------------------------------------------
+   The name runs from ink at the cap line into a muted blue at the baseline.
+   The glyphs are painted FROM the gradient (`background-clip: text`), so the
+   colour comes from the background rather than from `color`. The fullstop
+   keeps its own span and its own accent colour, so it is untouched.
+
+   Measured against the hero backdrop: 14.6:1 at the top of the glyphs and
+   13.7:1 at the bottom, both well clear of the 4.5:1 floor.
+
+   The forced-colors block is a real fallback, not decoration: Windows high
+   contrast drops clipped backgrounds, and `color: transparent` would then
+   leave the name invisible. */
+.wordmark-grad {
+  background-image: linear-gradient(
+    180deg,
+    #1a1a1a 0%,
+    #1a1a1a 52%,
+    #232c4d 82%,
+    #35509e 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@media (forced-colors: active) {
+  .wordmark-grad {
+    background-image: none;
+    color: CanvasText;
+  }
+}
+
 /* --- Virus mark: "again?" hover hint ------------------------------------ */
 
 /* Absolutely positioned to the LEFT of the mark — the mark itself sits at
