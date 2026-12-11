@@ -19,7 +19,7 @@ export function Intro() {
   return (
     <div>
       <p className="type-body-large text-[var(--color-text-primary)]">
-        I&apos;m a design student in Delhi. I design{" "}
+        I&apos;m a third-year IT student in Delhi, and I design{" "}
         <UnderlinedWord>product UI</UnderlinedWord> and{" "}
         <UnderlinedWord>brand visuals</UnderlinedWord>.
       </p>

@@ -9,7 +9,7 @@ import "@/styles/globals.css";
 const SITE_URL = "https://nileshranjan.me";
 const TITLE = "Nilesh Ranjan | Product & Visual Designer";
 const DESCRIPTION =
-  "Design student in Delhi designing product UI and brand visuals. Previously design intern at Gravity. Open to product design internships.";
+  "Designer in Delhi working on product UI and brand visuals. Previously design intern at Gravity. Open to product design internships.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
