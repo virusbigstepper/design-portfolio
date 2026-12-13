@@ -69,8 +69,11 @@ function PlainList({ items }: { items: string[] }) {
  * Real values, supplied directly: email uses mailto: (no target="_blank" —
  * mail clients should open in place, not a new tab); the three socials open
  * in a new tab with rel="noopener noreferrer". The email's visible text IS
- * the address itself (no separate "email" label), so it's allowed to wrap
- * on narrow screens via `break-all` rather than shrinking the type scale.
+ * the address itself (no separate "email" label). At 12px it measures
+ * 163.4px, a hair wider than the 163px half-column at 390, which used to
+ * break it mid-word, so from 390px up it is kept on one line and the half
+ * pixel it spills goes into the page margin. Below 390 the column is too
+ * narrow to hold it, so it still wraps there rather than crossing the edge.
  */
 const CONNECT_LINKS: {
   label: string;
@@ -169,7 +172,9 @@ export function Footer() {
                   href={link.href}
                   {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   className={`type-body-sm text-[var(--color-text-primary)] hover:text-[var(--color-accent)] link-line inline-block max-w-full ${
-                    link.external ? "w-fit" : "break-all"
+                    link.external
+                      ? "w-fit"
+                      : "break-all min-[390px]:break-normal min-[390px]:whitespace-nowrap"
                   }`}
                 >
                   {link.label}
