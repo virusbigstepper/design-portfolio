@@ -31,7 +31,7 @@ export function CurrentStatus() {
         <p className="type-body font-medium text-[var(--color-text-primary)]">
           Design Intern
         </p>
-        <p className="type-body text-[var(--color-accent)]">
+        <p className="type-body text-[var(--color-accent-text)]">
           @ Gravity.fast
         </p>
         <p className="type-body-sm text-[var(--color-text-secondary)]">

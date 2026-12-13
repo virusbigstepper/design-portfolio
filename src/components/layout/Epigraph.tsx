@@ -18,7 +18,7 @@ function Credit() {
   return (
     <span className="text-[var(--color-text-secondary)]">
       Takehiko Inoue,{" "}
-      <span className="text-[var(--color-accent)]">
+      <span className="text-[var(--color-accent-text)]">
         <span className="quote-jp">バガボンド</span> 36 [Vagabond 36]
       </span>
     </span>

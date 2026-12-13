@@ -30,7 +30,7 @@ export function WorkCategories() {
               href={cat.route}
               className="group flex items-baseline gap-3 w-fit"
             >
-              <span className="type-index text-[var(--color-accent)]">
+              <span className="type-index text-[var(--color-accent-text)]">
                 {cat.number}
               </span>
               <span className="type-body text-[var(--color-text-primary)] label-shift link-line">

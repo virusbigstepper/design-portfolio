@@ -65,9 +65,13 @@
   --color-bg: #f8f7f4;
   --color-bg-card: #ffffff;
   --color-text-primary: #1a1a1a;
-  --color-text-secondary: #6b6b6b;
-  --color-text-muted: #999999;
+  --color-text-secondary: #4a4a4a;
+  --color-text-muted: #5f5f5f;
   --color-accent: #2b5cff;
+  /* Accent used for text that sits over the hero photograph. A step darker
+     than --color-accent so it clears 4.5:1 on the mountains; dots, rules and
+     underlines keep the brighter --color-accent. */
+  --color-accent-text: #2447e0;
   --color-accent-hover: #1a45d4;
   --color-grid-line: rgba(0, 0, 0, 0.06);
   --color-border: rgba(0, 0, 0, 0.08);
@@ -130,15 +134,26 @@
    grayscale marble wash at ~18% alpha; a page-colour veil keeps text
    readable. background-attachment: fixed sizes the cover against the
    viewport, so the hero shows exactly the framing the full-page version
-   had, clipped to the hero box. Below the hero the page stays plain. */
+   had, clipped to the hero box. Below the hero the page stays plain.
+
+   The topmost layer is a graduated veil: clear through the wordmark and the
+   epigraph, rising to 55% page colour by the foot of the hero, where the
+   mountains are darkest and the small grey text sits. It is anchored to the
+   hero box (scroll) so it always lines up with the content, while the image
+   layers stay fixed to the viewport. */
 .hero-bg {
   background-image:
+    linear-gradient(
+      to bottom,
+      rgba(248, 247, 244, 0) 38%,
+      rgba(248, 247, 244, 0.55) 100%
+    ),
     linear-gradient(rgba(248, 247, 244, 0.32), rgba(248, 247, 244, 0.32)),
     url("/images/bg-marble-a.webp"),
     url("/images/bg-mountains.jpg");
-  background-size: cover;
+  background-size: 100% 100%, cover, cover, cover;
   background-position: center;
-  background-attachment: fixed;
+  background-attachment: scroll, fixed, fixed, fixed;
 }
 
 /* ==========================================================================
