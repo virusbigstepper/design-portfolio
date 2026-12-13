@@ -134,17 +134,17 @@
 
    Kept out of @theme on purpose: Tailwind only emits theme variables that a
    generated utility references, and these are used through arbitrary values,
-   so they live here as plain custom properties. Sized off the same vw curve
-   as the name rather than pinned at a fixed px, so the quote keeps its
-   proportion to the name on a wide monitor instead of shrinking away from
-   it. 1.1vw against the name's 13.5vw is about 8% of the name's size, which
-   is the ratio the old fixed 13px held at 1440. Floored at 12px so phones
-   and tablets keep today's size, capped at 17px so the quote never starts
-   competing with the name. The 1024 tier below lifts the floor so a laptop
-   does not drop a pixel. */
+   so they live here as plain custom properties.
+
+   Phones and tablets keep the sizes they always had (12px, credit 10px). From
+   1024 the quote rides the same vw curve as the name instead of sitting at a
+   fixed px: 1.755vw against the name's 13.5vw is 13% of the name's size, so
+   the quote holds its proportion on a wide monitor rather than shrinking away
+   from the name. Capped at 29.08px, which is 13% of the name's own 224px cap,
+   so neither keeps growing past 1920. */
 :root {
-  --text-epigraph: clamp(0.75rem, 1.1vw, 1.0625rem);
-  --text-epigraph-credit: clamp(0.625rem, 0.9vw, 0.875rem);
+  --text-epigraph: 0.75rem;
+  --text-epigraph-credit: 0.625rem;
 }
 
 /* Hero-only layered backdrop. Layer 0: misty B&W mountains; layer 1: the
@@ -433,10 +433,10 @@ html:not(.has-splash) .wm-highlight::before {
   :root {
     --hero-folder-w: 14rem;
     --hero-folder-h: 10rem;
-    /* Epigraph desktop tier: a 13px floor so laptops keep the size they have
-       today, rising with the viewport above that. */
-    --text-epigraph: clamp(0.8125rem, 1.05vw, 1.0625rem);
-    --text-epigraph-credit: clamp(0.6875rem, 0.85vw, 0.875rem);
+    /* Epigraph desktop tier: the quote joins the name's vw curve here, at 13%
+       of the name's size, capped where the name itself caps. */
+    --text-epigraph: clamp(0.75rem, 1.755vw, 1.8175rem);
+    --text-epigraph-credit: clamp(0.625rem, 1.4391vw, 1.49rem);
   }
 }
 
