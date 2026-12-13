@@ -50,11 +50,10 @@ export default function FictionPage() {
 
       <GridSection>
         <Reveal className="px-[var(--spacing-page-x)] lg:px-[var(--spacing-page-x-lg)] py-12 lg:py-20">
-          {/* TODO(nilesh): draft below - reword or replace however you like.
-              Teaser version, keeps the easter eggs unspoiled. */}
+          {/* Copy as chosen by Nilesh. Teases the four interactive things
+              without naming any of them. */}
           <p className="text-[clamp(2rem,4vw,4.5rem)] leading-[0.98] tracking-[-0.035em] text-[var(--color-text-primary)] max-w-[900px]">
-            no stories here yet. instead, a game: there are 3 easter eggs
-            hidden on this site. good luck.
+            no stories here yet. instead, a game: four things on this site only happen if you go looking, and one of them is the name. good luck.
             <img
               src="/images/doodles/smiley.png"
               alt=""
