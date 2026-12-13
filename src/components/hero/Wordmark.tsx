@@ -377,7 +377,7 @@ export function Wordmark() {
             flipPhoto();
           }
         }}
-        className="reveal-photo interactive absolute z-20 right-[var(--spacing-page-x)] top-[calc(100%-1.5rem)] w-[clamp(120px,34vw,150px)] lg:right-[5%] lg:top-[6%] lg:w-[clamp(175px,16.5vw,260px)]"
+        className="reveal-photo interactive absolute z-20 right-[var(--spacing-page-x)] top-[calc(100%+13rem)] w-[clamp(120px,34vw,150px)] lg:right-[5%] lg:top-[6%] lg:w-[clamp(175px,16.5vw,260px)]"
         style={{ perspective: "900px" }}
       >
         {/*
