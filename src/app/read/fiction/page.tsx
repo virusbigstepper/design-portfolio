@@ -53,7 +53,7 @@ export default function FictionPage() {
           {/* Copy as chosen by Nilesh. Teases the four interactive things
               without naming any of them. */}
           <p className="text-[clamp(2rem,4vw,4.5rem)] leading-[0.98] tracking-[-0.035em] text-[var(--color-text-primary)] max-w-[900px]">
-            no stories here yet. instead, a game: four things on this site only happen if you go looking, and one of them is the name. good luck.
+            no stories here yet. instead, a game: a few things on this site only happen if you go looking, and one of them is the name. good luck.
             <img
               src="/images/doodles/smiley.png"
               alt=""
