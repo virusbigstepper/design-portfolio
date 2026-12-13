@@ -130,6 +130,23 @@
   --reveal-distance: 12px;
 }
 
+/* Epigraph — the book quote and its credit under the wordmark.
+
+   Kept out of @theme on purpose: Tailwind only emits theme variables that a
+   generated utility references, and these are used through arbitrary values,
+   so they live here as plain custom properties. Sized off the same vw curve
+   as the name rather than pinned at a fixed px, so the quote keeps its
+   proportion to the name on a wide monitor instead of shrinking away from
+   it. 1.1vw against the name's 13.5vw is about 8% of the name's size, which
+   is the ratio the old fixed 13px held at 1440. Floored at 12px so phones
+   and tablets keep today's size, capped at 17px so the quote never starts
+   competing with the name. The 1024 tier below lifts the floor so a laptop
+   does not drop a pixel. */
+:root {
+  --text-epigraph: clamp(0.75rem, 1.1vw, 1.0625rem);
+  --text-epigraph-credit: clamp(0.625rem, 0.9vw, 0.875rem);
+}
+
 /* Hero-only layered backdrop. Layer 0: misty B&W mountains; layer 1: the
    grayscale marble wash at ~18% alpha; a page-colour veil keeps text
    readable. background-attachment: fixed sizes the cover against the
@@ -416,6 +433,10 @@ html:not(.has-splash) .wm-highlight::before {
   :root {
     --hero-folder-w: 14rem;
     --hero-folder-h: 10rem;
+    /* Epigraph desktop tier: a 13px floor so laptops keep the size they have
+       today, rising with the viewport above that. */
+    --text-epigraph: clamp(0.8125rem, 1.05vw, 1.0625rem);
+    --text-epigraph-credit: clamp(0.6875rem, 0.85vw, 0.875rem);
   }
 }
 
@@ -1419,6 +1440,16 @@ html.has-splash .splash-mark {
   font-family: var(--font-serif);
   font-weight: 400;
   letter-spacing: -0.003em;
+}
+
+/* Epigraph sizes. Classes rather than arbitrary values because `text-[var(--x)]`
+   is ambiguous in Tailwind and resolves to colour, not font-size. */
+.type-epigraph {
+  font-size: var(--text-epigraph);
+}
+
+.type-epigraph-credit {
+  font-size: var(--text-epigraph-credit);
 }
 
 .quote-jp {

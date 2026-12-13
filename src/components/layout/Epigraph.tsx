@@ -3,7 +3,9 @@
  *
  * Lives inside the wordmark's grid row, so it belongs to the masthead rather
  * than to a section of its own. Sized as a caption to the name, not a second
- * headline: 13px desktop, 12px mobile, credit a step smaller again.
+ * headline: it rides the same vw curve as the name (--text-epigraph) so it
+ * stays at roughly 8% of the name's size on any width, floored at 12px and
+ * capped at 17px, with the credit a step smaller again.
  *
  * The serif is the only serif on the site and is used for this quote alone;
  * every piece of interface text stays Manrope / Space Grotesk. The Japanese
@@ -28,11 +30,15 @@ function Credit() {
 export function Epigraph() {
   return (
     <div className="px-[var(--spacing-page-x)] lg:px-[var(--spacing-page-x-lg)] pb-3 lg:pb-4">
-      <figure className="max-w-[42rem]">
-        <blockquote className="quote-serif text-[0.75rem] lg:text-[0.8125rem] leading-[1.6] text-[var(--color-text-primary)]">
+      {/* The size sits on the figure so the em-based measure below it resolves
+          against the quote's own size, not the page default: 51.7em is the old
+          672px measure at 13px, so the line breaks stay as they are at every
+          viewport while the block grows with the type. */}
+      <figure className="type-epigraph max-w-[42rem] lg:max-w-[51.7em]">
+        <blockquote className="quote-serif leading-[1.6] text-[var(--color-text-primary)]">
           {QUOTE}
         </blockquote>
-        <figcaption className="quote-serif mt-1 text-[0.625rem] lg:text-[0.6875rem] leading-[1.4]">
+        <figcaption className="quote-serif type-epigraph-credit mt-1 leading-[1.4]">
           <Credit />
         </figcaption>
       </figure>
