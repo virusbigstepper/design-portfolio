@@ -80,6 +80,10 @@ const FAV_CLIPS: { v?: string; img?: string; t: string }[] = [
   { v: "/images/personal/anime-fav-6.mp4", t: "evangelion" },
   { img: "/images/personal/fav-barca.jpg", t: "barca" },
   { img: "/images/personal/fav-united.jpg", t: "united" },
+  { img: "/images/personal/fav-berserk.jpg", t: "berserk" },
+  { img: "/images/personal/fav-ghost.jpg", t: "ghost of tsushima" },
+  { img: "/images/personal/fav-vagabond.jpg", t: "vagabond" },
+  { img: "/images/personal/fav-kanye.jpg", t: "kanye west" },
 ];
 
 /* Easter-egg timing, all local to this one interaction. */
@@ -364,7 +368,7 @@ export function Wordmark() {
         aria-label={
           flipped
             ? "Flip back to photo of Nilesh Ranjan"
-            : "Flip photo to see favourite anime clips"
+            : "Flip photo to see a favourite of mine"
         }
         onClick={flipPhoto}
         onKeyDown={(e) => {
