@@ -1452,6 +1452,24 @@ html.has-splash .splash-mark {
   font-size: var(--text-epigraph-credit);
 }
 
+/* Virus mark, playing state: the disc turns slowly while a track plays.
+   Reduced motion keeps it still — the disc itself still signals "playing". */
+@keyframes cd-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cd-spin {
+  animation: cd-spin 3.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cd-spin {
+    animation: none;
+  }
+}
+
 .quote-jp {
   font-family: "NR JP", var(--font-serif);
 }
