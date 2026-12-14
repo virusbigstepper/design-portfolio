@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { fontBody, fontDisplay, fontSerif } from "@/lib/fonts";
 import { AudioProvider } from "@/components/audio/AudioProvider";
 import { PageTransition } from "@/components/motion/PageTransition";
@@ -74,6 +75,13 @@ export default function RootLayout({
               PageTransition so it never re-animates on navigation. */}
           <VirusMark />
         </AudioProvider>
+        {/*
+          Vercel Web Analytics: page views per page plus referrers, served
+          first-party from this domain. Cookieless by design (visitors are
+          identified by a short-lived hash, not a cookie), so no consent banner
+          is needed. Loaded deferred, so it never blocks rendering or paint.
+        */}
+        <Analytics />
       </body>
     </html>
   );
