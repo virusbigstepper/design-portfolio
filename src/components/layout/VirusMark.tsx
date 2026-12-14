@@ -75,6 +75,12 @@ const SWAP_EASE =
 const SWAP_OUT =
   "opacity 90ms cubic-bezier(0.4,0,0.6,1), transform 90ms cubic-bezier(0.4,0,0.6,1)";
 
+/* The handover the other way: by the time the reverse has landed, the disc
+   layer is showing the same flat wordmark the PNG holds, so this cross-fade is
+   between two identical shapes and 120ms is enough to make it invisible. */
+const SWAP_IN =
+  "opacity 120ms cubic-bezier(0.16,1,0.3,1), transform 120ms cubic-bezier(0.16,1,0.3,1)";
+
 /* Hover on desktop speeds the disc up, as if a record were flicked, and it
    eases back down when the pointer leaves. The rotation is driven here rather
    than by a CSS animation so the speed can ramp smoothly; swapping a CSS
@@ -106,9 +112,12 @@ export function VirusMark() {
   const bodyRef = useRef<SVGPathElement | null>(null);
   const morphRef = useRef({ frame: 0, unwindFrom: 0 });
   const landedRef = useRef(false);
-  const [curling, setCurling] = useState(false);
-
-  const showDisc = playing;
+  const [curl, setCurl] = useState<"in" | "out" | null>(null);
+  /* The disc layer stays on screen until the reverse morph has landed on the
+     wordmark, then hands over to the PNG in 120ms. Fading it out on pause
+     instead hid the uncurl behind a cross-dissolve, which is what made
+     stopping look wrong. */
+  const [discOn, setDiscOn] = useState(false);
 
   /* Rotation loop: only while a track plays, only after the morph has landed,
      and never under reduced motion — there the disc stays still, because the
@@ -149,18 +158,25 @@ export function VirusMark() {
       m.frame = playing ? LAST_FRAME : 0;
       landedRef.current = playing;
       bodyRef.current?.setAttribute("d", CD_MORPH_FRAMES[m.frame]);
-      setCurling(playing);
+      setCurl(playing ? "in" : null);
+      setDiscOn(playing);
       if (discRef.current) discRef.current.style.transform = "rotate(0deg)";
       return;
     }
 
-    if (!playing) m.unwindFrom = spinRef.current.angle;
+    if (playing) setDiscOn(true);
+    if (!playing) {
+      m.unwindFrom = spinRef.current.angle;
+      /* the strokes leave first, retracting along their own centre-lines over
+         the same 180ms they took to arrive, and the body uncurls behind them */
+      setCurl(m.frame >= STROKE_FRAME ? "out" : null);
+    }
     const dir = playing ? 1 : -1;
 
     const apply = (frame: number) => {
       m.frame = frame;
       bodyRef.current?.setAttribute("d", CD_MORPH_FRAMES[frame]);
-      setCurling(frame >= STROKE_FRAME);
+      if (dir > 0) setCurl(frame >= STROKE_FRAME ? "in" : null);
       if (dir < 0 && discRef.current) {
         discRef.current.style.transform = `rotate(${(m.unwindFrom * frame) / LAST_FRAME}deg)`;
       }
@@ -187,7 +203,11 @@ export function VirusMark() {
       }
       if (shown === end) {
         landedRef.current = dir > 0;
-        if (dir < 0) spinRef.current.angle = 0;
+        if (dir < 0) {
+          spinRef.current.angle = 0;
+          setCurl(null);
+          setDiscOn(false);
+        }
         return;
       }
       raf = requestAnimationFrame(tick);
@@ -219,9 +239,9 @@ export function VirusMark() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 flex items-center justify-center"
         style={{
-          opacity: showDisc ? 0 : 1,
-          transform: showDisc ? "scale(0.88) rotate(-10deg)" : "scale(1) rotate(0deg)",
-          transition: showDisc ? SWAP_OUT : SWAP_EASE,
+          opacity: discOn ? 0 : 1,
+          transform: discOn ? "scale(0.88) rotate(-10deg)" : "scale(1) rotate(0deg)",
+          transition: discOn ? SWAP_OUT : SWAP_IN,
         }}
       >
         <img
@@ -241,16 +261,16 @@ export function VirusMark() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 flex items-center justify-center"
         style={{
-          opacity: showDisc ? 1 : 0,
-          transform: showDisc ? "scale(1)" : "scale(0.88)",
-          transition: SWAP_EASE,
+          opacity: discOn ? 1 : 0,
+          transform: discOn ? "scale(1)" : "scale(0.88)",
+          transition: discOn ? SWAP_EASE : SWAP_IN,
         }}
       >
         <CdMarkCurves
           ref={discRef}
           bodyRef={bodyRef}
           bodyPath={CD_MORPH_FRAMES[0]}
-          curl={curling ? "in" : null}
+          curl={curl}
           className="cd-mark cd-blue w-[34px] h-[34px] text-[var(--color-text-primary)] opacity-70 group-hover:opacity-100"
         />
       </span>
