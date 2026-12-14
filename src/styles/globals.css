@@ -1468,15 +1468,77 @@ html.has-splash .splash-mark {
     fill-opacity var(--motion-medium) var(--ease-out-refined);
 }
 @media (hover: hover) and (pointer: fine) {
-  .group:hover .cd-blue path.cd-sheen:nth-of-type(1),
-  .group:focus-visible .cd-blue path.cd-sheen:nth-of-type(1) {
+  /* the two sheens live in their own masked groups, so they are picked out by
+     the group rather than by nth-of-type: wide arc (cd-arc-a) 85%, thin
+     counter-curl (cd-arc-b) 50% */
+  .group:hover .cd-blue .cd-arc-a .cd-sheen,
+  .group:focus-visible .cd-blue .cd-arc-a .cd-sheen {
     fill: var(--color-accent);
     fill-opacity: 0.85;
   }
-  .group:hover .cd-blue path.cd-sheen:nth-of-type(2),
-  .group:focus-visible .cd-blue path.cd-sheen:nth-of-type(2) {
+  .group:hover .cd-blue .cd-arc-b .cd-sheen,
+  .group:focus-visible .cd-blue .cd-arc-b .cd-sheen {
     fill: var(--color-accent);
     fill-opacity: 0.5;
+  }
+}
+
+/* The curl-in for the hand-drawn disc.
+   The two bright strokes are drawn along their own centre-lines by a dashed
+   mask stroke: 180ms from the rim curling inward to the hub, the thin
+   counter-curl trailing by 40ms so the two do not arrive in lockstep. They
+   start once the morph's body has nearly landed on the disc, so the strokes
+   arrive on the disc rather than floating over the wordmark. Hidden by
+   default (dashoffset 1) and only drawn by the animation; on pause the class
+   comes off and they are simply not there, since the reverse morph is already
+   taking the disc apart. Nothing else on the disc moves. */
+.cd-curl-a,
+.cd-curl-b {
+  stroke-dashoffset: 1;
+}
+
+/* The hand-drawn ring arrives with the strokes, on the same 180ms, because it
+   belongs to the disc rather than to the mark. */
+.cd-ring {
+  opacity: 0;
+  transition: opacity 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cd-curling .cd-ring {
+  opacity: 1;
+}
+.cd-curling .cd-curl-a {
+  animation: cd-curl-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.cd-curling .cd-curl-b {
+  animation: cd-curl-in 180ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both;
+}
+.cd-uncurling .cd-curl-a {
+  animation: cd-curl-out 180ms cubic-bezier(0.4, 0, 0.6, 1) both;
+}
+.cd-uncurling .cd-curl-b {
+  animation: cd-curl-out 150ms cubic-bezier(0.4, 0, 0.6, 1) both;
+}
+@keyframes cd-curl-in {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes cd-curl-out {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cd-curl-a,
+  .cd-curl-b {
+    animation: none !important;
+    stroke-dashoffset: 0;
   }
 }
 
