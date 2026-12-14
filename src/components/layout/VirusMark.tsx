@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { useAudio } from "@/components/audio/AudioProvider";
 import { CdMark } from "@/components/layout/CdMark";
 
@@ -58,8 +59,54 @@ import { CdMark } from "@/components/layout/CdMark";
 const SWAP_EASE =
   "opacity 300ms cubic-bezier(0.16,1,0.3,1), transform 300ms cubic-bezier(0.16,1,0.3,1)";
 
+/* Hover on desktop speeds the disc up, as if a record were flicked, and it
+   eases back down when the pointer leaves. The rotation is driven here rather
+   than by a CSS animation so the speed can ramp smoothly; swapping a CSS
+   animation-duration would jump. Numbers: 112.5 deg/s is the shipped idle
+   speed (3.2s a turn), 480 deg/s is the hover speed (0.75s a turn), tau 0.18s
+   on the way up (about 95% of the way in 0.55s) and 0.45s on the way down
+   (about 1.3s to settle), which makes it quick to answer a hover and slow to
+   give it back. */
+const BASE_DEG_PER_S = 112.5;
+const FAST_DEG_PER_S = 480;
+const TAU_UP = 0.18;
+const TAU_DOWN = 0.45;
+
+/* Hover is a fine-pointer idea only. Guarding the handler keeps a stray
+   mouseenter from a touch tap from speeding the disc up on a phone. */
+const finePointer = () =>
+  typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
 export function VirusMark() {
   const { playing } = useAudio();
+  const spinRef = useRef({ angle: 0, speed: BASE_DEG_PER_S, hovered: false });
+  const discRef = useRef<SVGSVGElement | null>(null);
+
+  const showDisc = playing;
+
+  /* Rotation loop: only while a track plays, and never under reduced motion —
+     there the disc stays still, because the disc itself is the signal. */
+  useEffect(() => {
+    if (!playing) return;
+    const el = discRef.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    let last = performance.now();
+    const st = spinRef.current;
+    const tick = (now: number) => {
+      const dt = Math.min(64, now - last) / 1000;
+      last = now;
+      const target = st.hovered ? FAST_DEG_PER_S : BASE_DEG_PER_S;
+      const tau = target > st.speed ? TAU_UP : TAU_DOWN;
+      st.speed += (target - st.speed) * (1 - Math.exp(-dt / tau));
+      st.angle += st.speed * dt;
+      el.style.transform = `rotate(${st.angle}deg)`;
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [playing]);
 
   const scrollToTop = () => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -71,6 +118,8 @@ export function VirusMark() {
       type="button"
       onClick={scrollToTop}
       aria-label="Back to top"
+      onMouseEnter={() => { if (finePointer()) spinRef.current.hovered = true; }}
+      onMouseLeave={() => { spinRef.current.hovered = false; }}
       className="group fixed bottom-6 lg:bottom-8 right-[var(--spacing-page-x)] lg:right-[var(--spacing-page-x-lg)] z-40 flex items-center justify-center w-11 h-11 focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] focus-visible:outline-offset-4 focus-visible:rounded-full"
     >
       {/*
@@ -82,8 +131,8 @@ export function VirusMark() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 flex items-center justify-center"
         style={{
-          opacity: playing ? 0 : 1,
-          transform: playing ? "scale(0.88) rotate(-10deg)" : "scale(1) rotate(0deg)",
+          opacity: showDisc ? 0 : 1,
+          transform: showDisc ? "scale(0.88) rotate(-10deg)" : "scale(1) rotate(0deg)",
           transition: SWAP_EASE,
         }}
       >
@@ -97,20 +146,19 @@ export function VirusMark() {
         />
       </span>
 
-      {/* Playing state: the same footprint as a disc, spun by .cd-spin. */}
+      {/* Playing state: the same footprint as a disc, turned by the loop above. */}
       <span
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 flex items-center justify-center"
         style={{
-          opacity: playing ? 1 : 0,
-          transform: playing ? "scale(1)" : "scale(0.88)",
+          opacity: showDisc ? 1 : 0,
+          transform: showDisc ? "scale(1)" : "scale(0.88)",
           transition: SWAP_EASE,
         }}
       >
         <CdMark
-          className={`cd-mark w-[34px] h-[34px] text-[var(--color-text-primary)] opacity-70 group-hover:opacity-100 ${
-            playing ? "cd-spin" : ""
-          }`}
+          ref={discRef}
+          className="cd-mark cd-blue w-[34px] h-[34px] text-[var(--color-text-primary)] opacity-70 group-hover:opacity-100"
         />
       </span>
 

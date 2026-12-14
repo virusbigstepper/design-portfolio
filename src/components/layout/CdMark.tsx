@@ -17,12 +17,15 @@
 export function CdMark({
   className = "",
   angle,
+  ref,
 }: {
   className?: string;
   angle?: number;
+  ref?: React.Ref<SVGSVGElement>;
 }) {
   return (
     <svg
+      ref={ref}
       viewBox="0 0 100 100"
       aria-hidden="true"
       className={className}
@@ -43,11 +46,13 @@ export function CdMark({
         <circle cx="50" cy="50" r="20" fill="none" stroke="#f8f7f4" strokeOpacity="0.22" strokeWidth="3" />
         {/* sheen: a wide arc on one side, a thin one opposite */}
         <path
+          className="cd-sheen"
           d="M50 3 A47 47 0 0 1 90 30 L72 43 A25 25 0 0 0 50 25 Z"
           fill="#f8f7f4"
           fillOpacity="0.34"
         />
         <path
+          className="cd-sheen"
           d="M50 97 A47 47 0 0 1 10 70 L28 57 A25 25 0 0 0 50 75 Z"
           fill="#f8f7f4"
           fillOpacity="0.14"

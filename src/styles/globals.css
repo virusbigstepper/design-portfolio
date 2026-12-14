@@ -1452,21 +1452,39 @@ html.has-splash .splash-mark {
   font-size: var(--text-epigraph-credit);
 }
 
-/* Virus mark, playing state: the disc turns slowly while a track plays.
-   Reduced motion keeps it still — the disc itself still signals "playing". */
-@keyframes cd-spin {
-  to {
-    transform: rotate(360deg);
+/* Virus mark, playing state: the disc turns while a track plays, and hover
+   spins it up. The rotation itself is driven in the component (so the speed
+   can ramp instead of jumping); this block owns the hover colour.
+
+   On hover the two sheen arcs pick up the portfolio blue, and they are lifted
+   at the same time: at the sheen's resting 34% the blue can only read as navy
+   over the ink disc, so the hover weights are 85% (wide arc) and 50% (thin
+   arc), which lands on the brand blue and keeps the bright edge that makes the
+   turn legible at 34px. Desktop only: the whole recolour sits inside the
+   fine-pointer query, so a touch device never sees it. */
+.cd-sheen {
+  transition:
+    fill var(--motion-medium) var(--ease-out-refined),
+    fill-opacity var(--motion-medium) var(--ease-out-refined);
+}
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .cd-blue path.cd-sheen:nth-of-type(1),
+  .group:focus-visible .cd-blue path.cd-sheen:nth-of-type(1) {
+    fill: var(--color-accent);
+    fill-opacity: 0.85;
+  }
+  .group:hover .cd-blue path.cd-sheen:nth-of-type(2),
+  .group:focus-visible .cd-blue path.cd-sheen:nth-of-type(2) {
+    fill: var(--color-accent);
+    fill-opacity: 0.5;
   }
 }
 
-.cd-spin {
-  animation: cd-spin 3.2s linear infinite;
-}
-
+/* Reduced motion keeps the disc still, because the disc itself is the signal,
+   and the colour arrives without a fade. */
 @media (prefers-reduced-motion: reduce) {
-  .cd-spin {
-    animation: none;
+  .cd-sheen {
+    transition: none;
   }
 }
 
