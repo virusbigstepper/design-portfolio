@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useAudio } from "@/components/audio/AudioProvider";
 import { CdMark } from "@/components/layout/CdMark";
 
@@ -17,15 +16,18 @@ import { CdMark } from "@/components/layout/CdMark";
  * is deliberately NO circle, badge, border, background panel or container of any
  * kind — the button element carries only a hit area and no visual styling.
  *
- * PLAYING STATE (mock): while a track is actually playing, the signature
- * becomes a small spinning disc in the same 36px footprint, and it turns back
- * into the virus the moment playback stops. Both layers live inside the same
- * unchanged 44px button, so the click target, the hover tilt, the "again?"
- * hint and the back-to-top behaviour are all untouched.
+ * PLAYING STATE: while a track is actually playing, the signature becomes a
+ * small spinning disc in the same 36px footprint, and it turns back into the
+ * virus the moment playback stops. Both layers live inside the same unchanged
+ * 44px button, so the click target, the hover tilt, the "again?" hint and the
+ * back-to-top behaviour are all untouched. The mark only READS the existing
+ * audio state; nothing in the player or the audio provider changes.
  *
- * The `?cd=` query parameter below exists only for building this mockup
- * (virus | still | spin | t0..t100). It is inert when the parameter is
- * absent and would be removed before anything ships.
+ * The swap rides on the layer wrappers, never on the mark itself: the virus
+ * PNG keeps its own opacity and its .virus-mark hover tilt exactly as they
+ * were, and the disc brightens on hover the same way. Under
+ * prefers-reduced-motion the disc still appears but does not spin — the disc
+ * itself is the signal.
  *
  * Note: the circular "N" that appears bottom-left during `next dev` is the
  * Next.js development indicator, not part of this UI — this mark sits on the
@@ -53,31 +55,16 @@ import { CdMark } from "@/components/layout/CdMark";
  * Sits at z-40: above page content, deliberately below Focus Mode (z-100).
  */
 
-type Mock = { t: number; angle?: number } | null;
+const SWAP_EASE =
+  "opacity 300ms cubic-bezier(0.16,1,0.3,1), transform 300ms cubic-bezier(0.16,1,0.3,1)";
 
 export function VirusMark() {
   const { playing } = useAudio();
-  const [mock, setMock] = useState<Mock>(null);
-
-  /* Mockup-only switch. Inert unless ?cd= is present. */
-  useEffect(() => {
-    const p = new URLSearchParams(window.location.search).get("cd");
-    if (!p) return;
-    if (p === "virus") setMock({ t: 0 });
-    else if (p === "still") setMock({ t: 1, angle: 0 });
-    else if (p === "spin") setMock({ t: 1 });
-    else if (p.startsWith("t")) setMock({ t: Number(p.slice(1)) / 100 });
-  }, []);
 
   const scrollToTop = () => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
   };
-
-  const t = mock ? mock.t : playing ? 1 : 0;
-  const virusK = Math.min(1, Math.max(0, t / 0.55));
-  const cdK = Math.min(1, Math.max(0, (t - 0.25) / 0.75));
-  const ease = mock ? "none" : "opacity 300ms cubic-bezier(0.16,1,0.3,1), transform 300ms cubic-bezier(0.16,1,0.3,1)";
 
   return (
     <button
@@ -91,35 +78,38 @@ export function VirusMark() {
         no card, no added text. Sized to sit inside the existing 44px touch
         target rather than dominating it.
       */}
-      <img
-        src="/images/personal/virus.png"
-        alt=""
-        width={1532}
-        height={857}
-        aria-hidden="true"
-        draggable={false}
-        style={{
-          opacity: (1 - virusK) * 0.7,
-          transform: `scale(${1 - 0.16 * virusK}) rotate(${-10 * virusK}deg)`,
-          transition: ease,
-        }}
-        className="virus-mark absolute w-9 h-auto select-none group-hover:opacity-100"
-      />
-
-      {/* Playing state: the same footprint as a disc. */}
       <span
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 flex items-center justify-center"
         style={{
-          opacity: cdK,
-          transform: `scale(${0.84 + 0.16 * cdK})`,
-          transition: ease,
+          opacity: playing ? 0 : 1,
+          transform: playing ? "scale(0.88) rotate(-10deg)" : "scale(1) rotate(0deg)",
+          transition: SWAP_EASE,
+        }}
+      >
+        <img
+          src="/images/personal/virus.png"
+          alt=""
+          width={1532}
+          height={857}
+          draggable={false}
+          className="virus-mark w-9 h-auto select-none opacity-70 group-hover:opacity-100"
+        />
+      </span>
+
+      {/* Playing state: the same footprint as a disc, spun by .cd-spin. */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 flex items-center justify-center"
+        style={{
+          opacity: playing ? 1 : 0,
+          transform: playing ? "scale(1)" : "scale(0.88)",
+          transition: SWAP_EASE,
         }}
       >
         <CdMark
-          angle={mock?.angle}
           className={`cd-mark w-[34px] h-[34px] text-[var(--color-text-primary)] opacity-70 group-hover:opacity-100 ${
-            cdK > 0.98 && mock?.angle === undefined ? "cd-spin" : ""
+            playing ? "cd-spin" : ""
           }`}
         />
       </span>
@@ -130,8 +120,8 @@ export function VirusMark() {
           (hover: hover) and (pointer: fine) block, the same gating pattern
           already used for .wordmark-trigger — so this never appears from a
           touch tap, only from an intentional mouse hover (or keyboard
-          focus). Absolutely positioned so it never affects layout or
-          reserves space. */}
+          focus). Absolutely positioned so it never affects layout and
+          reserves no space. */}
       <span aria-hidden="true" className="virus-hint type-metadata text-[var(--color-text-muted)]">
         again?
       </span>
