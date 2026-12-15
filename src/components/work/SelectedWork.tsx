@@ -14,7 +14,7 @@
 import { projects } from "@/data/projects";
 import { Placeholder } from "@/components/ui/Placeholder";
 import { ArchiveGallery } from "@/components/work/ArchiveGallery";
-import { featuredArchive, carouselSlides } from "@/data/archive";
+import { homepageArchive, carouselSlides } from "@/data/archive";
 import { Reveal } from "@/components/motion/Reveal";
 import { CursorTarget } from "@/components/motion/CursorTarget";
 
@@ -33,8 +33,8 @@ import { CursorTarget } from "@/components/motion/CursorTarget";
  * Band 1 = dominant anchors (~2x the height of band 2), Band 2 = supporting.
  */
 const ARCHIVE_BANDS = [
-  featuredArchive.slice(0, 2),
-  featuredArchive.slice(2, 6),
+  homepageArchive.slice(0, 2),
+  homepageArchive.slice(2, 6),
 ];
 
 function ProjectText({

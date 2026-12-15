@@ -74,6 +74,28 @@ export const featuredArchive: Artwork[] = [
 ];
 
 /**
+ * The homepage composition.
+ *
+ * Same six pieces as the featured selection, except the opening tile: the Hash
+ * Define poster takes the first slot on the landing page, so the grid opens on
+ * it. The archive index and the selected-work picks keep their own order, which
+ * is why this is a separate list rather than an edit to `featuredArchive`.
+ *
+ * The poster's native ratio is the same A-series ratio as the other portrait
+ * pieces, so it sits in the band on identical terms: no crop, same height.
+ */
+export const homepageArchive: Artwork[] = [
+  {
+    src: "/images/archive/w1600/poster-define.webp",
+    alt: "Hash Define — Define poster",
+    ratio: A_SERIES,
+    title: "Define",
+    type: "Poster",
+  },
+  ...featuredArchive.slice(1),
+];
+
+/**
  * The complete archive, reached through "explore".
  * The featured six come first, followed by the rest of the collection.
  */
