@@ -1566,3 +1566,153 @@ html.has-splash .splash-mark {
 .quote-jp {
   font-family: "NR JP", var(--font-serif);
 }
+
+/* ==========================================================================
+   DARK MODE
+
+   A second theme, not an inversion. Light stays the default; the theme is
+   switched by `data-theme="dark"` on <html> (set before first paint by the
+   gate in app/layout.tsx from the visitor's stored choice), so every rule
+   below is inert until someone asks for dark.
+
+   Tokens are re-pointed rather than filtered, the accent gets its own second
+   value (a lighter, less saturated blue that holds on a dark field), and the
+   mountains stay grayscale: the hero keeps them under a night gradient and
+   drops the marble texture, which on dark only fogs them.
+
+   The work itself is bright paper, so on dark it is set into a mat of the
+   card colour with a hairline and a deep shadow, and dimmed just enough to
+   stop it strobing against the page. See "Artwork on a dark field" below.
+   ========================================================================== */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: #121211;
+  --color-bg-card: #1a1a18;
+  --color-text-primary: #efece5;
+  --color-text-secondary: #a8a49b;
+  --color-text-muted: #8b877e;
+
+  /* Second accent: the light-mode blue (#2b5cff) vibrates on dark and fails
+     contrast against it, so dark mode gets a lighter, slightly desaturated
+     blue. Same hue family, different value. */
+  --color-accent: #7d95ff;
+  --color-accent-text: #9db0ff;
+  --color-accent-hover: #aebeff;
+
+  --color-grid-line: rgba(255, 255, 255, 0.07);
+  --color-border: rgba(255, 255, 255, 0.1);
+
+  background-color: #121211;
+}
+
+/* The faint mountains behind the page below the hero. */
+html[data-theme="dark"] {
+  background-image:
+    linear-gradient(rgba(18, 18, 17, 0.9), rgba(18, 18, 17, 0.9)),
+    url("/images/bg-mountains.jpg");
+}
+
+/* Hero backdrop: the same marble and mountains, darkened so they read as
+   terrain at night rather than a photograph dropped into a dark page. */
+html[data-theme="dark"] .hero-bg {
+  /* Marble is a light texture: multiplied into the mountains on a dark field
+     it just makes flat fog. Dark mode keeps the mountains alone and lets a
+     cool night gradient do the darkening, so the ridges still read as terrain. */
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(16, 16, 18, 0.74) 0%,
+      rgba(16, 16, 18, 0.86) 42%,
+      rgba(16, 16, 18, 0.96) 68%,
+      #121211 88%
+    ),
+    url("/images/bg-mountains.jpg");
+  background-blend-mode: normal, normal;
+}
+
+/* Wordmark: the light-mode gradient runs paper-black into a deep blue, which
+   disappears on dark. Same idea, inverted: warm white into a pale blue. */
+html[data-theme="dark"] .wordmark-grad {
+  background-image: linear-gradient(
+    180deg,
+    #f6f3ec 0%,
+    #f6f3ec 52%,
+    #cdd6f7 82%,
+    #8ea6f2 100%
+  );
+}
+
+/* The folder is a lit object on a dark desk: held back a little so it does
+   not glow, without touching its geometry or its own palette. */
+html[data-theme="dark"] .folder-shell {
+  filter: brightness(0.7) saturate(0.85);
+}
+
+/* Carousel slides: bright paper on a dark field. Slight dim + hairline +
+   shadow so they sit ON the page instead of glaring out of it. */
+/* --- Artwork on a dark field -------------------------------------------
+   The work on this site is bright paper: slides, posters, archive prints. On
+   a dark page those become the light source, and a white edge straight
+   against near-black is what makes a dark mode glare.
+
+   So each piece is set into a mat of the card colour, 8px of it, inside the
+   item's own box, which leaves every band's geometry exactly as it is in
+   light. The white edge then sits on a slightly lifted surface instead of on
+   the page, and the piece reads as a print on a dark wall rather than a hole
+   cut through the screen. A hairline and a deep shadow give it the same
+   weight a shadow gives paper on a table.
+
+   The artwork is dimmed only a little (84%): enough to stop it strobing
+   against the page, not so much that the work is misrepresented. Hovering
+   brings it back to full strength, the same way light mode's hover does. */
+html[data-theme="dark"] .carousel-card,
+html[data-theme="dark"] .art-item {
+  background-color: var(--color-bg-card);
+  padding: 8px;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 16px 36px rgba(0, 0, 0, 0.5);
+}
+html[data-theme="dark"] .carousel-card img,
+html[data-theme="dark"] .art-item img {
+  filter: brightness(0.84) saturate(0.94) contrast(1.02);
+  border-radius: 1px;
+}
+html[data-theme="dark"] .carousel-card:hover img,
+html[data-theme="dark"] .art-item:hover img {
+  filter: brightness(0.97) contrast(1.02);
+}
+
+/* The same mat, carried onto the two full-size viewing surfaces: the archive
+   lightbox and the carousel page's stage. */
+html[data-theme="dark"] .archive-viewer-artwork,
+html[data-theme="dark"] .carousel-stage-art {
+  filter: brightness(0.9) contrast(1.02);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.07),
+    0 24px 60px rgba(0, 0, 0, 0.55);
+}
+html[data-theme="dark"] .filmstrip-scroll img {
+  filter: brightness(0.88) contrast(1.02);
+}
+
+/* The same hold-back for artwork that sits in a bare plate rather than a
+   matted card: the selected-work previews and the archive's stack view. No
+   mat here, because these boxes can be larger than the piece inside them and
+   a ring would then float around empty space. */
+html[data-theme="dark"] .art-plate img,
+html[data-theme="dark"] .arc-card img {
+  filter: brightness(0.87) saturate(0.94) contrast(1.02);
+}
+
+/* The signature mark is dark ink on a transparent PNG, so on dark it would
+   disappear. Inverted, it keeps its shape and its 70% resting opacity. */
+html[data-theme="dark"] .virus-mark {
+  filter: invert(1) brightness(1.04);
+}
+
+/* Quote + credit: the serif needs a touch more weight against a dark field. */
+html[data-theme="dark"] .quote-serif {
+  color: #e7e3da;
+}

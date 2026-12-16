@@ -216,7 +216,7 @@ export function SelectedWork() {
                     key={slide.src}
                     href={`${gravityCarousels.route}?slide=${i}`}
                     aria-label={`Open the carousels at slide ${i + 1}`}
-                    className="group block overflow-hidden min-w-[calc(50%-0.25rem)] md:min-w-0 cursor-pointer"
+                    className="carousel-card group block overflow-hidden min-w-[calc(50%-0.25rem)] md:min-w-0 cursor-pointer"
                     style={{ flexGrow: 0.8, flexShrink: 1, flexBasis: 0, aspectRatio: "4 / 5" }}
                   >
                     <img

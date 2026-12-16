@@ -36,7 +36,7 @@ export function ProjectPreview({ project, className = "" }: ProjectPreviewProps)
           appears on fine pointers only.
         */
         <CursorTarget label="view">
-          <a href={project.route} className="group block overflow-hidden">
+          <a href={project.route} className="art-plate group block overflow-hidden">
             <img
               src={project.previewImage}
               alt={`${project.title.replace("\n", " ")} preview`}

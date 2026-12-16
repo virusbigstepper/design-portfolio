@@ -35,8 +35,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${fontDisplay.variable} ${fontBody.variable} ${fontSerif.variable}`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${fontDisplay.variable} ${fontBody.variable} ${fontSerif.variable}`}
+    >
       <head>
+        {/*
+          Theme gate: applied BEFORE first paint so a visitor who chose dark
+          never sees a flash of the light page. Light is the default for
+          everyone else, so nothing is written unless they have chosen.
+        */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("nr-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}`,
+          }}
+        />
         {/*
           Scroll reveals start hidden and are shown by IntersectionObserver.
           Without JS there is no observer, so force them visible — content must

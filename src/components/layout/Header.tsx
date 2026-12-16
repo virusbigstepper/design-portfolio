@@ -3,7 +3,7 @@
  *
  * Extremely minimal utility header.
  * LEFT: "designer & visual creator"
- * RIGHT: music control + "view resume →" + email
+ * RIGHT: theme toggle + music control + "view resume →" + email
  *
  * The music control is a second surface onto the same shared AudioProvider
  * state as the footer player (see HeaderMusicControl) — it is always
@@ -12,6 +12,7 @@
  */
 
 import { HeaderMusicControl } from "@/components/audio/HeaderMusicControl";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
 
 export function Header() {
   return (
@@ -26,7 +27,8 @@ export function Header() {
         </span>
       </div>
 
-      <div className="flex items-center gap-5">
+      <div className="flex items-center gap-4 sm:gap-5">
+        <ThemeToggle />
         <HeaderMusicControl />
         <a
           href="/Nilesh%20Resume.pdf"

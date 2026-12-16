@@ -197,7 +197,7 @@ export function CarouselExperience({
 
               <div className="flex items-center gap-3">
                 <div
-                  className="w-10 shrink-0 overflow-hidden bg-[var(--color-bg-card)]"
+                  className="art-plate w-10 shrink-0 overflow-hidden bg-[var(--color-bg-card)]"
                   style={{ aspectRatio: CAROUSEL_RATIO }}
                 >
                   <img
@@ -244,7 +244,7 @@ export function CarouselExperience({
               src={slide.src}
               alt={slide.alt}
               draggable={false}
-              className="max-h-[45dvh] lg:max-h-[62dvh] w-auto h-auto object-contain"
+              className="carousel-stage-art max-h-[45dvh] lg:max-h-[62dvh] w-auto h-auto object-contain"
               style={{ aspectRatio: CAROUSEL_RATIO }}
               loading="eager"
             />

@@ -43,7 +43,7 @@ function Preview({
       return (
         <div className="grid grid-cols-3 gap-2 lg:gap-2.5 w-full">
           {carouselSlides.slice(0, 3).map((slide) => (
-            <div key={slide.src} className="overflow-hidden aspect-[4/5]">
+            <div key={slide.src} className="art-plate overflow-hidden aspect-[4/5]">
               <img
                 src={slide.src}
                 alt={slide.alt}
@@ -64,7 +64,7 @@ function Preview({
           {picks.map((art) => (
             <div
               key={art.src}
-              className="overflow-hidden"
+              className="art-plate overflow-hidden"
               style={{
                 flexGrow: art.ratio,
                 flexShrink: 1,
