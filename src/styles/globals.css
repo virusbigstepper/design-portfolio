@@ -2022,10 +2022,13 @@ html:not([data-theme="dark"]) .sky-night { display: none; }
 @media (max-width: 1023px) {
   /* The phone hero has no open sky above the name, so the birds fly in the
      gap between the name and the epigraph rather than behind either of them. */
-  .bird-1 { top: 156px; }
-  .bird-2 { top: 172px; }
-  .bird-3 { top: 148px; }
-  .bird-4 { top: 180px; }
+  /* The phone hero has no open sky above the name, and the band under it
+     holds the role line, so the birds skim the thin strip between the header
+     rule and the top of the wordmark. Nothing crosses type on a phone. */
+  .bird-1 { top: 66px; width: 12px; height: 6px; }
+  .bird-2 { top: 71px; width: 10px; height: 5px; }
+  .bird-3 { top: 64px; width: 9px; height: 4px; }
+  .bird-4 { top: 68px; width: 11px; height: 5px; }
   .sky-star-1 { left: 58%; top: 6%; }
   .sky-star-2 { left: 78%; top: 10%; }
   .sky-star-3 { left: 90%; top: 6%; }
