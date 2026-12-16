@@ -1200,6 +1200,61 @@ html:not(.has-splash) .wm-highlight::before {
   outline-offset: 3px;
 }
 
+/* --- Theme switch -------------------------------------------------------
+   A small pill in the page's own ink with one accent disc that travels from
+   the light end to the dark end. Sized in px, not rem, so the header keeps
+   the same rhythm at every width and the control cannot reflow the row.
+   The ::before is an invisible 44px touch target around an 18px control. */
+.theme-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+.theme-switch::before {
+  content: "";
+  position: absolute;
+  inset: -12px -10px;
+}
+.theme-switch-track {
+  display: block;
+  width: 34px;
+  height: 18px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background-color: transparent;
+  transition: border-color var(--motion-medium) var(--ease-standard);
+}
+.theme-switch-disc {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background-color: var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(0);
+  transition: transform var(--motion-medium) var(--ease-out-refined),
+              background-color var(--motion-medium) var(--ease-standard);
+}
+html[data-theme="dark"] .theme-switch-track {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+html[data-theme="dark"] .theme-switch-disc {
+  transform: translateX(16px);
+}
+.theme-switch:hover .theme-switch-track {
+  border-color: var(--color-text-secondary);
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-switch-disc {
+    transition: none;
+  }
+}
+
 /* ==========================================================================
    THEME SWITCH
 

@@ -45,14 +45,13 @@ export function ThemeToggle() {
 
     /*
       The switch is a cross-fade, not a snap. A CSS transition cannot do this
-      job: the page changes colour through custom properties, images, and a
-      clipped gradient wordmark, and none of those interpolate on their own.
+      job: the page changes colour through custom properties, and neither
+      images nor the clipped-gradient wordmark interpolate on their own.
       The View Transitions API snapshots the page before and after and
-      cross-fades the two images, which covers every surface in one pass.
+      cross-fades the two, so every surface moves together.
 
-      Where the browser has no support (Firefox today), or the visitor asked
-      for reduced motion, the theme simply applies in the next frame — the
-      change still works, it just does not animate.
+      Without support (Firefox today) or under reduced motion, the theme
+      applies in the next frame — it still works, it just does not animate.
     */
     const doc = document as Document & {
       startViewTransition?: (cb: () => void) => { finished: Promise<void> };
@@ -71,32 +70,29 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-pressed={dark}
       aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
-      className="group flex items-center gap-1.5 type-nav text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] interactive focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] focus-visible:outline-offset-2 focus-visible:rounded-sm"
+      title={dark ? "Switch to light theme" : "Switch to dark theme"}
+      className="theme-switch interactive focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] focus-visible:outline-offset-2 focus-visible:rounded-full"
     >
-      {dark ? (
-        /* Sun: the light you would switch back to. */
-        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="text-[var(--color-accent)]">
-          <circle cx="8" cy="8" r="3.1" stroke="currentColor" strokeWidth="1.1" />
-          <g stroke="currentColor" strokeWidth="1.1" strokeLinecap="round">
-            <path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M12.8 3.2l-1.1 1.1M4.3 11.7l-1.1 1.1" />
-          </g>
-        </svg>
-      ) : (
-        /* Crescent: the dark you would switch to. */
-        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="text-[var(--color-accent)]">
-          <path
-            d="M13.1 9.6A5.6 5.6 0 0 1 6.4 2.9a5.6 5.6 0 1 0 6.7 6.7Z"
-            stroke="currentColor"
-            strokeWidth="1.1"
-            strokeLinejoin="round"
-          />
-        </svg>
-      )}
-      {/* Fixed width: "dark" and "light" are different lengths, and during the
-          cross-fade both frames are visible at once, so a width change would
-          show the whole header shifting. Same box, whatever the word. */}
-      <span className="hidden sm:inline-block w-[2.1rem] text-left">
-        <span className="link-line">{dark ? "light" : "dark"}</span>
+      {/* The pill: a hairline track in the page's own ink, with one disc that
+          travels from the light end to the dark end. The disc carries a sun in
+          light and a crescent in dark, drawn at 8px so it reads as a glyph
+          rather than an illustration. No glow, no gradient, no stars: the
+          object is the idea, the rendering stays paper and ink. */}
+      <span className="theme-switch-track" aria-hidden="true">
+        <span className="theme-switch-disc">
+          {dark ? (
+            <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
+              <path d="M6.6 4.9A3.1 3.1 0 0 1 3.1 1.4a3.1 3.1 0 1 0 3.5 3.5Z" fill="var(--color-bg)" />
+            </svg>
+          ) : (
+            <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
+              <circle cx="4" cy="4" r="1.7" fill="var(--color-bg)" />
+              <g stroke="var(--color-bg)" strokeWidth="0.9" strokeLinecap="round">
+                <path d="M4 .6v.8M4 6.6v.8M.6 4h.8M6.6 4h.8M1.6 1.6l.6.6M5.8 5.8l.6.6M6.4 1.6l-.6.6M2.2 5.8l-.6.6" />
+              </g>
+            </svg>
+          )}
+        </span>
       </span>
     </button>
   );
