@@ -2350,3 +2350,94 @@ html.bg-mono[data-theme="dark"] .ridge-peak .peak-body { fill: #383838; }
 html.bg-mono[data-theme="dark"] .ridge-peak .peak-lit { fill: #5c5c5c; }
 html.bg-mono[data-theme="dark"] .ridge-back path { fill: #1f1f1f; }
 html.bg-mono[data-theme="dark"] .ridge-front path { fill: #121211; }
+
+/* ==========================================================================
+   D, SECOND PASS — CLOUDS, QUICKER STREAKS, AND A DAYLIT LIGHT MODE
+   ========================================================================== */
+.scene-clouds { position: absolute; inset: 0; overflow: hidden; }
+.scene-cloud {
+  position: absolute;
+  border-radius: 50%;
+  background-image: radial-gradient(
+    closest-side,
+    rgba(236, 240, 246, 0.13) 0%,
+    rgba(236, 240, 246, 0.05) 55%,
+    rgba(236, 240, 246, 0) 100%
+  );
+  animation: cloud-drift 120s linear infinite;
+  will-change: transform;
+}
+.scene-cloud-1 { left: -12%; top: 16%; width: 52%; height: 13%; animation-duration: 132s; animation-delay: -24s; }
+.scene-cloud-2 { left: -18%; top: 28%; width: 38%; height: 10%; animation-duration: 176s; animation-delay: -96s; }
+.scene-cloud-3 { left: -6%; top: 8%; width: 30%; height: 8%; animation-duration: 208s; animation-delay: -150s; }
+
+@keyframes cloud-drift {
+  from { transform: translate3d(-20%, 0, 0); }
+  to   { transform: translate3d(240%, 0, 0); }
+}
+
+html:is(.bg-hero,.bg-mono)[data-theme="dark"] .scene-shoot-1 { animation-duration: 5.5s; animation-delay: -1s; }
+html:is(.bg-hero,.bg-mono)[data-theme="dark"] .scene-shoot-2 { animation-duration: 8.5s; animation-delay: -4.5s; }
+
+html.bg-mono:not([data-theme="dark"]) { background-image: none; background-color: var(--color-bg); }
+html.bg-mono:not([data-theme="dark"]) .hero-bg { background-image: none; }
+html.bg-mono:not([data-theme="dark"]) .hero-sky { display: none; }
+html.bg-mono:not([data-theme="dark"]) .sky-scene { display: block; position: absolute; inset: 0; }
+html.bg-mono:not([data-theme="dark"]) .scene-ridges { display: block; }
+
+html.bg-mono:not([data-theme="dark"]) .scene-sky {
+  background-image: linear-gradient(
+    180deg,
+    #faf9f6 0%,
+    #f7f6f2 20%,
+    #f2f0eb 40%,
+    #ebe8e1 58%,
+    #e2ded6 72%,
+    #d9d4ca 84%,
+    #d2ccc1 90%,
+    #e4e0d8 96%,
+    #f8f7f4 100%
+  );
+}
+
+html.bg-mono:not([data-theme="dark"]) .ridge-peak .peak-body { fill: #cdc7bc; }
+html.bg-mono:not([data-theme="dark"]) .ridge-peak .peak-lit { fill: #e7e3da; }
+html.bg-mono:not([data-theme="dark"]) .ridge-back path { fill: #c9c3b8; }
+html.bg-mono:not([data-theme="dark"]) .ridge-front path { fill: #f8f7f4; }
+
+html.bg-mono:not([data-theme="dark"]) .scene-moon {
+  box-shadow: inset -12px 5px 0 0 rgba(255, 255, 255, 0.95);
+  opacity: 0.75;
+}
+html.bg-mono:not([data-theme="dark"]) .scene-moon::before { display: none; }
+
+html.bg-mono:not([data-theme="dark"]) .scene-cloud {
+  background-image: radial-gradient(
+    closest-side,
+    rgba(180, 175, 165, 0.28) 0%,
+    rgba(180, 175, 165, 0.1) 55%,
+    rgba(180, 175, 165, 0) 100%
+  );
+}
+html.bg-mono:not([data-theme="dark"]) .scene-haze {
+  background-image: radial-gradient(
+    closest-side,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(255, 255, 255, 0.2) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+html.bg-mono:not([data-theme="dark"]) .scene-stars,
+html.bg-mono:not([data-theme="dark"]) .scene-shoots { display: none; }
+
+html.bg-mono:not([data-theme="dark"]) .ridge-front .pine { fill: #b6b0a4; }
+html:is(.bg-hero,.bg-mono)[data-theme="dark"] .ridge-front .pine { fill: #121211; }
+html.bg-mono:not([data-theme="dark"]) .scene-moon {
+  left: 80%;
+  top: 9%;
+  box-shadow: inset -12px 5px 0 0 rgba(176, 170, 158, 0.9);
+  opacity: 1;
+}
+@media (max-width: 1023px) {
+  html.bg-mono:not([data-theme="dark"]) .scene-moon { display: none; }
+}

@@ -89,6 +89,11 @@ export function SkyScene() {
         ))}
       </div>
       <div className="scene-moon" />
+      <div className="scene-clouds">
+        <span className="scene-cloud scene-cloud-1" />
+        <span className="scene-cloud scene-cloud-2" />
+        <span className="scene-cloud scene-cloud-3" />
+      </div>
       <div className="scene-mist">
         <span className="scene-haze scene-haze-1" />
         <span className="scene-haze scene-haze-2" />
@@ -116,7 +121,11 @@ export function SkySceneRidges() {
       <svg viewBox="0 0 1440 320" preserveAspectRatio="none" className="ridge ridge-front">
         <path d={RIDGE_FRONT} />
         {PINES.map(([x, y, h], i) => (
-          <path key={i} d={`M${x - h * 0.3},${y} L${x},${y - h} L${x + h * 0.3},${y} Z`} />
+          <path
+            key={i}
+            className="pine"
+            d={`M${x - h * 0.3},${y} L${x},${y - h} L${x + h * 0.3},${y} Z`}
+          />
         ))}
       </svg>
     </div>
