@@ -120,6 +120,7 @@
   /* Curves — refined ease-out, no bounce or overshoot */
   --ease-standard: cubic-bezier(0.22, 0.61, 0.36, 1);
   --ease-out-refined: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-soft: cubic-bezier(0.42, 0, 0.18, 1);
 
   /* Interaction magnitudes — kept deliberately small */
   --lift-distance: -5px;
@@ -1201,15 +1202,15 @@ html:not(.has-splash) .wm-highlight::before {
 }
 
 /* --- Theme switch -------------------------------------------------------
-   A drawn object: the sky you flip over. Day is a sky-blue track with two
-   small clouds and a white sun at the right end; night is a deep indigo
-   track with stars and a pale moon at the left end. The disc travels, the
-   sky changes under it.
+   A drawn object: a small sky you flip over. Day is a sky-blue track with two
+   drifting clouds and a white sun at the right end; night is a deep indigo
+   track with a pale moon at the left, twinkling stars and two slow falling
+   streaks. The disc travels, the sky changes under it.
 
    It is the one saturated thing in the header on purpose. A hairline control
    vanished against paper white, and colour is what makes a switch findable
    without a label. Sized in px so it cannot reflow the header, and the
-   ::before is an invisible 44px touch target around a 28px control. */
+   ::before is an invisible touch target around a 28px control. */
 .theme-switch {
   position: relative;
   display: inline-flex;
@@ -1232,14 +1233,14 @@ html:not(.has-splash) .wm-highlight::before {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.45),
     0 1px 2px rgba(0, 0, 0, 0.14);
-  transition: box-shadow var(--motion-medium) var(--ease-standard);
+  transition: box-shadow var(--motion-slow) var(--ease-in-out-soft);
 }
 .theme-switch-day {
   position: absolute;
   inset: 0;
   background-image: linear-gradient(180deg, #8ed8f4 0%, #56bfe9 100%);
   opacity: 1;
-  transition: opacity var(--motion-medium) var(--ease-standard);
+  transition: opacity var(--motion-slow) var(--ease-in-out-soft);
 }
 .theme-switch-sky {
   position: absolute;
@@ -1247,11 +1248,13 @@ html:not(.has-splash) .wm-highlight::before {
   display: block;
 }
 .sky-clouds,
-.sky-stars {
-  transition: opacity var(--motion-medium) var(--ease-standard);
+.sky-stars,
+.sky-fall {
+  transition: opacity var(--motion-slow) var(--ease-in-out-soft);
 }
 .sky-clouds { opacity: 1; }
 .sky-stars { opacity: 0; }
+.sky-fall { opacity: 0; }
 
 .theme-switch-disc {
   position: absolute;
@@ -1263,8 +1266,8 @@ html:not(.has-splash) .wm-highlight::before {
   background-color: #ffffff;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
   transform: translateX(24px);
-  transition: transform var(--motion-medium) var(--ease-out-refined),
-              background-color var(--motion-medium) var(--ease-standard);
+  transition: transform var(--motion-slow) var(--ease-in-out-soft),
+              background-color var(--motion-slow) var(--ease-in-out-soft);
 }
 .theme-switch-craters {
   position: absolute;
@@ -1275,7 +1278,7 @@ html:not(.has-splash) .wm-highlight::before {
     radial-gradient(circle at 36% 36%, rgba(0, 0, 0, 0.055) 0 2.6px, transparent 2.6px),
     radial-gradient(circle at 64% 60%, rgba(0, 0, 0, 0.045) 0 2px, transparent 2px),
     radial-gradient(circle at 42% 70%, rgba(0, 0, 0, 0.04) 0 1.6px, transparent 1.6px);
-  transition: opacity var(--motion-medium) var(--ease-standard);
+  transition: opacity var(--motion-slow) var(--ease-in-out-soft);
 }
 
 /* Night: the same object, after dark. */
@@ -1286,12 +1289,64 @@ html:not(.has-splash) .wm-highlight::before {
 }
 .theme-switch[data-sw="dark"] .theme-switch-day { opacity: 0; }
 .theme-switch[data-sw="dark"] .sky-clouds { opacity: 0; }
-.theme-switch[data-sw="dark"] .sky-stars { opacity: 1; }
+.theme-switch[data-sw="dark"] .sky-stars,
+.theme-switch[data-sw="dark"] .sky-fall { opacity: 1; }
 .theme-switch[data-sw="dark"] .theme-switch-disc {
   transform: translateX(0);
   background-color: #f4f0e6;
 }
 .theme-switch[data-sw="dark"] .theme-switch-craters { opacity: 1; }
+
+/* Weather, kept to a few pixels so the object stays a control and not a toy.
+   Everything here is transform or opacity, on a handful of tiny elements, so
+   it costs the compositor and nothing else. The group that is hidden is
+   paused rather than merely transparent. */
+@media (prefers-reduced-motion: no-preference) {
+  .cloud-a {
+    animation: cloud-drift-a 14s var(--ease-in-out-soft) infinite alternate;
+  }
+  .cloud-b {
+    animation: cloud-drift-b 19s var(--ease-in-out-soft) infinite alternate;
+  }
+  .star-1, .star-3, .star-5 {
+    animation: star-twinkle 5.5s ease-in-out infinite alternate;
+  }
+  .star-2, .star-4, .star-6 {
+    animation: star-twinkle 7.5s ease-in-out infinite alternate-reverse;
+  }
+  .streak-a { animation: star-fall 7s linear infinite; }
+  .streak-b { animation: star-fall 7s linear infinite 3.6s; }
+}
+
+.theme-switch[data-sw="light"] .sky-stars,
+.theme-switch[data-sw="light"] .sky-fall,
+.theme-switch[data-sw="dark"] .sky-clouds {
+  animation-play-state: paused;
+}
+.theme-switch[data-sw="light"] .sky-stars *,
+.theme-switch[data-sw="light"] .sky-fall *,
+.theme-switch[data-sw="dark"] .sky-clouds * {
+  animation-play-state: paused;
+}
+
+@keyframes cloud-drift-a {
+  from { transform: translate(0, 0); }
+  to   { transform: translate(2.6px, 0.4px); }
+}
+@keyframes cloud-drift-b {
+  from { transform: translate(0, 0); }
+  to   { transform: translate(3.2px, -0.5px); }
+}
+@keyframes star-twinkle {
+  from { opacity: 0.55; }
+  to   { opacity: 1; }
+}
+@keyframes star-fall {
+  0%        { transform: translate(0, 0); opacity: 0; }
+  12%       { opacity: 0.85; }
+  55%       { opacity: 0.85; }
+  70%, 100% { transform: translate(-13px, 13px); opacity: 0; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .theme-switch-disc,
@@ -1299,8 +1354,13 @@ html:not(.has-splash) .wm-highlight::before {
   .theme-switch-day,
   .sky-clouds,
   .sky-stars,
+  .sky-fall,
   .theme-switch-craters {
     transition: none;
+  }
+  .cloud-a, .cloud-b, .star-1, .star-2, .star-3, .star-4, .star-5, .star-6,
+  .streak-a, .streak-b {
+    animation: none;
   }
 }
 
