@@ -173,6 +173,13 @@
 }
 
 .hero-bg {
+  /* Positioned and isolated so .hero-sky can sit between this box's own
+     background (the mountains) and its content, without a negative z-index
+     escaping behind the page. Neither declaration changes an existing
+     containing block: everything absolutely positioned in the hero anchors
+     to its own relative wrapper. */
+  position: relative;
+  isolation: isolate;
   background-image:
     linear-gradient(
       to bottom,
@@ -1909,4 +1916,125 @@ html[data-theme="dark"] img[src*="/doodles/"] {
 /* Quote + credit: the serif needs a touch more weight against a dark field. */
 html[data-theme="dark"] .quote-serif {
   color: #e7e3da;
+}
+
+/* ==========================================================================
+   HERO WEATHER
+   Birds by day, drifting cloud and a few stars by night, painted between the
+   mountains and the content. Every element is transform or opacity only, the
+   state that is not showing is display:none so it costs nothing, and all of
+   it is off under reduced motion.
+   ========================================================================== */
+.hero-sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sky-day,
+.sky-night {
+  position: absolute;
+  inset: 0;
+}
+html[data-theme="dark"] .sky-day { display: none; }
+html:not([data-theme="dark"]) .sky-night { display: none; }
+
+/* Birds: ink at 22%, eleven pixels wide, in the open sky above the name.
+   A bird crossing behind the wordmark simply disappears into the glyph. */
+.bird {
+  position: absolute;
+  left: 0;
+  width: 11px;
+  height: 6px;
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 1;
+  stroke-linecap: round;
+  opacity: 0.22;
+  animation: bird-cross 96s linear infinite;
+  will-change: transform;
+}
+.bird path {
+  transform-box: fill-box;
+  transform-origin: 50% 40%;
+  animation: bird-flap 1.9s ease-in-out infinite alternate;
+}
+.bird-1 { top: 60px; width: 15px; height: 8px; opacity: 0.28; animation-duration: 104s; animation-delay: -14s; }
+.bird-2 { top: 70px; width: 12px; height: 7px; opacity: 0.22; animation-duration: 122s; animation-delay: -52s; }
+.bird-3 { top: 84px; width: 11px; height: 6px; opacity: 0.19; animation-duration: 138s; animation-delay: -88s; }
+.bird-4 { top: 76px; width: 13px; height: 7px; opacity: 0.22; animation-duration: 112s; animation-delay: -31s; }
+
+/* Night cloud: three soft washes of white at about five percent, crossing
+   slowly enough that you notice the sky has moved only if you watch it. */
+.sky-cloud {
+  position: absolute;
+  border-radius: 50%;
+  background-image: radial-gradient(
+    closest-side,
+    rgba(226, 233, 255, 0.14) 0%,
+    rgba(226, 233, 255, 0.065) 55%,
+    rgba(226, 233, 255, 0) 100%
+  );
+  animation: cloud-cross 168s linear infinite;
+  will-change: transform;
+}
+.sky-cloud-1 { width: 46%; height: 26%; top: 3%; animation-duration: 168s; animation-delay: -22s; }
+.sky-cloud-2 { width: 34%; height: 19%; top: 17%; animation-duration: 226s; animation-delay: -96s; }
+.sky-cloud-3 { width: 26%; height: 15%; top: 29%; animation-duration: 194s; animation-delay: -148s; }
+
+/* Stars: barely there, twinkling at different rates. */
+.sky-star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background-color: #eef1ff;
+  opacity: 0.22;
+  animation: sky-twinkle 7s ease-in-out infinite alternate;
+  will-change: opacity;
+}
+.sky-star-1 { left: 62%; top: 9%; animation-duration: 6.5s; animation-delay: -1s; }
+.sky-star-2 { left: 71%; top: 14%; width: 1.5px; height: 1.5px; animation-duration: 9s; animation-delay: -4s; }
+.sky-star-3 { left: 83%; top: 7%; animation-duration: 8s; animation-delay: -2.5s; }
+.sky-star-4 { left: 90%; top: 16%; width: 1.5px; height: 1.5px; opacity: 0.14; animation-duration: 11s; animation-delay: -6s; }
+.sky-star-5 { left: 56%; top: 20%; width: 1.5px; height: 1.5px; opacity: 0.13; animation-duration: 7.5s; animation-delay: -3s; }
+.sky-star-6 { left: 76%; top: 23%; opacity: 0.15; animation-duration: 10s; animation-delay: -7s; }
+.sky-star-7 { left: 94%; top: 27%; width: 1.5px; height: 1.5px; opacity: 0.12; animation-duration: 8.5s; animation-delay: -5s; }
+
+@keyframes bird-cross {
+  from { transform: translateX(-8vw); }
+  to   { transform: translateX(108vw); }
+}
+@keyframes bird-flap {
+  from { transform: scaleY(1); }
+  to   { transform: scaleY(0.62); }
+}
+@keyframes cloud-cross {
+  from { transform: translateX(-40%); }
+  to   { transform: translateX(260%); }
+}
+@keyframes sky-twinkle {
+  from { opacity: 0.09; }
+  to   { opacity: 0.3; }
+}
+
+@media (max-width: 1023px) {
+  /* The phone hero has no open sky above the name, so the birds fly in the
+     gap between the name and the epigraph rather than behind either of them. */
+  .bird-1 { top: 156px; }
+  .bird-2 { top: 172px; }
+  .bird-3 { top: 148px; }
+  .bird-4 { top: 180px; }
+  .sky-star-1 { left: 58%; top: 6%; }
+  .sky-star-2 { left: 78%; top: 10%; }
+  .sky-star-3 { left: 90%; top: 6%; }
+  .sky-star-4 { left: 86%; top: 15%; }
+  .sky-star-5 { left: 64%; top: 13%; }
+  .sky-star-6 { left: 92%; top: 20%; }
+  .sky-star-7 { left: 72%; top: 17%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-sky { display: none; }
 }
