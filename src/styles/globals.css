@@ -2244,3 +2244,56 @@ html.bg-scene[data-theme="dark"] .hero-sky { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .sky-scene, .scene-ridges { display: none !important; }
 }
+
+/* ==========================================================================
+   OPTION C — THE SAME NIGHT SCENE, CONFINED TO THE HERO
+   ?bg=hero. The scene is anchored to the hero box instead of the viewport, so
+   scrolling past it leaves the page on flat dark with nothing warm behind the
+   work. The peach is pulled well back: it should read as a hint of light at the
+   horizon, not as a sunset behind the cards. The front ridge is painted the
+   page's own colour so the terrain runs into the page instead of stopping at a
+   cut.
+   ========================================================================== */
+html.bg-hero[data-theme="dark"] { background-image: none; background-color: #121211; }
+html.bg-hero[data-theme="dark"] .hero-bg { background-image: none; }
+html.bg-hero[data-theme="dark"] .hero-sky { display: none; }
+html.bg-hero[data-theme="dark"] .sky-scene {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+html.bg-hero[data-theme="dark"] .scene-ridges { display: block; }
+
+/* Quieter sky: the same structure as the reference, none of its saturation. */
+html.bg-hero[data-theme="dark"] .scene-sky {
+  background-image: linear-gradient(
+    180deg,
+    #0d0d22 0%,
+    #191634 20%,
+    #221b30 36%,
+    #281e34 50%,
+    #2e2336 64%,
+    #352839 76%,
+    #42303a 85%,
+    #523b3a 91%,
+    #38282c 96%,
+    #121211 100%
+  );
+}
+html.bg-hero[data-theme="dark"] .ridge-front path { fill: #121211; }
+html.bg-hero[data-theme="dark"] .scene-moon {
+  left: 80%;
+  top: 9%;
+  opacity: 0.92;
+}
+html.bg-hero[data-theme="dark"] .scene-star { opacity: var(--hi, 0.7); }
+
+@media (max-width: 1023px) {
+  /* On a phone the name runs the full width, so the moon has to sit in the
+     strip between the header rule and the top of the wordmark rather than
+     beside it. */
+  /* A phone has no empty sky wide enough for the moon without it landing on
+     the name or the epigraph, so C leaves it out at this size rather than
+     squeezing it between two blocks of type. */
+  html.bg-hero[data-theme="dark"] .scene-moon { display: none; }
+}

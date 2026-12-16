@@ -22,10 +22,9 @@ export default function Home() {
       <script
         dangerouslySetInnerHTML={{
           __html:
-            "if(location.search.indexOf('bg=scene')>-1)document.documentElement.classList.add('bg-scene');",
+            "var q=location.search;if(q.indexOf('bg=scene')>-1)document.documentElement.classList.add('bg-scene');if(q.indexOf('bg=hero')>-1)document.documentElement.classList.add('bg-hero');",
         }}
       />
-      <SkyScene />
       {/*
         Hero — one viewport tall, but not FORCED to it.
 
@@ -39,6 +38,7 @@ export default function Home() {
       */}
       <div className="hero-bg flex flex-col min-h-[calc(100dvh-var(--hero-peek))]">
         {/* Weather, painted between the mountains and the page content */}
+        <SkyScene />
         <HeroSky />
         <SkySceneRidges />
 
