@@ -6,9 +6,10 @@
  * quote is still on the page, but as a sign-off after the work rather than the
  * first thing a recruiter reads.
  *
- * Lowercase, no ornament beyond the site's accent dot. The role is primary;
- * availability is quieter, so the line reads as a statement first and a status
- * second.
+ * Lowercase, no ornament beyond the site's accent dot. It used to open with
+ * "product designer", which repeated the header label word for word, so the
+ * line is now only the recruiting signal: the one thing a visitor cannot get
+ * from the header.
  */
 export function RoleLine() {
   return (
@@ -19,10 +20,6 @@ export function RoleLine() {
           aria-hidden="true"
         />
         <span className="text-[var(--color-text-primary)]">
-          product designer
-        </span>
-        <span className="text-[var(--color-text-secondary)]">
-          <span aria-hidden="true" className="hidden sm:inline mr-2">·</span>
           open to product design internships
         </span>
       </p>
