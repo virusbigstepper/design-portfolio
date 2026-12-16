@@ -2571,3 +2571,17 @@ html.bg-mono:not([data-theme="dark"]) .scene-shoot {
 }
 html.bg-mono:not([data-theme="dark"]) .scene-shoot-1 { animation-duration: 5.5s; animation-delay: -1s; }
 html.bg-mono:not([data-theme="dark"]) .scene-shoot-2 { animation-duration: 8.5s; animation-delay: -4.5s; }
+
+/* ==========================================================================
+   TERRAIN ONLY — ?bg=terrain
+   The light version with nothing floating: no sun, no clouds, no stars, no
+   streaks. Just the faint ridges and pines on paper, so light can be judged
+   against the photograph without anything hanging in the sky.
+   ========================================================================== */
+html.bg-mono[data-scene="terrain"] .scene-moon,
+html.bg-mono[data-scene="terrain"] .scene-clouds,
+html.bg-mono[data-scene="terrain"] .scene-stars,
+html.bg-mono[data-scene="terrain"] .scene-shoots { display: none; }
+/* Nothing drifts in the terrain-only version: the haze is frozen so the page
+   is completely still. */
+html.bg-mono[data-scene="terrain"] .scene-haze { animation: none; }
