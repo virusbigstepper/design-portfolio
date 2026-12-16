@@ -147,7 +147,13 @@ export function Wordmark() {
     top: number;
     width: number;
     height: number;
-    side: "right" | "left";
+    /** "right" beside the period when there is room, "below" when there is
+     *  not — on a phone the period sits at the end of the name, so beside it
+     *  would print the prompt over the type. */
+    placement: "right" | "below";
+    /** Right edge of the period, used to right-align the "below" placement. */
+    right: number;
+    bottom: number;
   } | null>(null);
 
   const { playing, toggle: togglePlayback } = useAudio();
@@ -186,8 +192,16 @@ export function Wordmark() {
     const el = periodRef.current;
     if (!el) return null;
     const r = el.getBoundingClientRect();
-    const side: "right" | "left" = window.innerWidth - r.right > 190 ? "right" : "left";
-    return { left: r.left, top: r.top, width: r.width, height: r.height, side };
+    const placement: "right" | "below" = window.innerWidth - r.right > 190 ? "right" : "below";
+    return {
+      left: r.left,
+      top: r.top,
+      width: r.width,
+      height: r.height,
+      placement,
+      right: r.right,
+      bottom: r.bottom,
+    };
   }, []);
 
   const openEgg = useCallback(() => {
@@ -415,13 +429,19 @@ export function Wordmark() {
           onPointerEnter={clearCloseTimer}
           onPointerLeave={scheduleClose}
           className="fixed z-30 block"
-          style={{
-            top: anchor.top + anchor.height / 2,
-            transform: "translateY(-50%)",
-            ...(anchor.side === "right"
-              ? { left: anchor.left + anchor.width + 12 }
-              : { right: `calc(100vw - ${anchor.left - 12}px)` }),
-          }}
+          style={
+            anchor.placement === "right"
+              ? {
+                  top: anchor.top + anchor.height / 2,
+                  transform: "translateY(-50%)",
+                  left: anchor.left + anchor.width + 12,
+                }
+              : {
+                  top: anchor.bottom + 4,
+                  right: `calc(100vw - ${anchor.right}px)`,
+                  textAlign: "right",
+                }
+          }
         >
           <span className="type-metadata text-[var(--color-text-secondary)] select-none whitespace-nowrap block">
             you found something.
