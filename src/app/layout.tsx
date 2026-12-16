@@ -38,7 +38,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${fontDisplay.variable} ${fontBody.variable} ${fontSerif.variable}`}
+      className={`bg-mono ${fontDisplay.variable} ${fontBody.variable} ${fontSerif.variable}`}
     >
       <head>
         {/*

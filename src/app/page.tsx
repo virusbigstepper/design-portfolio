@@ -8,6 +8,8 @@ import { WorkCategories } from "@/components/hero/WorkCategories";
 import { DesktopFolder } from "@/components/hero/DesktopFolder";
 import { SelectedWork } from "@/components/work/SelectedWork";
 import { Epigraph } from "@/components/layout/Epigraph";
+import { HeroSky } from "@/components/hero/HeroSky";
+import { SkyScene, SkySceneRidges } from "@/components/hero/SkyScene";
 
 export default function Home() {
   return (
@@ -24,6 +26,11 @@ export default function Home() {
         does not. No clipping, no overflow:hidden, no hardcoded pixel height.
       */}
       <div className="hero-bg flex flex-col min-h-[calc(100dvh-var(--hero-peek))]">
+        {/* Weather, painted between the mountains and the page content */}
+        <SkyScene />
+        <HeroSky />
+        <SkySceneRidges />
+
         {/* Header */}
         <GridSection noBorderTop>
           <Header />

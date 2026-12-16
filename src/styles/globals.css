@@ -173,6 +173,13 @@
 }
 
 .hero-bg {
+  /* Positioned and isolated so .hero-sky can sit between this box's own
+     background (the mountains) and its content, without a negative z-index
+     escaping behind the page. Neither declaration changes an existing
+     containing block: everything absolutely positioned in the hero anchors
+     to its own relative wrapper. */
+  position: relative;
+  isolation: isolate;
   background-image:
     linear-gradient(
       to bottom,
@@ -1910,3 +1917,669 @@ html[data-theme="dark"] img[src*="/doodles/"] {
 html[data-theme="dark"] .quote-serif {
   color: #e7e3da;
 }
+
+/* ==========================================================================
+   HERO WEATHER
+   Birds by day; by night a field of stars, the odd falling streak and drifting
+   cloud, painted between the mountains and the content. Every element is
+   transform or opacity only, the
+   state that is not showing is display:none so it costs nothing, and all of
+   it is off under reduced motion.
+   ========================================================================== */
+.hero-sky {
+  /* One backdrop for the whole page, not a panel behind the name. Fixed to the
+     viewport so it is continuous as the page scrolls, and painted inside the
+     hero's stacking context so it sits above the mountains photograph and
+     below every piece of content, on every section. */
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sky-day,
+.sky-night {
+  position: absolute;
+  inset: 0;
+}
+html[data-theme="dark"] .sky-day { display: none; }
+html:not([data-theme="dark"]) .sky-night { display: none; }
+
+/* Birds: ink at 32%, up to twenty pixels wide. Readable in passing, still
+   small enough to be distance rather than decoration. A bird crossing behind
+   the wordmark simply disappears into the glyph. */
+.bird {
+  position: absolute;
+  left: 0;
+  width: 14px;
+  height: 7px;
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 1;
+  stroke-linecap: round;
+  opacity: 0.24;
+  animation: bird-cross 96s linear infinite;
+  will-change: transform;
+}
+.bird path {
+  transform-box: fill-box;
+  transform-origin: 50% 40%;
+  animation: bird-flap 1.9s ease-in-out infinite alternate;
+}
+.bird-1 { top: 11%; width: 24px; height: 12px; opacity: 0.38; animation-duration: 104s; animation-delay: -14s; }
+.bird-2 { top: 21%; width: 19px; height: 10px; opacity: 0.32; animation-duration: 122s; animation-delay: -52s; }
+.bird-3 { top: 33%; width: 17px; height: 9px; opacity: 0.3; animation-duration: 138s; animation-delay: -88s; }
+.bird-4 { top: 45%; width: 21px; height: 11px; opacity: 0.34; animation-duration: 112s; animation-delay: -31s; }
+
+/* Night cloud: four soft washes of white, wider than before and a little
+   stronger, crossing slowly enough that you notice the sky has moved only if
+   you watch it. */
+.sky-cloud {
+  position: absolute;
+  border-radius: 50%;
+  background-image: radial-gradient(
+    closest-side,
+    rgba(226, 233, 255, 0.2) 0%,
+    rgba(226, 233, 255, 0.09) 55%,
+    rgba(226, 233, 255, 0) 100%
+  );
+  animation: cloud-cross 168s linear infinite;
+  will-change: transform;
+}
+.sky-cloud-1 { width: 58%; height: 30%; top: 2%; animation-duration: 172s; animation-delay: -22s; }
+.sky-cloud-2 { width: 44%; height: 24%; top: 16%; animation-duration: 226s; animation-delay: -96s; }
+.sky-cloud-3 { width: 34%; height: 18%; top: 30%; animation-duration: 198s; animation-delay: -148s; }
+.sky-cloud-4 { width: 50%; height: 22%; top: 40%; animation-duration: 258s; animation-delay: -64s; }
+
+/* Stars: size, position and twinkle range come from the component, so the
+   field can be tuned in one place. Each one fades between its own two
+   opacities, which is what stops twenty-two dots reading as a pattern. */
+.sky-star {
+  position: absolute;
+  border-radius: 50%;
+  background-color: #eef1ff;
+  opacity: var(--hi, 0.3);
+  animation-name: sky-twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  will-change: opacity;
+}
+
+/* Falling streaks: a hairline that crosses the upper sky every so often and
+   is invisible the rest of the time. */
+.sky-shoot {
+  position: absolute;
+  width: 92px;
+  height: 1.5px;
+  border-radius: 1px;
+  background-image: linear-gradient(
+    90deg,
+    rgba(238, 241, 255, 0) 0%,
+    rgba(238, 241, 255, 0.92) 62%,
+    rgba(238, 241, 255, 0) 100%
+  );
+  opacity: 0;
+  transform-origin: 0 50%;
+  will-change: transform, opacity;
+}
+.sky-shoot-1 {
+  left: 79%;
+  top: 2%;
+  animation: sky-shoot 14s linear infinite;
+  animation-delay: -4s;
+}
+.sky-shoot-2 {
+  left: 85%;
+  top: 17%;
+  width: 74px;
+  animation: sky-shoot 23s linear infinite;
+  animation-delay: -17s;
+}
+
+@keyframes bird-cross {
+  from { transform: translateX(-8vw); }
+  to   { transform: translateX(108vw); }
+}
+@keyframes bird-flap {
+  from { transform: scaleY(1); }
+  to   { transform: scaleY(0.62); }
+}
+@keyframes cloud-cross {
+  from { transform: translateX(-40%); }
+  to   { transform: translateX(260%); }
+}
+@keyframes sky-twinkle {
+  from { opacity: var(--lo, 0.08); }
+  to   { opacity: var(--hi, 0.3); }
+}
+@keyframes sky-shoot {
+  0%    { transform: rotate(18deg) translate3d(0, 0, 0); opacity: 0; }
+  93%   { transform: rotate(18deg) translate3d(0, 0, 0); opacity: 0; }
+  95%   { opacity: 0.9; }
+  99%   { transform: rotate(18deg) translate3d(16vw, 7vh, 0); opacity: 0.7; }
+  100%  { transform: rotate(18deg) translate3d(19vw, 8vh, 0); opacity: 0; }
+}
+
+@media (max-width: 1023px) {
+  /* Smaller screens see less sky at once, so the same flock reads at a
+     slightly smaller size. */
+  .bird-1 { width: 18px; height: 9px; }
+  .bird-2 { width: 15px; height: 8px; }
+  .bird-3 { width: 13px; height: 7px; }
+  .bird-4 { width: 16px; height: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-sky { display: none; }
+}
+
+/* ==========================================================================
+   OPTION B — THE CODED NIGHT SCENE
+   The reference GIF rebuilt as code: indigo-to-peach sky, star field,
+   crescent moon, drifting haze, pine ridges at the horizon. Painted only
+   when the page is asked for it (?bg=scene) and only in dark mode, because
+   the whole scene is night: in light mode the paper-and-mountains world
+   stays exactly as it is.
+   ========================================================================== */
+.sky-scene,
+.scene-ridges { display: none; }
+
+html.bg-scene[data-theme="dark"] .sky-scene { display: block; }
+html.bg-scene[data-theme="dark"] .scene-ridges { display: block; }
+
+/* Option B replaces the mountains rather than stacking on them, and the
+   monochrome weather steps aside so the two are never mixed. */
+html.bg-scene[data-theme="dark"],
+html.bg-scene[data-theme="dark"] .hero-bg { background-image: none; }
+html.bg-scene[data-theme="dark"] .hero-sky { display: none; }
+
+.sky-scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* The sky itself: deep indigo at the top, warm haze at the horizon. */
+.scene-sky {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    180deg,
+    #0c0c20 0%,
+    #191634 20%,
+    #32233f 36%,
+    #55324a 50%,
+    #8a4c53 60%,
+    #c2736a 66%,
+    #eeb090 71%,
+    #f9d2ac 75%,
+    #b4736f 79%,
+    #241726 88%,
+    #100c18 100%
+  );
+}
+
+.scene-star {
+  position: absolute;
+  border-radius: 50%;
+  background-color: #fdfdff;
+  opacity: var(--hi, 0.7);
+  animation-name: scene-twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  will-change: opacity;
+}
+
+/* Crescent moon: a disc lit from one side by an inset shadow, with a soft
+   halo behind it so it does not read as a sticker. */
+.scene-moon {
+  position: absolute;
+  left: 84%;
+  top: 4%;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  box-shadow: inset -12px 5px 0 0 rgba(253, 246, 227, 0.96);
+  transform: rotate(-14deg);
+}
+.scene-moon::before {
+  content: "";
+  position: absolute;
+  inset: -70px;
+  border-radius: 50%;
+  background-image: radial-gradient(
+    closest-side,
+    rgba(255, 226, 190, 0.16) 0%,
+    rgba(255, 226, 190, 0.05) 55%,
+    rgba(255, 226, 190, 0) 100%
+  );
+  transform: rotate(16deg);
+}
+
+/* Haze: three wide, low bands lying over the horizon, drifting. */
+.scene-mist {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.scene-haze {
+  position: absolute;
+  border-radius: 50%;
+  background-image: radial-gradient(
+    closest-side,
+    rgba(255, 228, 214, 0.26) 0%,
+    rgba(255, 228, 214, 0.1) 55%,
+    rgba(255, 228, 214, 0) 100%
+  );
+  animation: haze-drift 210s linear infinite;
+  will-change: transform;
+}
+.scene-haze-1 { left: -20%; width: 90%; height: 26%; top: 58%; animation-duration: 190s; animation-delay: -30s; }
+.scene-haze-2 { left: -10%; width: 70%; height: 20%; top: 66%; animation-duration: 240s; animation-delay: -120s; }
+.scene-haze-3 { left: 10%; width: 60%; height: 16%; top: 73%; animation-duration: 300s; animation-delay: -200s; }
+
+/* Falling streaks, the element the reference repeats most. */
+.scene-shoot {
+  position: absolute;
+  width: 120px;
+  height: 1.5px;
+  border-radius: 1px;
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 250, 240, 0) 0%,
+    rgba(255, 250, 240, 0.95) 62%,
+    rgba(255, 250, 240, 0) 100%
+  );
+  opacity: 0;
+  transform-origin: 0 50%;
+  will-change: transform, opacity;
+}
+.scene-shoot-1 { left: 22%; top: 9%; animation: scene-shoot 13s linear infinite; animation-delay: -3s; }
+.scene-shoot-2 { left: 58%; top: 21%; width: 96px; animation: scene-shoot 21s linear infinite; animation-delay: -11s; }
+
+/* Ridges: two silhouettes and a row of pines, anchored to the bottom of the
+   hero so the terrain belongs to the horizon rather than to every section. */
+.scene-ridges {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 26vh;
+  z-index: -1;
+  pointer-events: none;
+}
+.ridge {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ridge-peak { opacity: 0.95; }
+.ridge-peak .peak-body { fill: #4b2f45; }
+.ridge-peak .peak-lit { fill: #8d5a63; }
+.ridge-back { opacity: 0.92; }
+.ridge-back path { fill: #2b2039; }
+.ridge-front path { fill: #100e1c; }
+
+@keyframes scene-twinkle {
+  from { opacity: var(--lo, 0.15); }
+  to   { opacity: var(--hi, 0.8); }
+}
+@keyframes haze-drift {
+  from { transform: translate3d(-12%, 0, 0); }
+  to   { transform: translate3d(120%, 0, 0); }
+}
+@keyframes scene-shoot {
+  0%    { transform: rotate(16deg) translate3d(0, 0, 0); opacity: 0; }
+  92%   { transform: rotate(16deg) translate3d(0, 0, 0); opacity: 0; }
+  95%   { opacity: 0.95; }
+  99%   { transform: rotate(16deg) translate3d(22vw, 7vh, 0); opacity: 0.7; }
+  100%  { transform: rotate(16deg) translate3d(26vw, 8vh, 0); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-scene, .scene-ridges { display: none !important; }
+}
+
+/* ==========================================================================
+   OPTION C — THE SAME NIGHT SCENE, CONFINED TO THE HERO
+   ?bg=hero. The scene is anchored to the hero box instead of the viewport, so
+   scrolling past it leaves the page on flat dark with nothing warm behind the
+   work. The peach is pulled well back: it should read as a hint of light at the
+   horizon, not as a sunset behind the cards. The front ridge is painted the
+   page's own colour so the terrain runs into the page instead of stopping at a
+   cut.
+   ========================================================================== */
+html:is(.bg-hero,.bg-mono)[data-theme="dark"] { background-image: none; background-color: #121211; }
+html:is(.bg-hero,.bg-mono)[data-theme="dark"] .hero-bg { background-image: none; }
+html:is(.bg-hero,.bg-mono)[data-theme="dark"] .hero-sky { display: none; }
+html:is(.bg-hero,.bg-mono)[data-theme="dark"] .sky-scene {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+html:is(.bg-hero,.bg-mono)[data-theme="dark"] .scene-ridges { display: block; }
+
+/* Quieter sky: the same structure as the reference, none of its saturation. */
+html:is(.bg-hero,.bg-mono)[data-theme="dark"] .scene-sky {
+  background-image: linear-gradient(
+    180deg,
+    #0d0d22 0%,
+    #191634 20%,
+    #221b30 36%,
+    #281e34 50%,
+    #2e2336 64%,
+    #352839 76%,
+    #42303a 85%,
+    #523b3a 91%,
+    #38282c 96%,
+    #121211 100%
+  );
+}
+html:is(.bg-hero,.bg-mono)[data-theme="dark"] .ridge-front path { fill: #121211; }
+html:is(.bg-hero,.bg-mono)[data-theme="dark"] .scene-moon {
+  left: 80%;
+  top: 9%;
+  opacity: 0.92;
+}
+html:is(.bg-hero,.bg-mono)[data-theme="dark"] .scene-star { opacity: var(--hi, 0.7); }
+
+@media (max-width: 1023px) {
+  /* On a phone the name runs the full width, so the moon has to sit in the
+     strip between the header rule and the top of the wordmark rather than
+     beside it. */
+  /* A phone has no empty sky wide enough for the moon without it landing on
+     the name or the epigraph, so C leaves it out at this size rather than
+     squeezing it between two blocks of type. */
+  html:is(.bg-hero,.bg-mono)[data-theme="dark"] .scene-moon { display: none; }
+}
+
+/* ==========================================================================
+   OPTION D — OPTION C, IN GREY
+   ?bg=mono. Same structure, same motion, no colour: a neutral sky that steps
+   from near-black at the top to a dim grey glow at the horizon, so the hero
+   reads as his site at night rather than as an illustrated sky. The moon and
+   the lit peak stay the brightest things in the frame, both neutral.
+   ========================================================================== */
+html.bg-mono[data-theme="dark"] .scene-sky {
+  background-image: linear-gradient(
+    180deg,
+    #0a0a0a 0%,
+    #101010 20%,
+    #171717 38%,
+    #1e1e1e 54%,
+    #262626 66%,
+    #303030 76%,
+    #3b3b3b 84%,
+    #454545 89%,
+    #262626 94%,
+    #121211 100%
+  );
+}
+
+/* Moon: neutral light rather than cream, and a cooler halo. */
+html.bg-mono[data-theme="dark"] .scene-moon {
+  box-shadow: inset -12px 5px 0 0 rgba(244, 245, 246, 0.96);
+}
+html.bg-mono[data-theme="dark"] .scene-moon::before {
+  inset: -46px;
+  background-image: radial-gradient(
+    closest-side,
+    rgba(226, 230, 236, 0.09) 0%,
+    rgba(226, 230, 236, 0.03) 55%,
+    rgba(226, 230, 236, 0) 100%
+  );
+}
+
+/* Haze: grey light instead of warm. */
+html.bg-mono[data-theme="dark"] .scene-haze {
+  background-image: radial-gradient(
+    closest-side,
+    rgba(226, 230, 236, 0.2) 0%,
+    rgba(226, 230, 236, 0.075) 55%,
+    rgba(226, 230, 236, 0) 100%
+  );
+}
+
+/* Terrain: neutral greys, the peak the lightest shape on the ridge line. */
+html.bg-mono[data-theme="dark"] .ridge-peak .peak-body { fill: #383838; }
+html.bg-mono[data-theme="dark"] .ridge-peak .peak-lit { fill: #5c5c5c; }
+html.bg-mono[data-theme="dark"] .ridge-back path { fill: #1f1f1f; }
+html.bg-mono[data-theme="dark"] .ridge-front path { fill: #121211; }
+
+/* ==========================================================================
+   D, SECOND PASS — CLOUDS, QUICKER STREAKS, AND A DAYLIT LIGHT MODE
+   ========================================================================== */
+.scene-clouds { position: absolute; inset: 0; overflow: hidden; }
+.scene-cloud {
+  position: absolute;
+  border-radius: 50%;
+  background-image: radial-gradient(
+    closest-side,
+    rgba(236, 240, 246, 0.13) 0%,
+    rgba(236, 240, 246, 0.05) 55%,
+    rgba(236, 240, 246, 0) 100%
+  );
+  animation: cloud-drift 120s linear infinite;
+  will-change: transform;
+}
+.scene-cloud-1 { left: -12%; top: 16%; width: 52%; height: 13%; animation-duration: 132s; animation-delay: -24s; }
+.scene-cloud-2 { left: -18%; top: 28%; width: 38%; height: 10%; animation-duration: 176s; animation-delay: -96s; }
+.scene-cloud-3 { left: -6%; top: 8%; width: 30%; height: 8%; animation-duration: 208s; animation-delay: -150s; }
+
+@keyframes cloud-drift {
+  from { transform: translate3d(-20%, 0, 0); }
+  to   { transform: translate3d(240%, 0, 0); }
+}
+
+html:is(.bg-hero,.bg-mono)[data-theme="dark"] .scene-shoot-1 { animation-duration: 5.5s; animation-delay: -1s; }
+html:is(.bg-hero,.bg-mono)[data-theme="dark"] .scene-shoot-2 { animation-duration: 8.5s; animation-delay: -4.5s; }
+
+html.bg-mono:not([data-theme="dark"]) { background-image: none; background-color: var(--color-bg); }
+html.bg-mono:not([data-theme="dark"]) .hero-bg { background-image: none; }
+html.bg-mono:not([data-theme="dark"]) .hero-sky { display: none; }
+html.bg-mono:not([data-theme="dark"]) .sky-scene { display: block; position: absolute; inset: 0; }
+html.bg-mono:not([data-theme="dark"]) .scene-ridges { display: block; }
+
+html.bg-mono:not([data-theme="dark"]) .scene-sky {
+  background-image: linear-gradient(
+    180deg,
+    #faf9f6 0%,
+    #f7f6f2 20%,
+    #f2f0eb 40%,
+    #ebe8e1 58%,
+    #e2ded6 72%,
+    #d9d4ca 84%,
+    #d2ccc1 90%,
+    #e4e0d8 96%,
+    #f8f7f4 100%
+  );
+}
+
+html.bg-mono:not([data-theme="dark"]) .ridge-peak .peak-body { fill: #cdc7bc; }
+html.bg-mono:not([data-theme="dark"]) .ridge-peak .peak-lit { fill: #e7e3da; }
+html.bg-mono:not([data-theme="dark"]) .ridge-back path { fill: #c9c3b8; }
+html.bg-mono:not([data-theme="dark"]) .ridge-front path { fill: #f8f7f4; }
+
+html.bg-mono:not([data-theme="dark"]) .scene-moon {
+  box-shadow: inset -12px 5px 0 0 rgba(255, 255, 255, 0.95);
+  opacity: 0.75;
+}
+html.bg-mono:not([data-theme="dark"]) .scene-moon::before { display: none; }
+
+html.bg-mono:not([data-theme="dark"]) .scene-cloud {
+  background-image: radial-gradient(
+    closest-side,
+    rgba(180, 175, 165, 0.28) 0%,
+    rgba(180, 175, 165, 0.1) 55%,
+    rgba(180, 175, 165, 0) 100%
+  );
+}
+html.bg-mono:not([data-theme="dark"]) .scene-haze {
+  background-image: radial-gradient(
+    closest-side,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(255, 255, 255, 0.2) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+html.bg-mono:not([data-theme="dark"]) .scene-stars,
+html.bg-mono:not([data-theme="dark"]) .scene-shoots { display: none; }
+
+html.bg-mono:not([data-theme="dark"]) .ridge-front .pine { fill: #b6b0a4; }
+html:is(.bg-hero,.bg-mono)[data-theme="dark"] .ridge-front .pine { fill: #121211; }
+html.bg-mono:not([data-theme="dark"]) .scene-moon {
+  left: 80%;
+  top: 9%;
+  box-shadow: inset -12px 5px 0 0 rgba(176, 170, 158, 0.9);
+  opacity: 1;
+}
+@media (max-width: 1023px) {
+  html.bg-mono:not([data-theme="dark"]) .scene-moon { display: none; }
+}
+
+/* ==========================================================================
+   D, THIRD PASS — A FAINTER SCENE, A SUN IN LIGHT, CLOUDS IN BOTH
+   The scene is meant to be a whisper behind the type, not a landscape, so
+   the terrain sits closer to the sky in both modes and the horizon glow is
+   roughly half what it was. The sun replaces the moon in light: a soft white
+   disc whose edge falls away through a faint warm grey, because a pure white
+   circle on #faf9f6 paper has no edge at all.
+   ========================================================================== */
+
+/* --- Dark: fainter sky, dimmer terrain, lighter veil --- */
+html.bg-mono[data-theme="dark"] .scene-sky {
+  background-image: linear-gradient(
+    180deg,
+    #0a0a0a 0%,
+    #0d0d0d 22%,
+    #111111 40%,
+    #151515 56%,
+    #1a1a1a 68%,
+    #1f1f1f 78%,
+    #242424 85%,
+    #282828 90%,
+    #1a1a1a 95%,
+    #121211 100%
+  );
+}
+html.bg-mono[data-theme="dark"] .ridge-peak .peak-body { fill: #2b2b2b; }
+html.bg-mono[data-theme="dark"] .ridge-peak .peak-lit { fill: #4a4a4a; }
+html.bg-mono[data-theme="dark"] .ridge-back path { fill: #191919; }
+html.bg-mono[data-theme="dark"] .scene-haze {
+  background-image: radial-gradient(
+    closest-side,
+    rgba(226, 230, 236, 0.13) 0%,
+    rgba(226, 230, 236, 0.05) 55%,
+    rgba(226, 230, 236, 0) 100%
+  );
+}
+html.bg-mono[data-theme="dark"] .scene-cloud {
+  background-image: radial-gradient(
+    closest-side,
+    rgba(236, 240, 246, 0.1) 0%,
+    rgba(236, 240, 246, 0.04) 55%,
+    rgba(236, 240, 246, 0) 100%
+  );
+}
+
+/* --- Light: sky lifted toward the paper, ridges nearly the sky --- */
+html.bg-mono:not([data-theme="dark"]) .scene-sky {
+  background-image: linear-gradient(
+    180deg,
+    #faf9f6 0%,
+    #f9f8f4 24%,
+    #f6f4f0 44%,
+    #f3f1eb 60%,
+    #f0ede7 72%,
+    #ece9e2 82%,
+    #e9e5dd 89%,
+    #f2eee7 95%,
+    #f8f7f4 100%
+  );
+}
+html.bg-mono:not([data-theme="dark"]) .ridge-back path { fill: #e4dfd6; }
+html.bg-mono:not([data-theme="dark"]) .ridge-peak .peak-body { fill: #ebe7df; }
+html.bg-mono:not([data-theme="dark"]) .ridge-peak .peak-lit { fill: #f4f1ea; }
+html.bg-mono:not([data-theme="dark"]) .ridge-front path { fill: #f8f7f4; }
+html.bg-mono:not([data-theme="dark"]) .ridge-front .pine { fill: #e0dad1; }
+html.bg-mono:not([data-theme="dark"]) .scene-haze {
+  background-image: radial-gradient(
+    closest-side,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.16) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+html.bg-mono:not([data-theme="dark"]) .scene-cloud {
+  background-image: radial-gradient(
+    closest-side,
+    rgba(186, 180, 168, 0.2) 0%,
+    rgba(186, 180, 168, 0.07) 55%,
+    rgba(186, 180, 168, 0) 100%
+  );
+}
+
+/* --- Light: the moon becomes a sun ---
+   The disc is white at the core and hands over to a faint warm grey before it
+   ends, which is what gives it an edge on paper without an outline. A short
+   warm shadow sits under it so it looks lit rather than pasted on. */
+html.bg-mono:not([data-theme="dark"]) .scene-moon {
+  left: 79%;
+  top: 8%;
+  width: 58px;
+  height: 58px;
+  transform: none;
+  opacity: 1;
+  box-shadow: 0 9px 20px -6px rgba(176, 162, 138, 0.22);
+  background-image: radial-gradient(
+    circle at 50% 50%,
+    #ffffff 0%,
+    #ffffff 36%,
+    rgba(255, 255, 255, 0.94) 50%,
+    rgba(228, 220, 205, 0.5) 65%,
+    rgba(228, 220, 205, 0.14) 80%,
+    rgba(228, 220, 205, 0) 100%
+  );
+}
+html.bg-mono:not([data-theme="dark"]) .scene-moon::before {
+  display: block;
+  inset: -30px;
+  background-image: radial-gradient(
+    closest-side,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(255, 253, 247, 0.22) 55%,
+    rgba(255, 253, 247, 0) 100%
+  );
+}
+
+/* --- Light: the streaks come back as a faint warm grey ---
+   A white streak cannot exist on paper, so in light it is drawn as a thin
+   shadow instead: low enough to stay a whisper, present enough to move. */
+html.bg-mono:not([data-theme="dark"]) .scene-shoots { display: block; }
+html.bg-mono:not([data-theme="dark"]) .scene-shoot {
+  background-image: linear-gradient(
+    90deg,
+    rgba(170, 160, 142, 0) 0%,
+    rgba(170, 160, 142, 0.42) 62%,
+    rgba(170, 160, 142, 0) 100%
+  );
+}
+html.bg-mono:not([data-theme="dark"]) .scene-shoot-1 { animation-duration: 5.5s; animation-delay: -1s; }
+html.bg-mono:not([data-theme="dark"]) .scene-shoot-2 { animation-duration: 8.5s; animation-delay: -4.5s; }
+
+/* ==========================================================================
+   LIGHT — TERRAIN ONLY
+   Light keeps the faint ridges and pines on paper and nothing else: no sun, no
+   clouds, no stars, no streaks. The haze is frozen too, so the whole page is
+   still in light. The motion lives in dark, where light on black is the idea.
+   ========================================================================== */
+html.bg-mono:not([data-theme="dark"]) .scene-moon,
+html.bg-mono:not([data-theme="dark"]) .scene-clouds,
+html.bg-mono:not([data-theme="dark"]) .scene-stars,
+html.bg-mono:not([data-theme="dark"]) .scene-shoots { display: none; }
+html.bg-mono:not([data-theme="dark"]) .scene-haze { animation: none; }
