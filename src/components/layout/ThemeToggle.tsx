@@ -28,17 +28,41 @@ export function ThemeToggle() {
 
   const toggle = () => {
     const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    if (next === "dark") {
-      document.documentElement.setAttribute("data-theme", "dark");
+
+    const apply = () => {
+      if (next === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+      }
+      try {
+        localStorage.setItem(STORAGE_KEY, next);
+      } catch {
+        /* storage unavailable: the theme still applies for this page */
+      }
+      setDark(next === "dark");
+    };
+
+    /*
+      The switch is a cross-fade, not a snap. A CSS transition cannot do this
+      job: the page changes colour through custom properties, images, and a
+      clipped gradient wordmark, and none of those interpolate on their own.
+      The View Transitions API snapshots the page before and after and
+      cross-fades the two images, which covers every surface in one pass.
+
+      Where the browser has no support (Firefox today), or the visitor asked
+      for reduced motion, the theme simply applies in the next frame — the
+      change still works, it just does not animate.
+    */
+    const doc = document as Document & {
+      startViewTransition?: (cb: () => void) => { finished: Promise<void> };
+    };
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (doc.startViewTransition && !reduced) {
+      doc.startViewTransition(apply);
     } else {
-      document.documentElement.removeAttribute("data-theme");
+      apply();
     }
-    try {
-      localStorage.setItem(STORAGE_KEY, next);
-    } catch {
-      /* storage unavailable: the theme still applies for this page */
-    }
-    setDark(next === "dark");
   };
 
   return (

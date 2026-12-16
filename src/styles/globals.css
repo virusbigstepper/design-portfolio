@@ -1201,6 +1201,27 @@ html:not(.has-splash) .wm-highlight::before {
 }
 
 /* ==========================================================================
+   THEME SWITCH
+
+   The toggle cross-fades the whole page through the View Transitions API
+   (see ThemeToggle). One duration for the snapshot pair keeps the switch
+   deliberate without feeling laggy: long enough to read as a transition,
+   short enough that the click still feels answered.
+   ========================================================================== */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 280ms;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
    REDUCED MOTION
 
    Decorative motion is removed entirely. Interactions still communicate
