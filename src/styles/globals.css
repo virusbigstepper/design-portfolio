@@ -1926,7 +1926,11 @@ html[data-theme="dark"] .quote-serif {
    it is off under reduced motion.
    ========================================================================== */
 .hero-sky {
-  position: absolute;
+  /* One backdrop for the whole page, not a panel behind the name. Fixed to the
+     viewport so it is continuous as the page scrolls, and painted inside the
+     hero's stacking context so it sits above the mountains photograph and
+     below every piece of content, on every section. */
+  position: fixed;
   inset: 0;
   z-index: -1;
   overflow: hidden;
@@ -1960,10 +1964,10 @@ html:not([data-theme="dark"]) .sky-night { display: none; }
   transform-origin: 50% 40%;
   animation: bird-flap 1.9s ease-in-out infinite alternate;
 }
-.bird-1 { top: 60px; width: 15px; height: 8px; opacity: 0.28; animation-duration: 104s; animation-delay: -14s; }
-.bird-2 { top: 70px; width: 12px; height: 7px; opacity: 0.22; animation-duration: 122s; animation-delay: -52s; }
-.bird-3 { top: 84px; width: 11px; height: 6px; opacity: 0.19; animation-duration: 138s; animation-delay: -88s; }
-.bird-4 { top: 76px; width: 13px; height: 7px; opacity: 0.22; animation-duration: 112s; animation-delay: -31s; }
+.bird-1 { top: 11%; width: 15px; height: 8px; opacity: 0.26; animation-duration: 104s; animation-delay: -14s; }
+.bird-2 { top: 21%; width: 12px; height: 7px; opacity: 0.2; animation-duration: 122s; animation-delay: -52s; }
+.bird-3 { top: 33%; width: 11px; height: 6px; opacity: 0.17; animation-duration: 138s; animation-delay: -88s; }
+.bird-4 { top: 45%; width: 13px; height: 7px; opacity: 0.19; animation-duration: 112s; animation-delay: -31s; }
 
 /* Night cloud: three soft washes of white at about five percent, crossing
    slowly enough that you notice the sky has moved only if you watch it. */
@@ -2022,13 +2026,12 @@ html:not([data-theme="dark"]) .sky-night { display: none; }
 @media (max-width: 1023px) {
   /* The phone hero has no open sky above the name, so the birds fly in the
      gap between the name and the epigraph rather than behind either of them. */
-  /* The phone hero has no open sky above the name, and the band under it
-     holds the role line, so the birds skim the thin strip between the header
-     rule and the top of the wordmark. Nothing crosses type on a phone. */
-  .bird-1 { top: 66px; width: 12px; height: 6px; }
-  .bird-2 { top: 71px; width: 10px; height: 5px; }
-  .bird-3 { top: 64px; width: 9px; height: 4px; }
-  .bird-4 { top: 68px; width: 11px; height: 5px; }
+  /* Smaller screens see less sky at once, so the same flock reads at a
+     slightly smaller size. */
+  .bird-1 { width: 12px; height: 6px; }
+  .bird-2 { width: 10px; height: 5px; }
+  .bird-3 { width: 9px; height: 4px; }
+  .bird-4 { width: 11px; height: 5px; }
   .sky-star-1 { left: 58%; top: 6%; }
   .sky-star-2 { left: 78%; top: 10%; }
   .sky-star-3 { left: 90%; top: 6%; }
