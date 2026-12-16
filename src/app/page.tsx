@@ -8,6 +8,7 @@ import { WorkCategories } from "@/components/hero/WorkCategories";
 import { DesktopFolder } from "@/components/hero/DesktopFolder";
 import { SelectedWork } from "@/components/work/SelectedWork";
 import { Epigraph } from "@/components/layout/Epigraph";
+import { RoleLine } from "@/components/hero/RoleLine";
 
 export default function Home() {
   return (
@@ -23,15 +24,18 @@ export default function Home() {
         whenever the content fits, and grows by the few pixels it needs when it
         does not. No clipping, no overflow:hidden, no hardcoded pixel height.
       */}
-      <div className="hero-bg flex flex-col min-h-[100dvh]">
+      <div className="hero-bg flex flex-col min-h-[calc(100dvh-var(--hero-peek))]">
         {/* Header */}
         <GridSection noBorderTop>
           <Header />
         </GridSection>
 
-        {/* Wordmark — dominant identity element, with the epigraph beneath it */}
+        {/* Wordmark — dominant identity element. Role line and the epigraph
+            both sit under it, in the order a reader takes them: who he is,
+            what he does now, then the quote. */}
         <GridSection>
           <Wordmark />
+          <RoleLine />
           <Epigraph />
         </GridSection>
 

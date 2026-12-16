@@ -1,5 +1,7 @@
 /**
- * The four work categories, and where each one leads.
+ * The work list, in the order the work is read on the page, and where each one
+ * leads. Labels are the same names the work blocks use, so the list and the
+ * blocks cannot drift apart.
  *
  * Single source of truth for BOTH hero navigation methods:
  * - the right-side 01-04 list (the straightforward route)
@@ -37,18 +39,18 @@ const allHeroCategories: HeroCategory[] = [
   },
   {
     number: "03",
-    label: "brand book",
+    label: "identity system",
     route: "/work/gravity-identity",
   },
   {
     number: "04",
-    label: "visual archive",
-    route: "/archive",
+    label: "social media carousels",
+    route: "/work/gravity-carousels",
   },
   {
     number: "05",
-    label: "carousels",
-    route: "/work/gravity-carousels",
+    label: "visual archive",
+    route: "/archive",
   },
 ];
 

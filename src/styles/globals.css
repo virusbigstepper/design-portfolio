@@ -158,6 +158,19 @@
    mountains are darkest and the small grey text sits. It is anchored to the
    hero box (scroll) so it always lines up with the content, while the image
    layers stay fixed to the viewport. */
+/* How much of the first work band sits in the first screen. The hero is one
+   viewport minus this, so the top of the work is visible before anyone scrolls.
+   Phones give up more, because their hero stacks and needs the room. */
+:root {
+  --hero-peek: 17rem;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --hero-peek: 15rem;
+  }
+}
+
 .hero-bg {
   background-image:
     linear-gradient(

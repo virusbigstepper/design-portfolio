@@ -142,9 +142,9 @@ export function SelectedWork() {
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(168px,0.85fr)_3fr] gap-6 lg:gap-4 items-start">
             <ProjectText
               number="01"
-              title={gravityIdentity.title}
+              title="identity system"
               category={gravityIdentity.category}
-              description={gravityIdentity.description}
+              description="everything that makes a brand look like itself, in one document."
               route={gravityIdentity.route}
               linkLabel="open the book"
             />
@@ -153,12 +153,12 @@ export function SelectedWork() {
                 <a
                   key={p}
                   href={gravityIdentity.route}
-                  aria-label="Open the Gravity brand book"
+                  aria-label="Open the brand book"
                   className="group block overflow-hidden"
                 >
                   <img
                     src={`/images/gravity-brand-book/${p}.png`}
-                    alt="Gravity brand book page"
+                    alt="Brand book page"
                     className="w-full h-auto border border-[var(--color-border)] lift"
                     loading="lazy"
                   />
@@ -190,58 +190,25 @@ export function SelectedWork() {
         structural to the two compositions and cannot close without forcing a
         shared aspect ratio.
       */}
-      <div className="grid-row-line grid grid-cols-1 lg:grid-cols-2">
-        {/* Visual Archive — editorial composition */}
-        <Reveal className="lg:border-r lg:border-[var(--color-grid-line)] px-[var(--spacing-page-x)] lg:pl-[var(--spacing-page-x-lg)] lg:pr-6 py-6 lg:py-8">
+      {/* Carousels — full width now that the poster archive is a strip. */}
+      <div className="grid-row-line">
+        <Reveal className="px-[var(--spacing-page-x)] lg:px-[var(--spacing-page-x-lg)] py-6 lg:py-8">
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(168px,0.85fr)_3fr] gap-6 lg:gap-4 items-start">
             <ProjectText
-              number={SHOW_UNFINISHED_PROJECTS ? visualArchive.number : "02"}
-              title={visualArchive.title}
-              category={visualArchive.category}
-              description={visualArchive.description}
-              route={visualArchive.route}
-              linkLabel="explore"
-            />
-
-            {/*
-              Editorial artwork composition — justified bands.
-              Each artwork's flex-grow equals its native aspect ratio and its box
-              carries that same aspect-ratio, so every piece in a band shares the
-              exact same height, fills the row width completely, and is never
-              cropped or distorted.
-              Band 1 = dominant anchors. Band 2 = supporting pieces at ~half scale.
-
-              Layout is identical to before; ArchiveGallery adds per-artwork
-              hover and the lightbox.
-            */}
-            <ArchiveGallery bands={ARCHIVE_BANDS} />
-          </div>
-        </Reveal>
-
-        {/* Gravity Carousels — text + 3x2 cover grid, matched to the panel above */}
-        <Reveal className="px-[var(--spacing-page-x)] lg:pl-6 lg:pr-[var(--spacing-page-x-lg)] py-6 lg:py-8">
-          <div className="grid grid-cols-1 lg:grid-cols-[minmax(168px,0.85fr)_3fr] gap-6 lg:gap-4 items-start">
-            <ProjectText
-              number={SHOW_UNFINISHED_PROJECTS ? gravityCarousels.number : "03"}
-              title={gravityCarousels.title}
+              number="02"
+              title="social media carousels"
               category={gravityCarousels.category}
-              description={gravityCarousels.description}
+              description="one idea, said properly, one slide at a time."
               route={gravityCarousels.route}
               linkLabel="view project"
             />
-            {/*
-              3x2 carousel covers — gap matched to the archive bands.
-              Dimensions are unchanged. Each cover is a link into the carousel
-              experience, with the shared lift interaction on hover/focus and a
-              minimal "open" cursor label (fine pointers only).
-            */}
             <CursorTarget label="open" className="w-full">
               <div className="grid grid-cols-3 grid-rows-2 gap-2 lg:gap-2.5 w-full">
                 {carouselSlides.map((slide, i) => (
                   <a
                     key={slide.src}
                     href={`${gravityCarousels.route}?slide=${i}`}
-                    aria-label={`Open Gravity Carousels at slide ${i + 1}`}
+                    aria-label={`Open the carousels at slide ${i + 1}`}
                     className="group block overflow-hidden aspect-[4/5] cursor-pointer"
                   >
                     <img
@@ -254,6 +221,27 @@ export function SelectedWork() {
                 ))}
               </div>
             </CursorTarget>
+          </div>
+        </Reveal>
+      </div>
+
+      {/*
+        Visual archive — second, and a strip rather than an equal half. Same six
+        pieces in one row at roughly half the height, so the two client projects
+        carry the weight and the personal work reads as range.
+      */}
+      <div className="grid-row-line">
+        <Reveal className="px-[var(--spacing-page-x)] lg:px-[var(--spacing-page-x-lg)] py-6 lg:py-8">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(168px,0.85fr)_5fr] gap-6 lg:gap-4 items-start">
+            <ProjectText
+              number="03"
+              title="visual archive"
+              category={visualArchive.category}
+              description="client work and personal work, side by side."
+              route={visualArchive.route}
+              linkLabel="explore"
+            />
+            <ArchiveGallery bands={[homepageArchive]} />
           </div>
         </Reveal>
       </div>
