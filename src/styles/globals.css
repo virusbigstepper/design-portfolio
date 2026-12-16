@@ -1712,6 +1712,15 @@ html[data-theme="dark"] .virus-mark {
   filter: invert(1) brightness(1.04);
 }
 
+/* Hand-drawn marks — the hero squiggle, the asterisk, the smiley, the arrow.
+   All four are dark ink PNGs, so on dark they read as nothing at all.
+   Inverted, each keeps its exact shape and stroke weight and reads as the
+   same mark drawn in paper white. Matched on the path so a new doodle needs
+   no extra class. */
+html[data-theme="dark"] img[src*="/doodles/"] {
+  filter: invert(1) brightness(1.03);
+}
+
 /* Quote + credit: the serif needs a touch more weight against a dark field. */
 html[data-theme="dark"] .quote-serif {
   color: #e7e3da;
