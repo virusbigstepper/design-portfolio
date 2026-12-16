@@ -10,10 +10,23 @@ import { SelectedWork } from "@/components/work/SelectedWork";
 import { Epigraph } from "@/components/layout/Epigraph";
 import { RoleLine } from "@/components/hero/RoleLine";
 import { HeroSky } from "@/components/hero/HeroSky";
+import { SkyScene, SkySceneRidges } from "@/components/hero/SkyScene";
 
 export default function Home() {
   return (
     <Grid>
+      {/*
+        Option B, the coded night scene, is only painted when the URL asks for
+        it (?bg=scene), so the monochrome weather stays the default while the
+        two are compared. One line, no server work, no extra request.
+      */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html:
+            "if(location.search.indexOf('bg=scene')>-1)document.documentElement.classList.add('bg-scene');",
+        }}
+      />
+      <SkyScene />
       {/*
         Hero — one viewport tall, but not FORCED to it.
 
@@ -28,6 +41,7 @@ export default function Home() {
       <div className="hero-bg flex flex-col min-h-[calc(100dvh-var(--hero-peek))]">
         {/* Weather, painted between the mountains and the page content */}
         <HeroSky />
+        <SkySceneRidges />
 
         {/* Header */}
         <GridSection noBorderTop>
