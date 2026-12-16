@@ -47,6 +47,13 @@ const STARS: Star[] = [
 /* Pine ridge outlines. Each is one polyline across the width; the pines are
    separate triangles stacked on the ridge line so they read as trees at any
    size rather than as noise. */
+/* The lit peak: the one warm shape in the scene, standing behind the ridges
+   the way the reference's snow mountain stands behind its treelines. */
+const PEAK =
+  "M300,320 L640,104 L706,150 L772,96 L1080,320 Z";
+const PEAK_LIT =
+  "M640,104 L706,150 L772,96 L860,190 L706,178 Z";
+
 const RIDGE_BACK =
   "M0,214 L96,182 L168,205 L262,150 L338,192 L430,132 L512,186 L604,160 L700,196 L790,142 L878,190 L968,166 L1064,200 L1150,158 L1244,194 L1332,172 L1440,206 L1440,320 L0,320 Z";
 const RIDGE_FRONT =
@@ -99,6 +106,10 @@ export function SkyScene() {
 export function SkySceneRidges() {
   return (
     <div className="scene-ridges" aria-hidden="true">
+      <svg viewBox="0 0 1440 320" preserveAspectRatio="none" className="ridge ridge-peak">
+        <path d={PEAK} className="peak-body" />
+        <path d={PEAK_LIT} className="peak-lit" />
+      </svg>
       <svg viewBox="0 0 1440 320" preserveAspectRatio="none" className="ridge ridge-back">
         <path d={RIDGE_BACK} />
       </svg>

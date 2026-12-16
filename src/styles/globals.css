@@ -2109,15 +2109,16 @@ html.bg-scene[data-theme="dark"] .hero-sky { display: none; }
   background-image: linear-gradient(
     180deg,
     #0c0c20 0%,
-    #191634 22%,
-    #32233f 40%,
-    #573349 54%,
-    #8b4f52 62%,
-    #c07a68 68%,
-    #eeb292 72%,
-    #f7d0ac 76%,
-    #3a2436 82%,
-    #16111f 100%
+    #191634 20%,
+    #32233f 36%,
+    #55324a 50%,
+    #8a4c53 60%,
+    #c2736a 66%,
+    #eeb090 71%,
+    #f9d2ac 75%,
+    #b4736f 79%,
+    #241726 88%,
+    #100c18 100%
   );
 }
 
@@ -2217,7 +2218,10 @@ html.bg-scene[data-theme="dark"] .hero-sky { display: none; }
   width: 100%;
   height: 100%;
 }
-.ridge-back { opacity: 0.9; }
+.ridge-peak { opacity: 0.95; }
+.ridge-peak .peak-body { fill: #4b2f45; }
+.ridge-peak .peak-lit { fill: #8d5a63; }
+.ridge-back { opacity: 0.92; }
 .ridge-back path { fill: #2b2039; }
 .ridge-front path { fill: #100e1c; }
 
