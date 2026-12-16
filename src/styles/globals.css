@@ -2441,3 +2441,133 @@ html.bg-mono:not([data-theme="dark"]) .scene-moon {
 @media (max-width: 1023px) {
   html.bg-mono:not([data-theme="dark"]) .scene-moon { display: none; }
 }
+
+/* ==========================================================================
+   D, THIRD PASS — A FAINTER SCENE, A SUN IN LIGHT, CLOUDS IN BOTH
+   The scene is meant to be a whisper behind the type, not a landscape, so
+   the terrain sits closer to the sky in both modes and the horizon glow is
+   roughly half what it was. The sun replaces the moon in light: a soft white
+   disc whose edge falls away through a faint warm grey, because a pure white
+   circle on #faf9f6 paper has no edge at all.
+   ========================================================================== */
+
+/* --- Dark: fainter sky, dimmer terrain, lighter veil --- */
+html.bg-mono[data-theme="dark"] .scene-sky {
+  background-image: linear-gradient(
+    180deg,
+    #0a0a0a 0%,
+    #0d0d0d 22%,
+    #111111 40%,
+    #151515 56%,
+    #1a1a1a 68%,
+    #1f1f1f 78%,
+    #242424 85%,
+    #282828 90%,
+    #1a1a1a 95%,
+    #121211 100%
+  );
+}
+html.bg-mono[data-theme="dark"] .ridge-peak .peak-body { fill: #2b2b2b; }
+html.bg-mono[data-theme="dark"] .ridge-peak .peak-lit { fill: #4a4a4a; }
+html.bg-mono[data-theme="dark"] .ridge-back path { fill: #191919; }
+html.bg-mono[data-theme="dark"] .scene-haze {
+  background-image: radial-gradient(
+    closest-side,
+    rgba(226, 230, 236, 0.13) 0%,
+    rgba(226, 230, 236, 0.05) 55%,
+    rgba(226, 230, 236, 0) 100%
+  );
+}
+html.bg-mono[data-theme="dark"] .scene-cloud {
+  background-image: radial-gradient(
+    closest-side,
+    rgba(236, 240, 246, 0.1) 0%,
+    rgba(236, 240, 246, 0.04) 55%,
+    rgba(236, 240, 246, 0) 100%
+  );
+}
+
+/* --- Light: sky lifted toward the paper, ridges nearly the sky --- */
+html.bg-mono:not([data-theme="dark"]) .scene-sky {
+  background-image: linear-gradient(
+    180deg,
+    #faf9f6 0%,
+    #f9f8f4 24%,
+    #f6f4f0 44%,
+    #f3f1eb 60%,
+    #f0ede7 72%,
+    #ece9e2 82%,
+    #e9e5dd 89%,
+    #f2eee7 95%,
+    #f8f7f4 100%
+  );
+}
+html.bg-mono:not([data-theme="dark"]) .ridge-back path { fill: #e4dfd6; }
+html.bg-mono:not([data-theme="dark"]) .ridge-peak .peak-body { fill: #ebe7df; }
+html.bg-mono:not([data-theme="dark"]) .ridge-peak .peak-lit { fill: #f4f1ea; }
+html.bg-mono:not([data-theme="dark"]) .ridge-front path { fill: #f8f7f4; }
+html.bg-mono:not([data-theme="dark"]) .ridge-front .pine { fill: #e0dad1; }
+html.bg-mono:not([data-theme="dark"]) .scene-haze {
+  background-image: radial-gradient(
+    closest-side,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.16) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+html.bg-mono:not([data-theme="dark"]) .scene-cloud {
+  background-image: radial-gradient(
+    closest-side,
+    rgba(186, 180, 168, 0.2) 0%,
+    rgba(186, 180, 168, 0.07) 55%,
+    rgba(186, 180, 168, 0) 100%
+  );
+}
+
+/* --- Light: the moon becomes a sun ---
+   The disc is white at the core and hands over to a faint warm grey before it
+   ends, which is what gives it an edge on paper without an outline. A short
+   warm shadow sits under it so it looks lit rather than pasted on. */
+html.bg-mono:not([data-theme="dark"]) .scene-moon {
+  left: 79%;
+  top: 8%;
+  width: 58px;
+  height: 58px;
+  transform: none;
+  opacity: 1;
+  box-shadow: 0 9px 20px -6px rgba(176, 162, 138, 0.22);
+  background-image: radial-gradient(
+    circle at 50% 50%,
+    #ffffff 0%,
+    #ffffff 36%,
+    rgba(255, 255, 255, 0.94) 50%,
+    rgba(228, 220, 205, 0.5) 65%,
+    rgba(228, 220, 205, 0.14) 80%,
+    rgba(228, 220, 205, 0) 100%
+  );
+}
+html.bg-mono:not([data-theme="dark"]) .scene-moon::before {
+  display: block;
+  inset: -30px;
+  background-image: radial-gradient(
+    closest-side,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(255, 253, 247, 0.22) 55%,
+    rgba(255, 253, 247, 0) 100%
+  );
+}
+
+/* --- Light: the streaks come back as a faint warm grey ---
+   A white streak cannot exist on paper, so in light it is drawn as a thin
+   shadow instead: low enough to stay a whisper, present enough to move. */
+html.bg-mono:not([data-theme="dark"]) .scene-shoots { display: block; }
+html.bg-mono:not([data-theme="dark"]) .scene-shoot {
+  background-image: linear-gradient(
+    90deg,
+    rgba(170, 160, 142, 0) 0%,
+    rgba(170, 160, 142, 0.42) 62%,
+    rgba(170, 160, 142, 0) 100%
+  );
+}
+html.bg-mono:not([data-theme="dark"]) .scene-shoot-1 { animation-duration: 5.5s; animation-delay: -1s; }
+html.bg-mono:not([data-theme="dark"]) .scene-shoot-2 { animation-duration: 8.5s; animation-delay: -4.5s; }
