@@ -190,7 +190,8 @@ export function SelectedWork() {
         structural to the two compositions and cannot close without forcing a
         shared aspect ratio.
       */}
-      {/* Carousels — full width now that the poster archive is a strip. */}
+      {/* Carousels — four slides in one justified band, the same shape as
+          the visual archive below. */}
       <div className="grid-row-line">
         <Reveal className="px-[var(--spacing-page-x)] lg:px-[var(--spacing-page-x-lg)] py-6 lg:py-8">
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(168px,0.85fr)_3fr] gap-6 lg:gap-4 items-start">
@@ -203,13 +204,20 @@ export function SelectedWork() {
               linkLabel="view project"
             />
             <CursorTarget label="open" className="w-full">
-              <div className="grid grid-cols-3 grid-rows-2 gap-2 lg:gap-2.5 w-full">
-                {carouselSlides.map((slide, i) => (
+              {/* Same justified-band mechanics as the visual archive: each
+                  card's flex-grow is its native 4:5 ratio with flex-basis 0,
+                  so four cards share the full width edge to edge at equal
+                  size, and phones wrap them two-up instead of shrinking them
+                  to thumbnails. Four slides instead of six: fewer, and each
+                  one smaller than the old three-across pair of rows. */}
+              <div className="flex flex-wrap md:flex-nowrap gap-2 lg:gap-2.5 w-full">
+                {carouselSlides.slice(0, 4).map((slide, i) => (
                   <a
                     key={slide.src}
                     href={`${gravityCarousels.route}?slide=${i}`}
                     aria-label={`Open the carousels at slide ${i + 1}`}
-                    className="group block overflow-hidden aspect-[4/5] cursor-pointer"
+                    className="group block overflow-hidden min-w-[calc(50%-0.25rem)] md:min-w-0 cursor-pointer"
+                    style={{ flexGrow: 0.8, flexShrink: 1, flexBasis: 0, aspectRatio: "4 / 5" }}
                   >
                     <img
                       src={slide.src}
