@@ -2,7 +2,7 @@
  * Header
  *
  * Extremely minimal utility header.
- * LEFT: "designer & visual creator"
+ * LEFT: "product & graphic designer"
  * RIGHT: theme toggle + music control + "view resume →" + email
  *
  * The music control is a second surface onto the same shared AudioProvider
@@ -23,7 +23,7 @@ export function Header() {
           aria-hidden="true"
         />
         <span className="type-body text-[var(--color-text-secondary)]">
-          designer & visual creator
+          product & graphic designer
         </span>
       </div>
 

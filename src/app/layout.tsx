@@ -7,7 +7,7 @@ import { Splash } from "@/components/motion/Splash";
 import "@/styles/globals.css";
 
 const SITE_URL = "https://nileshranjan.me";
-const TITLE = "Nilesh Ranjan | Product & Visual Designer";
+const TITLE = "Nilesh Ranjan | Product & Graphic Designer";
 const DESCRIPTION =
   "Designer in Delhi working on product UI and brand visuals. Previously design intern at Gravity. Open to product design internships.";
 
