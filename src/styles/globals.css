@@ -2254,18 +2254,18 @@ html.bg-scene[data-theme="dark"] .hero-sky { display: none; }
    page's own colour so the terrain runs into the page instead of stopping at a
    cut.
    ========================================================================== */
-html.bg-hero[data-theme="dark"] { background-image: none; background-color: #121211; }
-html.bg-hero[data-theme="dark"] .hero-bg { background-image: none; }
-html.bg-hero[data-theme="dark"] .hero-sky { display: none; }
-html.bg-hero[data-theme="dark"] .sky-scene {
+html:is(.bg-hero,.bg-mono)[data-theme="dark"] { background-image: none; background-color: #121211; }
+html:is(.bg-hero,.bg-mono)[data-theme="dark"] .hero-bg { background-image: none; }
+html:is(.bg-hero,.bg-mono)[data-theme="dark"] .hero-sky { display: none; }
+html:is(.bg-hero,.bg-mono)[data-theme="dark"] .sky-scene {
   display: block;
   position: absolute;
   inset: 0;
 }
-html.bg-hero[data-theme="dark"] .scene-ridges { display: block; }
+html:is(.bg-hero,.bg-mono)[data-theme="dark"] .scene-ridges { display: block; }
 
 /* Quieter sky: the same structure as the reference, none of its saturation. */
-html.bg-hero[data-theme="dark"] .scene-sky {
+html:is(.bg-hero,.bg-mono)[data-theme="dark"] .scene-sky {
   background-image: linear-gradient(
     180deg,
     #0d0d22 0%,
@@ -2280,13 +2280,13 @@ html.bg-hero[data-theme="dark"] .scene-sky {
     #121211 100%
   );
 }
-html.bg-hero[data-theme="dark"] .ridge-front path { fill: #121211; }
-html.bg-hero[data-theme="dark"] .scene-moon {
+html:is(.bg-hero,.bg-mono)[data-theme="dark"] .ridge-front path { fill: #121211; }
+html:is(.bg-hero,.bg-mono)[data-theme="dark"] .scene-moon {
   left: 80%;
   top: 9%;
   opacity: 0.92;
 }
-html.bg-hero[data-theme="dark"] .scene-star { opacity: var(--hi, 0.7); }
+html:is(.bg-hero,.bg-mono)[data-theme="dark"] .scene-star { opacity: var(--hi, 0.7); }
 
 @media (max-width: 1023px) {
   /* On a phone the name runs the full width, so the moon has to sit in the
@@ -2295,5 +2295,58 @@ html.bg-hero[data-theme="dark"] .scene-star { opacity: var(--hi, 0.7); }
   /* A phone has no empty sky wide enough for the moon without it landing on
      the name or the epigraph, so C leaves it out at this size rather than
      squeezing it between two blocks of type. */
-  html.bg-hero[data-theme="dark"] .scene-moon { display: none; }
+  html:is(.bg-hero,.bg-mono)[data-theme="dark"] .scene-moon { display: none; }
 }
+
+/* ==========================================================================
+   OPTION D — OPTION C, IN GREY
+   ?bg=mono. Same structure, same motion, no colour: a neutral sky that steps
+   from near-black at the top to a dim grey glow at the horizon, so the hero
+   reads as his site at night rather than as an illustrated sky. The moon and
+   the lit peak stay the brightest things in the frame, both neutral.
+   ========================================================================== */
+html.bg-mono[data-theme="dark"] .scene-sky {
+  background-image: linear-gradient(
+    180deg,
+    #0a0a0a 0%,
+    #101010 20%,
+    #171717 38%,
+    #1e1e1e 54%,
+    #262626 66%,
+    #303030 76%,
+    #3b3b3b 84%,
+    #454545 89%,
+    #262626 94%,
+    #121211 100%
+  );
+}
+
+/* Moon: neutral light rather than cream, and a cooler halo. */
+html.bg-mono[data-theme="dark"] .scene-moon {
+  box-shadow: inset -12px 5px 0 0 rgba(244, 245, 246, 0.96);
+}
+html.bg-mono[data-theme="dark"] .scene-moon::before {
+  inset: -46px;
+  background-image: radial-gradient(
+    closest-side,
+    rgba(226, 230, 236, 0.09) 0%,
+    rgba(226, 230, 236, 0.03) 55%,
+    rgba(226, 230, 236, 0) 100%
+  );
+}
+
+/* Haze: grey light instead of warm. */
+html.bg-mono[data-theme="dark"] .scene-haze {
+  background-image: radial-gradient(
+    closest-side,
+    rgba(226, 230, 236, 0.2) 0%,
+    rgba(226, 230, 236, 0.075) 55%,
+    rgba(226, 230, 236, 0) 100%
+  );
+}
+
+/* Terrain: neutral greys, the peak the lightest shape on the ridge line. */
+html.bg-mono[data-theme="dark"] .ridge-peak .peak-body { fill: #383838; }
+html.bg-mono[data-theme="dark"] .ridge-peak .peak-lit { fill: #5c5c5c; }
+html.bg-mono[data-theme="dark"] .ridge-back path { fill: #1f1f1f; }
+html.bg-mono[data-theme="dark"] .ridge-front path { fill: #121211; }

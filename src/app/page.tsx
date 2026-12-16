@@ -22,7 +22,7 @@ export default function Home() {
       <script
         dangerouslySetInnerHTML={{
           __html:
-            "var q=location.search;if(q.indexOf('bg=scene')>-1)document.documentElement.classList.add('bg-scene');if(q.indexOf('bg=hero')>-1)document.documentElement.classList.add('bg-hero');",
+            "var q=location.search;if(q.indexOf('bg=scene')>-1)document.documentElement.classList.add('bg-scene');if(q.indexOf('bg=hero')>-1)document.documentElement.classList.add('bg-hero');if(q.indexOf('bg=mono')>-1)document.documentElement.classList.add('bg-mono');",
         }}
       />
       {/*
