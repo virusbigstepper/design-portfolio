@@ -1201,10 +1201,15 @@ html:not(.has-splash) .wm-highlight::before {
 }
 
 /* --- Theme switch -------------------------------------------------------
-   A small pill in the page's own ink with one accent disc that travels from
-   the light end to the dark end. Sized in px, not rem, so the header keeps
-   the same rhythm at every width and the control cannot reflow the row.
-   The ::before is an invisible 44px touch target around an 18px control. */
+   A drawn object: the sky you flip over. Day is a sky-blue track with two
+   small clouds and a white sun at the right end; night is a deep indigo
+   track with stars and a pale moon at the left end. The disc travels, the
+   sky changes under it.
+
+   It is the one saturated thing in the header on purpose. A hairline control
+   vanished against paper white, and colour is what makes a switch findable
+   without a label. Sized in px so it cannot reflow the header, and the
+   ::before is an invisible 44px touch target around a 28px control. */
 .theme-switch {
   position: relative;
   display: inline-flex;
@@ -1214,43 +1219,87 @@ html:not(.has-splash) .wm-highlight::before {
 .theme-switch::before {
   content: "";
   position: absolute;
-  inset: -12px -10px;
+  inset: -10px -6px;
 }
 .theme-switch-track {
+  position: relative;
   display: block;
-  width: 34px;
-  height: 18px;
+  width: 52px;
+  height: 28px;
   border-radius: 999px;
-  border: 1px solid var(--color-border);
-  background-color: transparent;
-  transition: border-color var(--motion-medium) var(--ease-standard);
+  overflow: hidden;
+  background-image: linear-gradient(180deg, #34315f 0%, #1e1c40 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 1px 2px rgba(0, 0, 0, 0.14);
+  transition: box-shadow var(--motion-medium) var(--ease-standard);
 }
+.theme-switch-day {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(180deg, #8ed8f4 0%, #56bfe9 100%);
+  opacity: 1;
+  transition: opacity var(--motion-medium) var(--ease-standard);
+}
+.theme-switch-sky {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.sky-clouds,
+.sky-stars {
+  transition: opacity var(--motion-medium) var(--ease-standard);
+}
+.sky-clouds { opacity: 1; }
+.sky-stars { opacity: 0; }
+
 .theme-switch-disc {
   position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 12px;
-  height: 12px;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
   border-radius: 999px;
-  background-color: var(--color-accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transform: translateX(0);
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+  transform: translateX(24px);
   transition: transform var(--motion-medium) var(--ease-out-refined),
               background-color var(--motion-medium) var(--ease-standard);
 }
-html[data-theme="dark"] .theme-switch-track {
-  border-color: rgba(255, 255, 255, 0.22);
+.theme-switch-craters {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  opacity: 0;
+  background-image:
+    radial-gradient(circle at 36% 36%, rgba(0, 0, 0, 0.055) 0 2.6px, transparent 2.6px),
+    radial-gradient(circle at 64% 60%, rgba(0, 0, 0, 0.045) 0 2px, transparent 2px),
+    radial-gradient(circle at 42% 70%, rgba(0, 0, 0, 0.04) 0 1.6px, transparent 1.6px);
+  transition: opacity var(--motion-medium) var(--ease-standard);
 }
-html[data-theme="dark"] .theme-switch-disc {
-  transform: translateX(16px);
+
+/* Night: the same object, after dark. */
+.theme-switch[data-sw="dark"] .theme-switch-track {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 1px 3px rgba(0, 0, 0, 0.5);
 }
-.theme-switch:hover .theme-switch-track {
-  border-color: var(--color-text-secondary);
+.theme-switch[data-sw="dark"] .theme-switch-day { opacity: 0; }
+.theme-switch[data-sw="dark"] .sky-clouds { opacity: 0; }
+.theme-switch[data-sw="dark"] .sky-stars { opacity: 1; }
+.theme-switch[data-sw="dark"] .theme-switch-disc {
+  transform: translateX(0);
+  background-color: #f4f0e6;
 }
+.theme-switch[data-sw="dark"] .theme-switch-craters { opacity: 1; }
+
 @media (prefers-reduced-motion: reduce) {
-  .theme-switch-disc {
+  .theme-switch-disc,
+  .theme-switch-track,
+  .theme-switch-day,
+  .sky-clouds,
+  .sky-stars,
+  .theme-switch-craters {
     transition: none;
   }
 }
