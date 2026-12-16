@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 /**
  * ThemeToggle
  *
- * Light is the default for anyone who has not chosen. A click flips
+ * Dark is the default for anyone who has not chosen. A click flips
  * `data-theme` on <html>, which is all the dark stylesheet keys off, and
  * remembers the choice in localStorage under `nr-theme`.
  *

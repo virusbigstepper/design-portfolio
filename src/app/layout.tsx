@@ -42,13 +42,13 @@ export default function RootLayout({
     >
       <head>
         {/*
-          Theme gate: applied BEFORE first paint so a visitor who chose dark
-          never sees a flash of the light page. Light is the default for
-          everyone else, so nothing is written unless they have chosen.
+          Theme gate: applied BEFORE first paint. Dark is the default for a
+          first visit; anyone who has chosen light keeps it. Nothing is written
+          here, so the toggle stays the only thing that sets a preference.
         */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem("nr-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}`,
+            __html: `var t=null;try{t=localStorage.getItem("nr-theme")}catch(e){}if(t!=="light")document.documentElement.setAttribute("data-theme","dark")`,
           }}
         />
         {/*
