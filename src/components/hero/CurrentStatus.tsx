@@ -15,6 +15,10 @@
 
 import { ToolsCluster } from "@/components/hero/ToolsCluster";
 
+/* The one place the availability line is worded. Change it here and it changes
+   on the page; nothing else in the codebase carries this sentence. */
+const AVAILABILITY = "open to internship opportunities.";
+
 export function CurrentStatus() {
   return (
     <div className="flex flex-col gap-1">
@@ -38,8 +42,10 @@ export function CurrentStatus() {
           jul - nov 2026
         </p>
       </div>
+      {/* Availability: full-contrast body colour, not the quiet grey the
+          column's metadata uses. It is the one line a recruiter scans for. */}
       <p className="type-body-sm font-medium text-[var(--color-text-primary)] mt-[var(--hero-status-gap)]">
-        open to product design internships.
+        {AVAILABILITY}
       </p>
       <div className="mt-[var(--hero-status-gap)]">
         <ToolsCluster />
