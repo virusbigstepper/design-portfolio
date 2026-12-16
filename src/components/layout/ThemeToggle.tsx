@@ -92,7 +92,12 @@ export function ThemeToggle() {
           />
         </svg>
       )}
-      <span className="link-line hidden sm:inline">{dark ? "light" : "dark"}</span>
+      {/* Fixed width: "dark" and "light" are different lengths, and during the
+          cross-fade both frames are visible at once, so a width change would
+          show the whole header shifting. Same box, whatever the word. */}
+      <span className="hidden sm:inline-block w-[2.1rem] text-left">
+        <span className="link-line">{dark ? "light" : "dark"}</span>
+      </span>
     </button>
   );
 }
