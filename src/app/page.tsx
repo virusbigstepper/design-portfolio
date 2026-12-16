@@ -8,7 +8,6 @@ import { WorkCategories } from "@/components/hero/WorkCategories";
 import { DesktopFolder } from "@/components/hero/DesktopFolder";
 import { SelectedWork } from "@/components/work/SelectedWork";
 import { Epigraph } from "@/components/layout/Epigraph";
-import { RoleLine } from "@/components/hero/RoleLine";
 import { HeroSky } from "@/components/hero/HeroSky";
 import { SkyScene, SkySceneRidges } from "@/components/hero/SkyScene";
 
@@ -48,12 +47,12 @@ export default function Home() {
           <Header />
         </GridSection>
 
-        {/* Wordmark — dominant identity element. Role line and the epigraph
-            both sit under it, in the order a reader takes them: who he is,
-            what he does now, then the quote. */}
+        {/* Wordmark — dominant identity element. The epigraph sits straight
+            under it: the role line that used to sit between them repeated the
+            header label, and availability already appears in the right-hand
+            column, so the hero now runs name, then quote. */}
         <GridSection>
           <Wordmark />
-          <RoleLine />
           <Epigraph />
         </GridSection>
 
