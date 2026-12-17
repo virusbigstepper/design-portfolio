@@ -5,6 +5,7 @@ import { PageTransition } from "@/components/motion/PageTransition";
 import { VirusMark } from "@/components/layout/VirusMark";
 import { Splash } from "@/components/motion/Splash";
 import "@/styles/globals.css";
+import { Analytics } from "@vercel/analytics/next";
 
 const SITE_URL = "https://nileshranjan.me";
 const TITLE = "Nilesh Ranjan | Product & Graphic Designer";
@@ -88,6 +89,7 @@ export default function RootLayout({
               PageTransition so it never re-animates on navigation. */}
           <VirusMark />
         </AudioProvider>
+        <Analytics />
       </body>
     </html>
   );
