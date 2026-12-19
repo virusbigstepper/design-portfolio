@@ -64,7 +64,7 @@ export default async function ArchivePage({
                 visual archive
               </h1>
               <p className="type-body-sm text-[var(--color-text-secondary)] mt-3 max-w-[380px]">
-                A collection of graphics, headers, covers, posters and
+                a collection of graphics, headers, covers, posters and
                 experiments.
               </p>
             </div>

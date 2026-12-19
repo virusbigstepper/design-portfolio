@@ -45,6 +45,10 @@ export default function FictionPage() {
           <h1 className="type-project-title text-[var(--color-text-primary)]">
             fiction
           </h1>
+
+          <p className="type-body-sm text-[var(--color-text-secondary)] mt-3 max-w-[380px]">
+            the part of this site i keep meaning to fill in.
+          </p>
         </Reveal>
       </GridSection>
 

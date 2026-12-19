@@ -46,6 +46,10 @@ export default function DesignBooksPage() {
           <h1 className="type-project-title text-[var(--color-text-primary)]">
             design books
           </h1>
+
+          <p className="type-body-sm text-[var(--color-text-secondary)] mt-3 max-w-[380px]">
+            three books and a course i actually finished.
+          </p>
         </Reveal>
       </GridSection>
 
