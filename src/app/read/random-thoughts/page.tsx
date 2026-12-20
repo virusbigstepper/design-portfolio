@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Reveal } from "@/components/motion/Reveal";
 import { thoughts, THOUGHT_COUNT } from "@/data/thoughts";
+import { SiteLink } from "@/components/ui/SiteLink";
 
 export const metadata: Metadata = {
   title: "Random Thoughts — Nilesh Ranjan",
@@ -22,7 +23,7 @@ export default function RandomThoughtsPage() {
       {/* Intro */}
       <GridSection>
         <Reveal className="px-[var(--spacing-page-x)] lg:px-[var(--spacing-page-x-lg)] pt-8 lg:pt-10 pb-10 lg:pb-14">
-          <a
+          <SiteLink
             href="/"
             className="group inline-flex items-center gap-2 type-label text-[var(--color-text-secondary)] hover:text-[var(--color-accent)] interactive mb-8"
           >
@@ -44,7 +45,7 @@ export default function RandomThoughtsPage() {
             </svg>
 
             <span className="link-line">read more / random thoughts</span>
-          </a>
+          </SiteLink>
 
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>

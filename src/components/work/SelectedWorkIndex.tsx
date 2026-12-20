@@ -5,6 +5,7 @@ import { Placeholder } from "@/components/ui/Placeholder";
 import { Reveal } from "@/components/motion/Reveal";
 import { carouselSlides, featuredArchive } from "@/data/archive";
 import type { PreviewKind, SelectedWorkEntry } from "@/data/selectedWork";
+import { SiteLink } from "@/components/ui/SiteLink";
 
 /**
  * SelectedWorkIndex
@@ -168,7 +169,7 @@ function EntryRow({ entry, index }: { entry: SelectedWorkEntry; index: number })
 
   return (
     <Reveal className="grid-row-line">
-      <a
+      <SiteLink
         href={entry.route}
         aria-label={`${entry.title.replace("\n", " ")} — ${entry.discipline}, ${entry.year}`}
         onPointerMove={onPointerMove}
@@ -201,7 +202,7 @@ function EntryRow({ entry, index }: { entry: SelectedWorkEntry; index: number })
             <Preview kind={entry.preview} label={entry.previewLabel} />
           </div>
         </div>
-      </a>
+      </SiteLink>
     </Reveal>
   );
 }

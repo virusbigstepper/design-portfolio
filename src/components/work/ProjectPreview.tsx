@@ -10,6 +10,7 @@
 import { Placeholder } from "@/components/ui/Placeholder";
 import { CursorTarget } from "@/components/motion/CursorTarget";
 import type { Project } from "@/data/projects";
+import { SiteLink } from "@/components/ui/SiteLink";
 
 interface ProjectPreviewProps {
   project: Project;
@@ -36,13 +37,13 @@ export function ProjectPreview({ project, className = "" }: ProjectPreviewProps)
           appears on fine pointers only.
         */
         <CursorTarget label="view">
-          <a href={project.route} className="art-plate group block overflow-hidden">
+          <SiteLink href={project.route} className="art-plate group block overflow-hidden">
             <img
               src={project.previewImage}
               alt={`${project.title.replace("\n", " ")} preview`}
               className="w-full rounded-sm object-contain lift"
             />
-          </a>
+          </SiteLink>
         </CursorTarget>
       ) : (
         <Placeholder

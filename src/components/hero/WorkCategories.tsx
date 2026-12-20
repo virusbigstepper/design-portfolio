@@ -19,6 +19,7 @@
  */
 
 import { heroCategories } from "@/data/heroCategories";
+import { SiteLink } from "@/components/ui/SiteLink";
 
 export function WorkCategories() {
   return (
@@ -26,7 +27,7 @@ export function WorkCategories() {
       <ul className="flex flex-col gap-2">
         {heroCategories.map((cat) => (
           <li key={cat.number}>
-            <a
+            <SiteLink
               href={cat.route}
               className="group flex items-baseline gap-3 w-fit"
             >
@@ -36,7 +37,7 @@ export function WorkCategories() {
               <span className="type-body text-[var(--color-text-primary)] label-shift link-line">
                 {cat.label}
               </span>
-            </a>
+            </SiteLink>
           </li>
         ))}
       </ul>

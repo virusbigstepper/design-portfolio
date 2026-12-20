@@ -17,6 +17,7 @@ import { ArchiveGallery } from "@/components/work/ArchiveGallery";
 import { homepageArchive, carouselSlides } from "@/data/archive";
 import { Reveal } from "@/components/motion/Reveal";
 import { CursorTarget } from "@/components/motion/CursorTarget";
+import { SiteLink } from "@/components/ui/SiteLink";
 
 /**
  * Visual Archive homepage preview — curated selection.
@@ -63,7 +64,7 @@ function ProjectText({
       <p className="type-body-sm text-[var(--color-text-secondary)] max-w-[260px] mt-1">
         {description}
       </p>
-      <a
+      <SiteLink
         href={route}
         className="group flex items-center gap-2 type-label text-[var(--color-accent)] mt-2 w-fit interactive hover:opacity-80"
       >
@@ -73,7 +74,7 @@ function ProjectText({
           <path d="M1.5 2.5l2.5-1.5h2l2.5 1.5" stroke="currentColor" strokeWidth="1" />
         </svg>
         <span className="link-line">{linkLabel}</span>
-      </a>
+      </SiteLink>
     </div>
   );
 }
@@ -150,7 +151,7 @@ export function SelectedWork() {
             />
             <div className="grid grid-cols-3 gap-2 lg:gap-2.5 w-full">
               {["cover", "mark", "colour-primary"].map((p) => (
-                <a
+                <SiteLink
                   key={p}
                   href={gravityIdentity.route}
                   aria-label="Open the brand book"
@@ -162,7 +163,7 @@ export function SelectedWork() {
                     className="w-full h-auto border border-[var(--color-border)] lift"
                     loading="lazy"
                   />
-                </a>
+                </SiteLink>
               ))}
             </div>
           </div>
@@ -212,7 +213,7 @@ export function SelectedWork() {
                   one smaller than the old three-across pair of rows. */}
               <div className="flex flex-wrap md:flex-nowrap gap-2 lg:gap-2.5 w-full">
                 {carouselSlides.slice(0, 4).map((slide, i) => (
-                  <a
+                  <SiteLink
                     key={slide.src}
                     href={`${gravityCarousels.route}?slide=${i}`}
                     aria-label={`Open the carousels at slide ${i + 1}`}
@@ -225,7 +226,7 @@ export function SelectedWork() {
                       className="w-full h-full object-contain lift"
                       loading="lazy"
                     />
-                  </a>
+                  </SiteLink>
                 ))}
               </div>
             </CursorTarget>

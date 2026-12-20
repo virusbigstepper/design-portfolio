@@ -2,6 +2,7 @@
 
 import { FooterPlayer } from "@/components/audio/FooterPlayer";
 import { Reveal } from "@/components/motion/Reveal";
+import { SiteLink } from "@/components/ui/SiteLink";
 
 /**
  * Footer
@@ -107,28 +108,28 @@ export function Footer() {
 
   <ul className="flex flex-col gap-1.5">
     <li>
-      <a
+      <SiteLink
         href="/read/random-thoughts"
         className="type-body-sm text-[var(--color-text-primary)] hover:text-[var(--color-accent)] link-line inline-block w-fit interactive"
       >
         random thoughts
-      </a>
+      </SiteLink>
     </li>
     <li>
-      <a
+      <SiteLink
         href="/read/fiction"
         className="type-body-sm text-[var(--color-text-primary)] hover:text-[var(--color-accent)] link-line inline-block w-fit interactive"
       >
         fiction
-      </a>
+      </SiteLink>
     </li>
     <li>
-      <a
+      <SiteLink
         href="/read/design-books"
         className="type-body-sm text-[var(--color-text-primary)] hover:text-[var(--color-accent)] link-line inline-block w-fit interactive"
       >
         design books
-      </a>
+      </SiteLink>
     </li>
   </ul>
 </div>
@@ -138,20 +139,20 @@ export function Footer() {
           <ColumnHeading>make stuff</ColumnHeading>
           <ul className="flex flex-col gap-1.5">
             <li>
-              <a
+              <SiteLink
                 href="/make/process"
                 className="type-body-sm text-[var(--color-text-primary)] hover:text-[var(--color-accent)] link-line inline-block w-fit interactive"
               >
                 process
-              </a>
+              </SiteLink>
             </li>
             <li>
-              <a
+              <SiteLink
                 href="/make/downloads"
                 className="type-body-sm text-[var(--color-text-primary)] hover:text-[var(--color-accent)] link-line inline-block w-fit interactive"
               >
                 downloads
-              </a>
+              </SiteLink>
             </li>
           </ul>
         </div>

@@ -5,6 +5,7 @@ import { CarouselExperience } from "@/components/work/CarouselExperience";
 import { Reveal } from "@/components/motion/Reveal";
 import { projects } from "@/data/projects";
 import { carouselSets } from "@/data/archive";
+import { SiteLink } from "@/components/ui/SiteLink";
 
 export const metadata: Metadata = {
   title: "Carousels — Nilesh Ranjan",
@@ -81,7 +82,7 @@ export default async function GravityCarouselsPage({
       {/* End of project — restrained, existing ordering. */}
       <GridSection>
         <div className="px-[var(--spacing-page-x)] lg:px-[var(--spacing-page-x-lg)] py-6 lg:py-8 flex items-center justify-between gap-4">
-          <a
+          <SiteLink
             href="/#selected-work"
             className="group flex items-center gap-2 type-label text-[var(--color-text-secondary)] hover:text-[var(--color-accent)] interactive"
           >
@@ -90,9 +91,9 @@ export default async function GravityCarouselsPage({
                     strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             <span className="link-line">back to selected work</span>
-          </a>
+          </SiteLink>
 
-          <a
+          <SiteLink
             href="/archive"
             className="group flex items-center gap-2 type-label text-[var(--color-text-secondary)] hover:text-[var(--color-accent)] interactive"
           >
@@ -102,7 +103,7 @@ export default async function GravityCarouselsPage({
               <path d="M5.5 3l4 4-4 4" stroke="currentColor" strokeWidth="1.2"
                     strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-          </a>
+          </SiteLink>
         </div>
       </GridSection>
     </WorkPageShell>

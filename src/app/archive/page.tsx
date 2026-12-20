@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Reveal } from "@/components/motion/Reveal";
 import { ArchiveBrowser } from "@/components/archive/ArchiveBrowser";
 import { ARCHIVE_COUNT, ARCHIVE_CATEGORIES, type ArchiveFilter } from "@/data/visualArchive";
+import { SiteLink } from "@/components/ui/SiteLink";
 
 export const metadata: Metadata = {
   title: "Visual Archive — Nilesh Ranjan",
@@ -45,7 +46,7 @@ export default async function ArchivePage({
       {/* Archive intro — deliberately compact */}
       <GridSection>
         <Reveal className="px-[var(--spacing-page-x)] lg:px-[var(--spacing-page-x-lg)] pt-8 lg:pt-10 pb-6">
-          <a
+          <SiteLink
             href="/"
             className="group inline-flex items-center gap-2 type-label text-[var(--color-text-secondary)] hover:text-[var(--color-accent)] interactive mb-8"
           >
@@ -55,7 +56,7 @@ export default async function ArchivePage({
                     strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             <span className="link-line">index</span>
-          </a>
+          </SiteLink>
 
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>

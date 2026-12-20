@@ -3,6 +3,7 @@ import { Grid, GridSection } from "@/components/layout/Grid";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Reveal } from "@/components/motion/Reveal";
+import { SiteLink } from "@/components/ui/SiteLink";
 
 export const metadata: Metadata = {
   title: "Fiction — Nilesh Ranjan",
@@ -18,7 +19,7 @@ export default function FictionPage() {
 
       <GridSection>
         <Reveal className="px-[var(--spacing-page-x)] lg:px-[var(--spacing-page-x-lg)] pt-8 lg:pt-10 pb-10 lg:pb-14">
-          <a
+          <SiteLink
             href="/"
             className="group inline-flex items-center gap-2 type-label text-[var(--color-text-secondary)] hover:text-[var(--color-accent)] interactive mb-8"
           >
@@ -40,7 +41,7 @@ export default function FictionPage() {
             </svg>
 
             <span className="link-line">read more / fiction</span>
-          </a>
+          </SiteLink>
 
           <h1 className="type-project-title text-[var(--color-text-primary)]">
             fiction

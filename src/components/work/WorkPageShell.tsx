@@ -3,6 +3,7 @@ import { Grid, GridSection } from "@/components/layout/Grid";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Reveal } from "@/components/motion/Reveal";
+import { SiteLink } from "@/components/ui/SiteLink";
 
 /**
  * WorkPageShell
@@ -33,7 +34,7 @@ export function WorkPageShell({
       {/* Project masthead */}
       <GridSection>
         <Reveal className="px-[var(--spacing-page-x)] lg:px-[var(--spacing-page-x-lg)] py-8 lg:py-10">
-          <a
+          <SiteLink
             href="/"
             className="group inline-flex items-center gap-2 type-label text-[var(--color-text-secondary)] hover:text-[var(--color-accent)] interactive mb-6"
           >
@@ -42,7 +43,7 @@ export function WorkPageShell({
                     strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             <span className="link-line">index</span>
-          </a>
+          </SiteLink>
 
           <div className="flex flex-col gap-2">
             <span className="type-index text-[var(--color-accent)]">{number}</span>
