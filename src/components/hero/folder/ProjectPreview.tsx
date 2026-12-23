@@ -19,8 +19,8 @@ const previewVariants: Variants = {
   open: {
     transition: {
       ...SPRING,
-      delayChildren: 0.06,
-      staggerChildren: 0.075,
+      delayChildren: 0.0,
+      staggerChildren: 0.03,
     },
   },
 };

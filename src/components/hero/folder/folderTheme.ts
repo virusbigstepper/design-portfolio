@@ -75,17 +75,17 @@ export const BACK_SHEET_PATH = `
  * overlap by ~22px and every card keeps its base tucked behind the front panel.
  */
 export const CARD_TARGETS = [
-  { x: -88, y: -58, rotate: -16 },
-  { x: 0, y: -84, rotate: 0 },
-  { x: 88, y: -52, rotate: 16 },
+  { x: -104, y: -50, rotate: -13 },
+  { x: 0, y: -70, rotate: 0 },
+  { x: 104, y: -46, rotate: 13 },
 
 ] as const;
 
 /** The single spring every part of the interaction shares. */
 export const SPRING = {
   type: "spring",
-  stiffness: 220,
-  damping: 18,
+  stiffness: 620,
+  damping: 40,
 } as const;
 
 /* ------------------------------------------------------------------ colour */
