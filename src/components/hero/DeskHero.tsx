@@ -52,15 +52,16 @@ html[data-theme="dark"] .dk{--bg:#121211;--ink:#efece5;--mut:#8d968f;--line:rgba
 /* the three files waiting inside, clear of the tab so nothing is sliced by its step */
 .dk-peek{position:absolute;top:23px;width:92px;height:118px;z-index:1;--y:200px;background:var(--card);
   border:1px solid var(--line);border-radius:2px;box-shadow:0 10px 20px -8px rgba(20,18,12,.28);
+  opacity:0;pointer-events:none;
   transform:translateY(var(--y,0)) rotate(var(--r,0deg));cursor:pointer;
-  transition:transform .26s cubic-bezier(.2,.85,.25,1),box-shadow .26s ease}
+  transition:transform .26s cubic-bezier(.2,.85,.25,1),box-shadow .26s ease,opacity .16s ease}
 .dk-peek img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;opacity:.95}
 .dk-peek.p1{left:calc(50% - 168px);top:-14px;--r:-5deg}
 .dk-peek.p2{left:calc(50% - 18px);--r:1.5deg}
 .dk-peek.p3{left:calc(50% + 78px);--r:4deg}
-.dk-peek.up{--y:-40px;z-index:3;box-shadow:0 26px 34px -12px rgba(20,18,12,.34)}
+.dk-peek.up{--y:-40px;z-index:3;opacity:1;box-shadow:0 26px 34px -12px rgba(20,18,12,.34)}
 /* the three come out of the folder on hover, and only then */
-.dk-stage.is-hover .dk-peek,.dk-stage:has(.dk-folder:hover) .dk-peek{--y:0}
+.dk-stage.is-hover .dk-peek,.dk-stage:has(.dk-folder:hover) .dk-peek{--y:0;opacity:1;pointer-events:auto}
 .dk-hot{position:absolute;top:23px;height:34px;width:92px;z-index:7;cursor:pointer}
 .dk-hot.h1{left:calc(50% - 168px);top:-14px}
 .dk-hot.h2{left:calc(50% - 18px)}
@@ -149,21 +150,21 @@ html[data-theme="dark"] .dk .cv-c mark{background:#ffd2e6;color:#1b1a17}
   .o3{left:16px;top:318px;width:36px}
   .o4{right:12px;top:340px;width:56px}
   .dk-peek{top:24px;width:62px;height:78px;--y:132px}
-  .dk-peek.p1{left:calc(50% - 103px);top:-4px}
-  .dk-peek.p2{left:calc(50% - 17px)}
-  .dk-peek.p3{left:calc(50% + 69px)}
+  .dk-peek.p1{left:calc(50% - 96px);top:-4px}
+  .dk-peek.p2{left:calc(50% - 31px)}
+  .dk-peek.p3{left:calc(50% + 34px)}
   .dk-peek.up{--y:-46px}
   .dk-hot{top:24px;height:24px;width:62px}
   .dk-hot.h1{left:calc(50% - 103px);top:-4px}
   .dk-hot.h2{left:calc(50% - 17px)}
   .dk-hot.h3{left:calc(50% + 69px)}
   .dk-stage:has(.dk-peek.up) .dk-folder{transform:translateX(-50%) scale(.765)}
-  .dk-item{width:170px}
-  .dk-item .ico img{height:116px}
-  .dk-item .lbl{font-size:9px}
+  .dk-item{width:140px}
+  .dk-item .ico img{height:92px}
+  .dk-item .lbl{font-size:8px}
   .dk-a{left:0;top:0}
   .dk-b{right:0;top:0}
-  .dk-c{left:0;margin-left:0;top:288px;bottom:auto}
+  .dk-c{left:0;margin-left:0;top:300px;bottom:auto}
   .dk-canvas{margin:10px auto 0;max-width:330px}
   .cv-a{font-size:8px;letter-spacing:.2em}
   .cv-b{font-size:clamp(18px,5.4vw,23px);margin-top:7px}
