@@ -10,9 +10,9 @@ export const DESK_CSS = `
 .dk{--bg:#ffffff;--ink:#1b1a17;--mut:#6f6a5e;--line:rgba(27,26,23,.2);--card:#fdfbf5;--acc:#2f5bff;
   background:var(--bg);color:var(--ink);min-height:100dvh;font-family:var(--font-sans);
   -webkit-font-smoothing:antialiased;overflow-x:hidden}
-.dk{--gridA:rgba(27,26,23,.018);--gridB:rgba(27,26,23,.034)}
+.dk{--gridA:rgba(27,26,23,.007);--gridB:rgba(27,26,23,.013)}
 html[data-theme="dark"] .dk{--bg:#121211;--ink:#efece5;--mut:#8d968f;--line:rgba(255,255,255,.14);
-  --card:#1a1b18;--acc:#7d95ff;--gridA:rgba(255,255,255,.026);--gridB:rgba(255,255,255,.045)}
+  --card:#1a1b18;--acc:#7d95ff;--gridA:rgba(255,255,255,.01);--gridB:rgba(255,255,255,.017)}
 .dk .mk-hdr{color:var(--mut)}
 .dk .mk-hdr .l i{background:var(--acc)}
 .dk .mk-hdr .r b{color:var(--ink)}
@@ -61,7 +61,9 @@ html[data-theme="dark"] .dk{--bg:#121211;--ink:#efece5;--mut:#8d968f;--line:rgba
 .dk-peek.p3{left:calc(50% + 78px);--r:4deg}
 .dk-peek.up{--y:-40px;z-index:3;opacity:1;box-shadow:0 26px 34px -12px rgba(20,18,12,.34)}
 /* the three come out of the folder on hover, and only then */
-.dk-stage.is-hover .dk-peek,.dk-stage:has(.dk-folder:hover) .dk-peek{--y:0;opacity:1;pointer-events:auto}
+@media (hover:hover) and (pointer:fine){
+  .dk-stage.is-hover .dk-peek,.dk-stage:has(.dk-folder:hover) .dk-peek{--y:0;opacity:1;pointer-events:auto}
+}
 .dk-hot{position:absolute;top:23px;height:34px;width:92px;z-index:7;cursor:pointer}
 .dk-hot.h1{left:calc(50% - 168px);top:-14px}
 .dk-hot.h2{left:calc(50% - 18px)}
@@ -142,7 +144,7 @@ html[data-theme="dark"] .dk .cv-c mark{background:#ffd2e6;color:#1b1a17}
   .dk-top-b .dk-name{font-size:clamp(38px,10.4vw,48px)}
   .dk-top-b .dk-eyebrow{margin-top:10px;gap:10px}
   .dk-name{font-size:clamp(34px,9.4vw,44px)}
-  .dk-stage{display:block;height:456px;padding-top:0;align-self:center}
+  .dk-stage{display:block;height:330px;padding-top:0;align-self:center}
   .dk-folder{position:absolute;left:50%;top:62px;transform:translateX(-50%) scale(.78)}
   .hv-3 .dk-stage:has(.dk-item.on) .dk-folder{transform:translateX(-50%) scale(.755)}
   .o1{left:2px;top:150px;width:66px}
@@ -159,12 +161,13 @@ html[data-theme="dark"] .dk .cv-c mark{background:#ffd2e6;color:#1b1a17}
   .dk-hot.h2{left:calc(50% - 17px)}
   .dk-hot.h3{left:calc(50% + 69px)}
   .dk-stage:has(.dk-peek.up) .dk-folder{transform:translateX(-50%) scale(.765)}
-  .dk-item{width:140px}
-  .dk-item .ico img{height:92px}
-  .dk-item .lbl{font-size:8px}
+  .dk-item{width:150px}
+  .dk-item .ico img{height:96px}
+  .dk-item .lbl{font-size:8px;margin-top:7px}
+  .dk-item .lbl b{font-size:7.5px}
   .dk-a{left:0;top:0}
   .dk-b{right:0;top:0}
-  .dk-c{left:0;margin-left:0;top:300px;bottom:auto}
+  .dk-c{left:0;margin-left:0;top:152px;bottom:auto}
   .dk-canvas{margin:10px auto 0;max-width:330px}
   .cv-a{font-size:8px;letter-spacing:.2em}
   .cv-b{font-size:clamp(18px,5.4vw,23px);margin-top:7px}

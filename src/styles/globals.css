@@ -62,7 +62,7 @@
   --font-weight-emphasis: 600;
 
   /* Color system */
-  --color-bg: #f8f7f4;
+  --color-bg: #ffffff;
   --color-bg-card: #ffffff;
   --color-text-primary: #1a1a1a;
   --color-text-secondary: #4a4a4a;
@@ -144,8 +144,8 @@
    from the name. Capped at 29.08px, which is 13% of the name's own 224px cap,
    so neither keeps growing past 1920. */
 :root {
-  --grid-fine: rgba(27, 26, 23, 0.018);
-  --grid-major: rgba(27, 26, 23, 0.034);
+  --grid-fine: rgba(27, 26, 23, 0.007);
+  --grid-major: rgba(27, 26, 23, 0.013);
   --text-epigraph: 0.75rem;
   --text-epigraph-credit: 0.625rem;
 }
@@ -202,15 +202,8 @@
 
 html {
   background-color: var(--color-bg);
-  /* The mountains again, faint (~12%), behind the whole page. The hero
-     paints its own full-strength layered backdrop over this, so this only
-     ever shows below the hero. */
-  background-image:
-    linear-gradient(rgba(248, 247, 244, 0.88), rgba(248, 247, 244, 0.88)),
-    url("/images/bg-mountains.jpg");
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
+  /* One surface: the page ground is the hero's white, with no mountains veil
+     behind it in light mode. Dark mode keeps its own backdrop below. */
 
   color: var(--color-text-primary);
   font-family: var(--font-sans);
@@ -1824,8 +1817,8 @@ html[data-theme="dark"] {
   --color-grid-line: rgba(255, 255, 255, 0.07);
   --color-border: rgba(255, 255, 255, 0.1);
 
-  --grid-fine: rgba(255, 255, 255, 0.026);
-  --grid-major: rgba(255, 255, 255, 0.045);
+  --grid-fine: rgba(255, 255, 255, 0.01);
+  --grid-major: rgba(255, 255, 255, 0.017);
 
   background-color: #121211;
 }
