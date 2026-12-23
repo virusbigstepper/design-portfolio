@@ -3,6 +3,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SelectedWork } from "@/components/work/SelectedWork";
 import { DeskHero } from "@/components/hero/DeskHero";
+import { Epigraph } from "@/components/layout/Epigraph";
 
 /**
  * Home
@@ -22,6 +23,17 @@ export default function Home() {
       </Grid>
 
       <DeskHero />
+
+      {/* The epigraph — the book quote that used to sit under the wordmark.
+          It keeps its old role as a quiet closing line, now on the seam
+          between the hero and the work rather than inside the hero. */}
+      <Grid>
+        <GridSection>
+          <div className="py-8 text-center lg:py-10 [&_figure]:mx-auto">
+            <Epigraph />
+          </div>
+        </GridSection>
+      </Grid>
 
       <Grid>
         <GridSection>
