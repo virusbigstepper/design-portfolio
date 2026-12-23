@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Grid, GridSection } from "@/components/layout/Grid";
-import { Header } from "@/components/layout/Header";
+import { StickyHeader } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Reveal } from "@/components/motion/Reveal";
 import { SiteLink } from "@/components/ui/SiteLink";
@@ -27,9 +27,7 @@ export function WorkPageShell({
 }) {
   return (
     <Grid>
-      <GridSection noBorderTop>
-        <Header />
-      </GridSection>
+      <StickyHeader />
 
       {/* Project masthead */}
       <GridSection>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Grid, GridSection } from "@/components/layout/Grid";
-import { Header } from "@/components/layout/Header";
+import { StickyHeader } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Reveal } from "@/components/motion/Reveal";
 import { ArchiveBrowser } from "@/components/archive/ArchiveBrowser";
@@ -39,9 +39,7 @@ export default async function ArchivePage({
 
   return (
     <Grid>
-      <GridSection noBorderTop>
-        <Header />
-      </GridSection>
+      <StickyHeader />
 
       {/* Archive intro — deliberately compact */}
       <GridSection>

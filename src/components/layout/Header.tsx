@@ -12,11 +12,12 @@
  */
 
 import { HeaderMusicControl } from "@/components/audio/HeaderMusicControl";
+import { Grid, GridSection } from "@/components/layout/Grid";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 
 export function Header() {
   return (
-    <header className="grid-row-line flex items-center justify-between px-[var(--spacing-page-x)] lg:px-[var(--spacing-page-x-lg)] py-4">
+    <header className="grid-row-line sticky top-0 z-50 flex items-center justify-between border-b border-[var(--color-grid-line)] bg-[var(--color-bg)] px-[var(--spacing-page-x)] lg:px-[var(--spacing-page-x-lg)] py-4">
       <div className="flex items-center gap-2">
         <span
           className="inline-block w-2 h-2 rounded-full bg-[var(--color-text-primary)]"
@@ -64,5 +65,26 @@ export function Header() {
         </a>
       </div>
     </header>
+  );
+}
+
+/**
+ * StickyHeader — the header block, pinned.
+ *
+ * The wrapper is what sticks, not the <header> itself: a sticky element can
+ * only travel inside its parent's box, and the header's own parents are
+ * exactly as tall as the header. Wrapping the grid row means the containing
+ * block is the page, so the bar stays put while the page scrolls under it —
+ * no hiding, no shrinking, no drift.
+ */
+export function StickyHeader() {
+  return (
+    <div className="sticky top-0 z-50 bg-[var(--color-bg)]">
+      <Grid>
+        <GridSection noBorderTop>
+          <Header />
+        </GridSection>
+      </Grid>
+    </div>
   );
 }

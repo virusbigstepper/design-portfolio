@@ -144,6 +144,8 @@
    from the name. Capped at 29.08px, which is 13% of the name's own 224px cap,
    so neither keeps growing past 1920. */
 :root {
+  --grid-fine: rgba(27, 26, 23, 0.018);
+  --grid-major: rgba(27, 26, 23, 0.034);
   --text-epigraph: 0.75rem;
   --text-epigraph-credit: 0.625rem;
 }
@@ -239,7 +241,34 @@ body::-webkit-scrollbar,
 
 body {
   min-height: 100vh;
-  overflow-x: hidden;
+  /* clip, not hidden: `overflow-x: hidden` turns the body into a scroll
+     container, which breaks position: sticky for the pinned header. */
+  overflow-x: clip;
+}
+
+/* The graph paper runs behind every page, at the same pitch and the same ink
+   as the hero's own grid, so the whole site reads as one sheet rather than a
+   gridded hero on a plain page. Sits under all content; anything with its own
+   opaque surface (cards, the work itself) still covers it. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--grid-fine) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-fine) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px);
+  background-size: 10px 10px, 10px 10px, 100px 100px, 100px 100px;
+  background-position: -1px -1px;
+}
+
+@media (max-width: 760px) {
+  body::before {
+    background-size: 8px 8px, 8px 8px, 80px 80px, 80px 80px;
+  }
 }
 
 /* ==========================================================================
@@ -1794,6 +1823,9 @@ html[data-theme="dark"] {
 
   --color-grid-line: rgba(255, 255, 255, 0.07);
   --color-border: rgba(255, 255, 255, 0.1);
+
+  --grid-fine: rgba(255, 255, 255, 0.026);
+  --grid-major: rgba(255, 255, 255, 0.045);
 
   background-color: #121211;
 }

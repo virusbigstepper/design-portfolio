@@ -1,5 +1,5 @@
 import { Grid, GridSection } from "@/components/layout/Grid";
-import { Header } from "@/components/layout/Header";
+import { StickyHeader } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SelectedWork } from "@/components/work/SelectedWork";
 import { DeskHero } from "@/components/hero/DeskHero";
@@ -16,11 +16,7 @@ import { Epigraph } from "@/components/layout/Epigraph";
 export default function Home() {
   return (
     <>
-      <Grid>
-        <GridSection noBorderTop>
-          <Header />
-        </GridSection>
-      </Grid>
+      <StickyHeader />
 
       <DeskHero />
 

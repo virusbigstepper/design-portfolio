@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Grid, GridSection } from "@/components/layout/Grid";
-import { Header } from "@/components/layout/Header";
+import { StickyHeader } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Reveal } from "@/components/motion/Reveal";
 import { thoughts, THOUGHT_COUNT } from "@/data/thoughts";
@@ -16,9 +16,7 @@ export const metadata: Metadata = {
 export default function RandomThoughtsPage() {
   return (
     <Grid>
-      <GridSection noBorderTop>
-        <Header />
-      </GridSection>
+      <StickyHeader />
 
       {/* Intro */}
       <GridSection>

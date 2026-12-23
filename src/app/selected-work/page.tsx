@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Grid, GridSection } from "@/components/layout/Grid";
-import { Header } from "@/components/layout/Header";
+import { StickyHeader } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Reveal } from "@/components/motion/Reveal";
 import { SelectedWorkIndex } from "@/components/work/SelectedWorkIndex";
@@ -25,9 +25,7 @@ export const metadata: Metadata = {
 export default function SelectedWorkPage() {
   return (
     <Grid>
-      <GridSection noBorderTop>
-        <Header />
-      </GridSection>
+      <StickyHeader />
 
       {/* Introduction — kept small on purpose */}
       <GridSection>

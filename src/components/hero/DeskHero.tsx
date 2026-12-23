@@ -10,9 +10,9 @@ export const DESK_CSS = `
 .dk{--bg:#ffffff;--ink:#1b1a17;--mut:#6f6a5e;--line:rgba(27,26,23,.2);--card:#fdfbf5;--acc:#2f5bff;
   background:var(--bg);color:var(--ink);min-height:100dvh;font-family:var(--font-sans);
   -webkit-font-smoothing:antialiased;overflow-x:hidden}
-.dk{--gridA:rgba(27,26,23,.032);--gridB:rgba(27,26,23,.058)}
+.dk{--gridA:rgba(27,26,23,.018);--gridB:rgba(27,26,23,.034)}
 html[data-theme="dark"] .dk{--bg:#121211;--ink:#efece5;--mut:#8d968f;--line:rgba(255,255,255,.14);
-  --card:#1a1b18;--acc:#7d95ff;--gridA:rgba(255,255,255,.045);--gridB:rgba(255,255,255,.08)}
+  --card:#1a1b18;--acc:#7d95ff;--gridA:rgba(255,255,255,.026);--gridB:rgba(255,255,255,.045)}
 .dk .mk-hdr{color:var(--mut)}
 .dk .mk-hdr .l i{background:var(--acc)}
 .dk .mk-hdr .r b{color:var(--ink)}
@@ -50,7 +50,7 @@ html[data-theme="dark"] .dk{--bg:#121211;--ink:#efece5;--mut:#8d968f;--line:rgba
 .o3{left:calc(50% + 236px);top:64%;width:116px;transform:rotate(27deg);z-index:2}
 .o4{left:calc(50% + 186px);top:60%;width:146px}
 /* the three files waiting inside, clear of the tab so nothing is sliced by its step */
-.dk-peek{position:absolute;top:23px;width:92px;height:118px;z-index:2;background:var(--card);
+.dk-peek{position:absolute;top:23px;width:92px;height:118px;z-index:1;--y:200px;background:var(--card);
   border:1px solid var(--line);border-radius:2px;box-shadow:0 10px 20px -8px rgba(20,18,12,.28);
   transform:translateY(var(--y,0)) rotate(var(--r,0deg));cursor:pointer;
   transition:transform .26s cubic-bezier(.2,.85,.25,1),box-shadow .26s ease}
@@ -58,13 +58,15 @@ html[data-theme="dark"] .dk{--bg:#121211;--ink:#efece5;--mut:#8d968f;--line:rgba
 .dk-peek.p1{left:calc(50% - 168px);top:-14px;--r:-5deg}
 .dk-peek.p2{left:calc(50% - 18px);--r:1.5deg}
 .dk-peek.p3{left:calc(50% + 78px);--r:4deg}
-.dk-peek.up{--y:-74px;z-index:9;box-shadow:0 26px 34px -12px rgba(20,18,12,.34)}
+.dk-peek.up{--y:-40px;z-index:3;box-shadow:0 26px 34px -12px rgba(20,18,12,.34)}
+/* the three come out of the folder on hover, and only then */
+.dk-stage.is-hover .dk-peek,.dk-stage:has(.dk-folder:hover) .dk-peek{--y:0}
 .dk-hot{position:absolute;top:23px;height:34px;width:92px;z-index:7;cursor:pointer}
 .dk-hot.h1{left:calc(50% - 168px);top:-14px}
 .dk-hot.h2{left:calc(50% - 18px)}
 .dk-hot.h3{left:calc(50% + 78px)}
 .dk-stage:has(.dk-peek.up) .dk-folder{transform:scale(1.31)}
-.dk-folder{transform:scale(1.34);transform-origin:50% 50%;transition:transform .26s cubic-bezier(.2,.85,.25,1);
+.dk-folder{z-index:2;transform:scale(1.34);transform-origin:50% 50%;transition:transform .26s cubic-bezier(.2,.85,.25,1);
   touch-action:none;cursor:pointer}
 /* the line about him, set like a design still being edited on a canvas */
 .dk-canvas{position:relative;margin:22px auto 0;max-width:720px;text-align:center;z-index:6}
@@ -94,14 +96,9 @@ html[data-theme="dark"] .dk .cv-c mark{background:#ffd2e6;color:#1b1a17}
   transition:opacity .2s ease, transform .26s cubic-bezier(.2,.85,.25,1);opacity:1}
 .dk-peek.off{opacity:0}
 
-.dk-tap{margin:22px 0 0;display:flex;flex-direction:column;align-items:center;gap:9px;min-height:38px}
-.dk-tap p{margin:0;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);
-  display:flex;align-items:center;gap:8px;text-align:center}
-.dk-tap i{width:5px;height:5px;border-radius:50%;background:var(--acc);display:inline-block}
-.dk-tap .arw{width:1px;height:22px;background:linear-gradient(to bottom,var(--line),transparent)}
 
 /* ---------- the three files that come out of the folder ---------- */
-.dk-item{position:absolute;width:210px;z-index:5;opacity:0;touch-action:none;
+.dk-item{position:absolute;width:330px;z-index:5;opacity:0;touch-action:none;
   cursor:grab;user-select:none;-webkit-user-select:none;will-change:transform}
 .dk-item.dragging{cursor:grabbing}
 .dk-item{transition:transform .2s cubic-bezier(.2,.85,.25,1),opacity .2s ease,box-shadow .2s ease}
@@ -123,15 +120,15 @@ html[data-theme="dark"] .dk .cv-c mark{background:#ffd2e6;color:#1b1a17}
 .hv-3 .dk-stage:has(.dk-item.on) .dk-folder{transform:scale(1.3)}
 .dk-item .ico{position:relative;background:var(--card);border:1px solid var(--line);border-radius:3px;
   padding:5px;box-shadow:0 14px 26px rgba(20,18,12,.16)}
-.dk-item .ico img{display:block;width:100%;height:136px;object-fit:cover;object-position:top;pointer-events:none}
+.dk-item .ico img{display:block;width:100%;height:190px;object-fit:cover;object-position:top;pointer-events:none}
 .dk-item .ico::after{content:"";position:absolute;right:-1px;top:-1px;width:0;height:0;
   border-left:14px solid transparent;border-bottom:14px solid var(--line)}
-.dk-item .lbl{margin:9px 0 0;font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
-.dk-item .lbl b{display:block;font-weight:400;color:var(--mut);font-size:8px;letter-spacing:.13em;margin-top:4px}
-.dk-item .no{position:absolute;left:0;top:-15px;font-size:8px;letter-spacing:.14em;color:var(--mut)}
-.dk-a{left:11%;top:19%}
-.dk-b{right:12%;top:19%}
-.dk-c{left:6%;top:63%}
+.dk-item .lbl{margin:10px 0 0;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.dk-item .lbl b{display:block;font-weight:400;color:var(--mut);font-size:9px;letter-spacing:.13em;margin-top:4px}
+.dk-item .no{position:absolute;left:0;top:-17px;font-size:9px;letter-spacing:.14em;color:var(--mut)}
+.dk-a{left:8%;top:0}
+.dk-b{right:9%;top:0}
+.dk-c{left:5%;top:50%}
 
 /* ---------- sections below: unchanged dark treatment ---------- */
 .dk-seam{height:1px;background:var(--line);margin:0 34px}
@@ -151,7 +148,7 @@ html[data-theme="dark"] .dk .cv-c mark{background:#ffd2e6;color:#1b1a17}
   .o2{right:2px;top:186px;width:60px}
   .o3{left:16px;top:318px;width:36px}
   .o4{right:12px;top:340px;width:56px}
-  .dk-peek{top:24px;width:62px;height:78px}
+  .dk-peek{top:24px;width:62px;height:78px;--y:132px}
   .dk-peek.p1{left:calc(50% - 103px);top:-4px}
   .dk-peek.p2{left:calc(50% - 17px)}
   .dk-peek.p3{left:calc(50% + 69px)}
@@ -161,19 +158,17 @@ html[data-theme="dark"] .dk .cv-c mark{background:#ffd2e6;color:#1b1a17}
   .dk-hot.h2{left:calc(50% - 17px)}
   .dk-hot.h3{left:calc(50% + 69px)}
   .dk-stage:has(.dk-peek.up) .dk-folder{transform:translateX(-50%) scale(.765)}
-  .dk-item{width:132px}
-  .dk-item .ico img{height:86px}
-  .dk-item .lbl{font-size:8px}
+  .dk-item{width:170px}
+  .dk-item .ico img{height:116px}
+  .dk-item .lbl{font-size:9px}
   .dk-a{left:0;top:0}
   .dk-b{right:0;top:0}
-  .dk-c{left:0;margin-left:0;top:330px;bottom:auto}
+  .dk-c{left:0;margin-left:0;top:288px;bottom:auto}
   .dk-canvas{margin:10px auto 0;max-width:330px}
   .cv-a{font-size:8px;letter-spacing:.2em}
   .cv-b{font-size:clamp(18px,5.4vw,23px);margin-top:7px}
   .cv-c{font-size:clamp(11px,3.2vw,13px);margin-top:6px}
   .hnd{width:5px;height:5px}
-  .dk-tap{align-self:end;margin:0 0 4px}
-  .dk-tap p{font-size:8.5px}
 }
 
 @media (max-width:760px){
@@ -220,8 +215,6 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
   const drag = useRef<{ i: number; el: HTMLDivElement; x0: number; y0: number; moved: boolean } | null>(null);
   const pull = useRef<{ x0: number; y0: number; active: boolean; idx: number } | null>(null);
 
-  const insideCount = out.filter((v) => !v).length;
-  const fanOpen = hover && phase === "rest";
   const palette = buildPalette(MACOS_FOLDER_BLUE);
 
   const centreOf = (r: DOMRect) => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
@@ -421,12 +414,6 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
   };
 
   const anyOut = out.some(Boolean);
-  const hint =
-    phase === "rest"
-      ? "tap to reveal work"
-      : insideCount > 0
-        ? `${insideCount} inside · tap the folder to take one back`
-        : "drag a section into the folder";
 
   return (
     <section className={`dk-hero hv-${hv}`}>
@@ -460,7 +447,7 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
         </div>
       </div>
 
-      <div className={"dk-stage" + (fanOpen || anyOut ? " is-open" : "")}>
+      <div className={"dk-stage" + (hover ? " is-hover" : "") + (anyOut ? " is-open" : "")}>
         {FILES.map((f, i) => (
           <div
             key={f.no}
@@ -523,19 +510,12 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
         >
           <motion.div
             initial={false}
-            animate={fanOpen ? "open" : "closed"}
+            animate="closed"
             style={{ perspective: 1200 }}
           >
             <Folder slots={SLOT_IMGS.map((src, i) => (out[i] ? null : slotNode(src, i))).filter(Boolean) as React.ReactNode[]} palette={palette} />
           </motion.div>
         </div>
-      </div>
-
-      <div className="dk-tap">
-        <p>
-          <i /> {hint}
-        </p>
-        <span className="arw" />
       </div>
     </section>
   );

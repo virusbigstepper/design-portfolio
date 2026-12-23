@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Grid, GridSection } from "@/components/layout/Grid";
-import { Header } from "@/components/layout/Header";
+import { StickyHeader } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Reveal } from "@/components/motion/Reveal";
 import { SiteLink } from "@/components/ui/SiteLink";
@@ -13,9 +13,7 @@ export const metadata: Metadata = {
 export default function FictionPage() {
   return (
     <Grid>
-      <GridSection noBorderTop>
-        <Header />
-      </GridSection>
+      <StickyHeader />
 
       <GridSection>
         <Reveal className="px-[var(--spacing-page-x)] lg:px-[var(--spacing-page-x-lg)] pt-8 lg:pt-10 pb-10 lg:pb-14">
