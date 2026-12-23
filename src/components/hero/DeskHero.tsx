@@ -163,11 +163,11 @@ html[data-theme="dark"] .dk .cv-c mark{background:#ffd2e6;color:#1b1a17}
   .dk-stage:has(.dk-peek.up) .dk-folder{transform:translateX(-50%) scale(.765)}
   .dk-item{width:150px}
   .dk-item .ico img{height:96px}
-  .dk-item .lbl{font-size:8px;margin-top:7px}
+  .dk-item .lbl{font-size:8px;margin-top:7px;max-width:116px}
   .dk-item .lbl b{font-size:7.5px}
   .dk-a{left:0;top:0}
   .dk-b{right:0;top:0}
-  .dk-c{left:0;margin-left:0;top:152px;bottom:auto}
+  .dk-c{left:0;margin-left:0;top:190px;bottom:auto}
   .dk-canvas{margin:10px auto 0;max-width:330px}
   .cv-a{font-size:8px;letter-spacing:.2em}
   .cv-b{font-size:clamp(18px,5.4vw,23px);margin-top:7px}
