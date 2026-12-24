@@ -50,16 +50,18 @@ html[data-theme="dark"] .dk{--bg:#121211;--ink:#efece5;--mut:#8d968f;--line:rgba
 .o3{left:calc(50% + 236px);top:64%;width:116px;transform:rotate(27deg);z-index:2}
 .o4{left:calc(50% + 186px);top:60%;width:146px}
 /* the three files waiting inside, clear of the tab so nothing is sliced by its step */
-.dk-peek{position:absolute;top:23px;width:92px;height:118px;z-index:1;--y:200px;background:var(--card);
-  border:1px solid var(--line);border-radius:2px;box-shadow:0 10px 20px -8px rgba(20,18,12,.28);
+.dk-peek{position:absolute;top:calc(50% - 188px);width:92px;height:118px;z-index:1;--y:200px;background:var(--card);
+  border:1px solid rgba(27,26,23,.2);border-radius:2px;
+  box-shadow:0 12px 24px -10px rgba(20,18,12,.34),0 1px 0 rgba(27,26,23,.06);
   opacity:0;pointer-events:none;
   transform:translateY(var(--y,0)) rotate(var(--r,0deg));cursor:pointer;
   transition:transform .26s cubic-bezier(.2,.85,.25,1),box-shadow .26s ease,opacity .16s ease}
 .dk-peek img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;opacity:.95}
-.dk-peek.p1{left:calc(50% - 168px);top:-14px;--r:-5deg}
-.dk-peek.p2{left:calc(50% - 18px);--r:1.5deg}
-.dk-peek.p3{left:calc(50% + 78px);--r:4deg}
-.dk-peek.up{--y:-40px;z-index:3;opacity:1;box-shadow:0 26px 34px -12px rgba(20,18,12,.34)}
+.dk-peek.p1{left:calc(50% - 168px);top:calc(50% - 198px);--r:-5deg}
+.dk-peek.p2{left:calc(50% - 18px);top:calc(50% - 186px);--r:1.5deg}
+.dk-peek.p3{left:calc(50% + 78px);top:calc(50% - 182px);--r:4deg}
+html[data-theme="dark"] .dk-peek{border-color:rgba(255,255,255,.2)}
+.dk-peek.up{--y:-18px;z-index:3;opacity:1;box-shadow:0 26px 34px -12px rgba(20,18,12,.34)}
 /* the three come out of the folder on hover, and only then */
 @media (hover:hover) and (pointer:fine){
   /* only while the folder is still closed: once the work is laid out,
@@ -67,10 +69,10 @@ html[data-theme="dark"] .dk{--bg:#121211;--ink:#efece5;--mut:#8d968f;--line:rgba
   .dk-stage:not(.is-open).is-hover .dk-peek,
   .dk-stage:not(.is-open):has(.dk-folder:hover) .dk-peek{--y:0;opacity:1;pointer-events:auto}
 }
-.dk-hot{position:absolute;top:23px;height:34px;width:92px;z-index:7;cursor:pointer}
-.dk-hot.h1{left:calc(50% - 168px);top:-14px}
-.dk-hot.h2{left:calc(50% - 18px)}
-.dk-hot.h3{left:calc(50% + 78px)}
+.dk-hot{position:absolute;top:calc(50% - 188px);height:34px;width:92px;z-index:7;cursor:pointer}
+.dk-hot.h1{left:calc(50% - 168px);top:calc(50% - 198px)}
+.dk-hot.h2{left:calc(50% - 18px);top:calc(50% - 186px)}
+.dk-hot.h3{left:calc(50% + 78px);top:calc(50% - 182px)}
 .dk-stage:has(.dk-peek.up) .dk-folder{transform:scale(1.31)}
 /* in the spread state the folder still answers the pointer, it just does not
    hand the cards back up */
