@@ -43,7 +43,7 @@ html[data-theme="dark"] .dk{--bg:#121211;--ink:#efece5;--mut:#8d968f;--line:rgba
 .dk-top-b .dk-eyebrow p{font-size:9px;letter-spacing:.22em}
 
 .dk-stage{position:relative;display:flex;align-items:center;justify-content:center;z-index:4}
-.dk-stage.is-open .dk-peek{opacity:0;transition:opacity .35s ease}
+.dk-stage.is-open .dk-peek,.dk-stage.is-open .dk-peek.up{opacity:0;pointer-events:none;transition:opacity .35s ease}
 .dk-stage.is-open .dk-hot{pointer-events:none}
 .o1{left:calc(50% - 330px);top:57%;width:150px}
 .o2{left:calc(50% + 198px);top:35%;width:112px;transform:rotate(-9deg);z-index:2}
@@ -62,13 +62,19 @@ html[data-theme="dark"] .dk{--bg:#121211;--ink:#efece5;--mut:#8d968f;--line:rgba
 .dk-peek.up{--y:-40px;z-index:3;opacity:1;box-shadow:0 26px 34px -12px rgba(20,18,12,.34)}
 /* the three come out of the folder on hover, and only then */
 @media (hover:hover) and (pointer:fine){
-  .dk-stage.is-hover .dk-peek,.dk-stage:has(.dk-folder:hover) .dk-peek{--y:0;opacity:1;pointer-events:auto}
+  /* only while the folder is still closed: once the work is laid out,
+     hovering or clicking the folder must never bring the cards back */
+  .dk-stage:not(.is-open).is-hover .dk-peek,
+  .dk-stage:not(.is-open):has(.dk-folder:hover) .dk-peek{--y:0;opacity:1;pointer-events:auto}
 }
 .dk-hot{position:absolute;top:23px;height:34px;width:92px;z-index:7;cursor:pointer}
 .dk-hot.h1{left:calc(50% - 168px);top:-14px}
 .dk-hot.h2{left:calc(50% - 18px)}
 .dk-hot.h3{left:calc(50% + 78px)}
 .dk-stage:has(.dk-peek.up) .dk-folder{transform:scale(1.31)}
+/* in the spread state the folder still answers the pointer, it just does not
+   hand the cards back up */
+.dk-stage.is-open.is-hover .dk-folder,.dk-stage.is-open .dk-folder:hover{transform:scale(1.39)}
 .dk-folder{z-index:2;transform:scale(1.34);transform-origin:50% 50%;transition:transform .26s cubic-bezier(.2,.85,.25,1);
   touch-action:none;cursor:pointer}
 /* the line about him, set like a design still being edited on a canvas */
@@ -161,6 +167,7 @@ html[data-theme="dark"] .dk .cv-c mark{background:#ffd2e6;color:#1b1a17}
   .dk-hot.h2{left:calc(50% - 17px)}
   .dk-hot.h3{left:calc(50% + 69px)}
   .dk-stage:has(.dk-peek.up) .dk-folder{transform:translateX(-50%) scale(.765)}
+  .dk-stage.is-open.is-hover .dk-folder,.dk-stage.is-open .dk-folder:hover{transform:translateX(-50%) scale(.815)}
   .dk-item{width:150px}
   .dk-item .ico img{height:96px}
   .dk-item .lbl{font-size:8px;margin-top:7px;max-width:116px}
@@ -281,6 +288,19 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
     });
   };
 
+  /* one click on the folder while the work is out puts all of it back, each
+     section animating into the folder rather than snapping, then the hero
+     returns to its closed state so the next click opens it again. */
+  const putAllBack = () => {
+    const idxs = out.map((v, i) => (v ? i : -1)).filter((i) => i >= 0);
+    if (!idxs.length) {
+      setPhase("rest");
+      return;
+    }
+    idxs.forEach((i, n) => window.setTimeout(() => swallow(i), n * 70));
+    window.setTimeout(() => setPhase("rest"), idxs.length * 70 + 460);
+  };
+
   const takeBackOne = () => {
     const idx = out.lastIndexOf(false);
     if (idx >= 0) emergeOne(idx);
@@ -350,15 +370,15 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
   /* ---------------- pulling one back out of the folder ---------------- */
   const onFolderDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (phase !== "ring") return;
-    const idx = out.lastIndexOf(false);
-    if (idx < 0) return;
-    pull.current = { x0: e.clientX, y0: e.clientY, active: false, idx };
+    /* idx -1 means every section is already out: the pointer can still click
+       the folder to put them all back, it just has nothing left to pull. */
+    pull.current = { x0: e.clientX, y0: e.clientY, active: false, idx: out.lastIndexOf(false) };
     (e.currentTarget as HTMLDivElement).setPointerCapture(e.pointerId);
   };
 
   const onFolderMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const p = pull.current;
-    if (!p) return;
+    if (!p || p.idx < 0) return;
     const dx = e.clientX - p.x0;
     const dy = e.clientY - p.y0;
     const el = itemRefs.current[p.idx];
@@ -389,12 +409,12 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
     const p = pull.current;
     if (!p) return;
     pull.current = null;
-    const el = itemRefs.current[p.idx];
-    if (!el) return;
     if (!p.active) {
-      takeBackOne();
+      putAllBack();
       return;
     }
+    const el = itemRefs.current[p.idx];
+    if (!el) return;
     el.style.zIndex = "";
     const f = folderCentre();
     const c = centreOf(el.getBoundingClientRect());
