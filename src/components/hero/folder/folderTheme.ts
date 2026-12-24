@@ -81,6 +81,21 @@ export const CARD_TARGETS = [
 
 ] as const;
 
+/**
+ * Where the cards sit when they rise out of the folder on hover.
+ *
+ * Their tops stay *below* `bodyTop`, so the whole card sits inside the back
+ * sheet's silhouette: nothing overhangs the folder's left or right edge, and
+ * the card is read as a sheet standing in the pocket between the back sheet and
+ * the front panel, showing only the strip above the lid's top edge (`lidTop`).
+ * Offsets are from the card's layout top (`cardTop`), in folder px.
+ */
+export const PEEK_TARGETS = [
+  { x: -78, y: -32, rotate: -3.4 },
+  { x: 0, y: -42, rotate: 0.6 },
+  { x: 78, y: -30, rotate: 3 },
+] as const;
+
 /** The single spring every part of the interaction shares. */
 export const SPRING = {
   type: "spring",

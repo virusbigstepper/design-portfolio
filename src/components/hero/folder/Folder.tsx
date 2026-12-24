@@ -12,6 +12,8 @@ import {
 export interface FolderProps {
   slots: React.ReactNode[];
   palette: FolderPalette;
+  /** Cards rise out of the pocket (hover). They stay inside the folder's width. */
+  peek?: boolean;
 }
 
 /**
@@ -24,7 +26,7 @@ export interface FolderProps {
  * flattening keeps the lid painted above the cards by z-index no matter how far
  * it tips toward the viewer.
  */
-export default function Folder({ slots, palette }: FolderProps) {
+export default function Folder({ slots, palette, peek = false }: FolderProps) {
   // Namespaced so multiple folders on one page don't share gradient defs.
   const uid = useId().replace(/:/g, "");
   const backFill = `back-${uid}`;
@@ -88,7 +90,7 @@ export default function Folder({ slots, palette }: FolderProps) {
 
         {/* Layer 2 — the slots, sandwiched between the two sheets */}
         <div className="absolute inset-0 z-10">
-          <ProjectPreview slots={slots} />
+          <ProjectPreview slots={slots} peek={peek} />
         </div>
 
         {/* Layer 3 — front panel, conceals the cards at rest */}

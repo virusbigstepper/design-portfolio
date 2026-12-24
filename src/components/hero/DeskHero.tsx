@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import Folder from "@/components/hero/folder/Folder";
 import { MACOS_FOLDER_BLUE, buildPalette } from "@/components/hero/folder/folderTheme";
@@ -43,37 +43,14 @@ html[data-theme="dark"] .dk{--bg:#121211;--ink:#efece5;--mut:#8d968f;--line:rgba
 .dk-top-b .dk-eyebrow p{font-size:9px;letter-spacing:.22em}
 
 .dk-stage{position:relative;display:flex;align-items:center;justify-content:center;z-index:4}
-.dk-stage.is-open .dk-peek,.dk-stage.is-open .dk-peek.up{opacity:0;pointer-events:none;transition:opacity .35s ease}
-.dk-stage.is-open .dk-hot{pointer-events:none}
 .o1{left:calc(50% - 330px);top:57%;width:150px}
 .o2{left:calc(50% + 198px);top:35%;width:112px;transform:rotate(-9deg);z-index:2}
 .o3{left:calc(50% + 236px);top:64%;width:116px;transform:rotate(27deg);z-index:2}
 .o4{left:calc(50% + 186px);top:60%;width:146px}
-/* the three files waiting inside, clear of the tab so nothing is sliced by its step */
-.dk-peek{position:absolute;top:calc(50% - 188px);width:92px;height:118px;z-index:1;--y:200px;background:var(--card);
-  border:1px solid rgba(27,26,23,.2);border-radius:2px;
-  box-shadow:0 12px 24px -10px rgba(20,18,12,.34),0 1px 0 rgba(27,26,23,.06);
-  opacity:0;pointer-events:none;
-  transform:translateY(var(--y,0)) rotate(var(--r,0deg));cursor:pointer;
-  transition:transform .26s cubic-bezier(.2,.85,.25,1),box-shadow .26s ease,opacity .16s ease}
-.dk-peek img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;opacity:.95}
-.dk-peek.p1{left:calc(50% - 168px);top:calc(50% - 198px);--r:-5deg}
-.dk-peek.p2{left:calc(50% - 18px);top:calc(50% - 186px);--r:1.5deg}
-.dk-peek.p3{left:calc(50% + 78px);top:calc(50% - 182px);--r:4deg}
-html[data-theme="dark"] .dk-peek{border-color:rgba(255,255,255,.2)}
-.dk-peek.up{--y:-18px;z-index:3;opacity:1;box-shadow:0 26px 34px -12px rgba(20,18,12,.34)}
-/* the three come out of the folder on hover, and only then */
-@media (hover:hover) and (pointer:fine){
-  /* only while the folder is still closed: once the work is laid out,
-     hovering or clicking the folder must never bring the cards back */
-  .dk-stage:not(.is-open).is-hover .dk-peek,
-  .dk-stage:not(.is-open):has(.dk-folder:hover) .dk-peek{--y:0;opacity:1;pointer-events:auto}
-}
-.dk-hot{position:absolute;top:calc(50% - 188px);height:34px;width:92px;z-index:7;cursor:pointer}
-.dk-hot.h1{left:calc(50% - 168px);top:calc(50% - 198px)}
-.dk-hot.h2{left:calc(50% - 18px);top:calc(50% - 186px)}
-.dk-hot.h3{left:calc(50% + 78px);top:calc(50% - 182px)}
-.dk-stage:has(.dk-peek.up) .dk-folder{transform:scale(1.31)}
+/* the three files now live inside the folder itself (see ProjectPreview):
+   on hover they rise out of the pocket, held between the back sheet and the
+   front panel, and nothing sits loose in the stage. */
+.dk-stage:not(.is-open).is-hover .dk-folder{transform:scale(1.36)}
 /* in the spread state the folder still answers the pointer, it just does not
    hand the cards back up */
 .dk-stage.is-open.is-hover .dk-folder,.dk-stage.is-open .dk-folder:hover{transform:scale(1.39)}
@@ -103,9 +80,6 @@ html[data-theme="dark"] .dk .cv-c mark{background:#ffd2e6;color:#1b1a17}
 .cv-rule{display:block;width:1px;height:22px;margin:18px auto 0;background:var(--line)}
 
 
-  border:1px solid var(--line);border-radius:2px;box-shadow:0 8px 18px rgba(20,18,12,.14);
-  transition:opacity .2s ease, transform .26s cubic-bezier(.2,.85,.25,1);opacity:1}
-.dk-peek.off{opacity:0}
 
 
 /* ---------- the three files that come out of the folder ---------- */
@@ -159,16 +133,6 @@ html[data-theme="dark"] .dk .cv-c mark{background:#ffd2e6;color:#1b1a17}
   .o2{right:2px;top:186px;width:60px}
   .o3{left:16px;top:318px;width:36px}
   .o4{right:12px;top:340px;width:56px}
-  .dk-peek{top:24px;width:62px;height:78px;--y:132px}
-  .dk-peek.p1{left:calc(50% - 96px);top:-4px}
-  .dk-peek.p2{left:calc(50% - 31px)}
-  .dk-peek.p3{left:calc(50% + 34px)}
-  .dk-peek.up{--y:-46px}
-  .dk-hot{top:24px;height:24px;width:62px}
-  .dk-hot.h1{left:calc(50% - 103px);top:-4px}
-  .dk-hot.h2{left:calc(50% - 17px)}
-  .dk-hot.h3{left:calc(50% + 69px)}
-  .dk-stage:has(.dk-peek.up) .dk-folder{transform:translateX(-50%) scale(.765)}
   .dk-stage.is-open.is-hover .dk-folder,.dk-stage.is-open .dk-folder:hover{transform:translateX(-50%) scale(.815)}
   .dk-item{width:150px}
   .dk-item .ico img{height:96px}
@@ -219,7 +183,9 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
   const [phase, setPhase] = useState<"rest" | "ring">("rest");
   const [hover, setHover] = useState(false);
   const [hov, setHov] = useState<number | null>(null);
-  const [peek, setPeek] = useState<number | null>(null);
+  /* The cards rise out of the pocket on hover only. Touch devices have no
+     hover, and tapping the folder opens it, so the peek stays off there. */
+  const [canHover, setCanHover] = useState(false);
 
   const router = useRouter();
   const folderRef = useRef<HTMLDivElement>(null);
@@ -229,6 +195,14 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
   const pull = useRef<{ x0: number; y0: number; active: boolean; idx: number } | null>(null);
 
   const palette = buildPalette(MACOS_FOLDER_BLUE);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(hover:hover) and (pointer:fine)");
+    const sync = () => setCanHover(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   const centreOf = (r: DOMRect) => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
   const folderCentre = () => {
@@ -500,28 +474,6 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
         ))}
 
 
-        {[0, 1, 2].map((i) => (
-          <div
-            key={i}
-            className={`dk-peek p${i + 1}${peek === i ? " up" : ""}${phase === "ring" ? " off" : ""}`}
-            onPointerEnter={() => setPeek(i)}
-            onPointerLeave={() => setPeek((p2) => (p2 === i ? null : p2))}
-            aria-hidden="true"
-          >
-            <img src={SLOT_IMGS[i]} alt="" />
-          </div>
-        ))}
-
-        {[0, 1, 2].map((i) => (
-          <div
-            key={`hot-${i}`}
-            className={`dk-hot h${i + 1}${peek === i ? " up" : ""}`}
-            onPointerEnter={() => setPeek(i)}
-            onPointerLeave={() => setPeek((p2) => (p2 === i ? null : p2))}
-            onClick={openRing}
-          />
-        ))}
-
         <div
           ref={folderRef}
           className="dk-folder"
@@ -539,7 +491,11 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
             animate="closed"
             style={{ perspective: 1200 }}
           >
-            <Folder slots={SLOT_IMGS.map((src, i) => (out[i] ? null : slotNode(src, i))).filter(Boolean) as React.ReactNode[]} palette={palette} />
+            <Folder
+              slots={SLOT_IMGS.map((src, i) => (out[i] ? null : slotNode(src, i))).filter(Boolean) as React.ReactNode[]}
+              palette={palette}
+              peek={canHover && hover && !anyOut}
+            />
           </motion.div>
         </div>
       </div>
