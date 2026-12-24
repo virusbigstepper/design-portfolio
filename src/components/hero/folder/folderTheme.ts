@@ -91,9 +91,9 @@ export const CARD_TARGETS = [
  * Offsets are from the card's layout top (`cardTop`), in folder px.
  */
 export const PEEK_TARGETS = [
-  { x: -78, y: -32, rotate: -3.4 },
-  { x: 0, y: -42, rotate: 0.6 },
-  { x: 78, y: -30, rotate: 3 },
+  { x: -78, y: -54, rotate: -3.4 },
+  { x: 0, y: -62, rotate: 0.6 },
+  { x: 78, y: -52, rotate: 3 },
 ] as const;
 
 /** The single spring every part of the interaction shares. */
