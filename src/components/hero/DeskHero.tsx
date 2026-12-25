@@ -74,10 +74,80 @@ html[data-theme="dark"] .dk{--bg:#121211;--ink:#efece5;--mut:#8d968f;--line:rgba
 .cv-c{margin:8px 0 0;font-family:var(--font-sans);font-size:clamp(14px,1.5vw,20px);letter-spacing:-.01em;color:var(--ink)}
 .cv-c mark{background:#ffd2e6;color:#1b1a17;padding:1px 6px;border-radius:2px}
 html[data-theme="dark"] .dk .cv-c mark{background:#ffd2e6;color:#1b1a17}
-.cv-caret{display:inline-block;width:1.5px;height:.95em;background:var(--acc);vertical-align:-.12em;margin-left:4px;
-  animation:cvblink 1.15s steps(1) infinite}
-@keyframes cvblink{50%{opacity:0}}
+.cv-more{display:inline-flex;align-items:center;gap:7px;margin-left:12px;padding:0;border:0;background:none;
+  font:inherit;font-size:.82em;letter-spacing:.02em;color:var(--acc);cursor:pointer;vertical-align:.06em}
+.cv-more .arw{display:inline-block;transition:transform .2s cubic-bezier(.2,.85,.25,1)}
+.cv-more:hover .arw{transform:translateX(3px)}
+/* ---------- about state: folder away, name right, photo and copy in ---------- */
+/* the sequence: the scene clears, the name slides right, the photo arrives,
+   then the copy. Each step is its own transition, timed in the component. */
+.dk-canvas,.dk-stage{transition:opacity .3s ease,transform .3s ease}
+.dk-hero.clearing .dk-canvas,.dk-hero.clearing .dk-stage{opacity:0;transform:translateY(10px);pointer-events:none}
+.dk-name{transition:transform .55s cubic-bezier(.2,.85,.25,1)}
+.dk-eyebrow{transition:opacity .28s ease}
+.dk-hero.about .dk-eyebrow{opacity:0}
+.dk-about{display:none}
+.dk-hero.about .dk-canvas{display:none}
+.dk-hero.about .dk-stage{display:none}
+.ab-el{opacity:0;transform:translateY(14px);
+  transition:opacity .45s ease,transform .45s cubic-bezier(.2,.85,.25,1)}
+/* the photo turns in from the side, echoing the flip it holds */
+.ab-photo{transform:perspective(1100px) translateY(16px) rotateY(-16deg)}
+.dk-about.ph .ab-photo,.dk-about.cp .ab-el{opacity:1;transform:none}
+.dk-about.cp .ab-el{transition-delay:var(--d,0ms)}
+.dk-hero.about .dk-about{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,4vw,64px);
+  align-items:start;max-width:900px;margin:0 auto;padding:clamp(18px,3vw,40px) 0 0;text-align:left}
+.dk-photo{margin:0;width:100%;max-width:300px;perspective:900px;cursor:pointer}
+.dk-photo .card{position:relative;transform-style:preserve-3d;transition:transform 650ms cubic-bezier(.33,0,.67,1)}
+.dk-photo.flipped .card{transform:rotateY(180deg)}
+.dk-photo img{display:block;width:100%;height:auto;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.dk-photo .back{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.dk-photo .back img{height:100%;object-fit:cover}
+.dk-photo figcaption{margin:10px 0 0;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.dk-about h2{margin:0 0 14px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);font-weight:400}
+.dk-about p.bio{margin:0;font-family:var(--font-serif);font-size:clamp(17px,1.6vw,23px);line-height:1.45;color:var(--ink);max-width:52ch}
+.dk-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;margin:26px 0 0;padding:20px 0 0;
+  border-top:1px solid transparent;transition:border-color .3s ease .2s}
+.dk-about.cp .dk-facts{border-top-color:var(--line)}
+.dk-facts div{margin:0}
+.dk-facts dt{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+.dk-facts dd{margin:0;font-size:13px;line-height:1.5;color:var(--ink)}
+.dk-back{margin:0 0 18px;padding:0;border:0;background:none;font:inherit;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--mut);cursor:pointer}
+.dk-back:hover{color:var(--ink)}
 .cv-rule{display:block;width:1px;height:22px;margin:18px auto 0;background:var(--line)}
+/* the link that opens the about state: an arrow on its own, and the pill with
+   the arrow on a white dot once the pointer is on it. The anchor holds the
+   line's width fixed, so the pill grows out of the arrow into the space to its
+   right instead of pushing the sentence sideways. The pill is a hover state and
+   nothing else, so coming back out of the about state always lands on the arrow. */
+.h-arrow-anchor{position:relative;display:inline-block;width:30px;height:30px;
+  margin-left:14px;vertical-align:middle}
+.h-arrow{position:absolute;left:0;top:0;display:inline-flex;align-items:center;justify-content:center;gap:0;
+  border:0;padding:0 4px;height:30px;border-radius:999px;background-color:rgba(47,91,255,0);color:var(--acc);
+  cursor:pointer;white-space:nowrap;font-family:var(--font-sans);font-size:12px;font-weight:500;letter-spacing:.01em;
+  transition:background-color .2s ease,color .18s ease,
+    padding .3s cubic-bezier(.4,0,.2,1),gap .3s cubic-bezier(.4,0,.2,1)}
+.h-arrow .ic{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex:none;
+  border-radius:50%;background-color:transparent;transition:background-color .2s ease}
+.h-arrow svg{display:block;width:13px;height:13px;flex:none;transform:translateX(.25px)}
+.h-arrow .lbl{display:inline-block;max-width:0;overflow:hidden;white-space:nowrap;
+  transition:max-width .3s cubic-bezier(.4,0,.2,1)}
+/* the pill only exists where a pointer can hover: on a phone the arrow is the
+   control, and a tap goes straight to the about state */
+@media (hover:hover){
+  .h-arrow:hover,.h-arrow:focus-visible{padding:0 13px 0 15px;gap:9px;
+    background-color:var(--acc);color:#fff;outline:none}
+  .h-arrow:hover .lbl,.h-arrow:focus-visible .lbl{max-width:60px}
+  .h-arrow:hover .ic,.h-arrow:focus-visible .ic{background-color:#fff;color:var(--acc)}
+}
+@media (max-width:760px){
+  /* the arrow reads the same size, but the button around it is a 44px target */
+  .h-arrow-anchor{margin-left:10px;width:30px;height:30px}
+  .h-arrow{left:-7px;top:-7px;width:44px;height:44px;padding:0}
+  .h-arrow svg{width:14px;height:14px}
+}
 
 
 
@@ -133,6 +203,13 @@ html[data-theme="dark"] .dk .cv-c mark{background:#ffd2e6;color:#1b1a17}
   .o2{right:2px;top:186px;width:60px}
   .o3{left:16px;top:318px;width:36px}
   .o4{right:12px;top:340px;width:56px}
+  /* the fixed virus mark sits in the bottom-right corner of the viewport, so the
+     copy keeps a gutter on that side and a run of space under the last line */
+  .dk-hero.about .dk-about{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:14px;
+    padding-right:54px;padding-bottom:84px}
+  .dk-photo{max-width:170px}
+  .dk-about p.bio{font-size:15px}
+  .dk-facts{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:18px;padding-top:14px}
   .dk-stage.is-open.is-hover .dk-folder,.dk-stage.is-open .dk-folder:hover{transform:translateX(-50%) scale(.815)}
   .dk-item{width:150px}
   .dk-item .ico img{height:96px}
@@ -182,6 +259,13 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
   const [out, setOut] = useState<boolean[]>([false, false, false]);
   const [phase, setPhase] = useState<"rest" | "ring">("rest");
   const [hover, setHover] = useState(false);
+  /* rest → clearing (scene fades) → name (name slides right) → photo → copy */
+  const [aboutStage, setAboutStage] = useState<"rest" | "clearing" | "name" | "photo" | "copy">("rest");
+  const [nameDx, setNameDx] = useState(0);
+  const nameRef = useRef<HTMLHeadingElement | null>(null);
+  const aboutTimers = useRef<number[]>([]);
+  const inAbout = aboutStage === "name" || aboutStage === "photo" || aboutStage === "copy";
+  const [flipped, setFlipped] = useState(false);
   const [hov, setHov] = useState<number | null>(null);
   /* The cards rise out of the pocket on hover only. Touch devices have no
      hover, and tapping the folder opens it, so the peek stays off there. */
@@ -438,10 +522,70 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
 
   const anyOut = out.some(Boolean);
 
+  /* Where the name has to travel so its right edge lines up with the page's
+     right edge. Measured from the text itself, not the block, because the h1
+     is a full-width box with centred text. */
+  const measureName = () => {
+    const el = nameRef.current;
+    if (!el) return;
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const text = range.getBoundingClientRect();
+    const hero = el.closest(".dk-hero") as HTMLElement | null;
+    if (!hero) return;
+    /* the name goes left, its left edge on the about grid's left edge, so it
+       sits over the photo column instead of travelling to the right. */
+    const hr = hero.getBoundingClientRect();
+    const cs = getComputedStyle(hero);
+    const padL = parseFloat(cs.paddingLeft) || 0;
+    const padR = parseFloat(cs.paddingRight) || 0;
+    const contentW = hr.width - padL - padR;
+    const gridW = Math.min(900, contentW);
+    const gridLeft = hr.left + padL + Math.max(0, (contentW - gridW) / 2);
+    setNameDx(Math.round(gridLeft - text.left));
+  };
+
+  const clearAboutTimers = () => {
+    aboutTimers.current.forEach((t) => window.clearTimeout(t));
+    aboutTimers.current = [];
+  };
+
+  const openAbout = () => {
+    clearAboutTimers();
+    setFlipped(false);
+    measureName();
+    setAboutStage("clearing");
+    aboutTimers.current = [
+      window.setTimeout(() => setAboutStage("name"), 340),
+      window.setTimeout(() => setAboutStage("photo"), 940),
+      window.setTimeout(() => setAboutStage("copy"), 1380),
+    ];
+  };
+
+  const closeAbout = () => {
+    clearAboutTimers();
+    setAboutStage("clearing");
+    aboutTimers.current = [window.setTimeout(() => setAboutStage("rest"), 40)];
+  };
+
+  useEffect(() => () => clearAboutTimers(), []);
+
+  useEffect(() => {
+    if (!inAbout) return;
+    const onResize = () => measureName();
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [inAbout]);
+
   return (
-    <section className={`dk-hero hv-${hv}`}>
+    <section className={`dk-hero hv-${hv}${inAbout ? " about" : ""}${aboutStage === "clearing" ? " clearing" : ""}`}>
       <div className={`dk-top dk-top-${variant}`}>
-        <h1 className="dk-name">
+        <h1
+          className="dk-name"
+          ref={nameRef}
+          style={inAbout && nameDx ? { transform: `translateX(${nameDx}px)` } : undefined}
+        >
           nilesh ranjan<span>.</span>
         </h1>
         <div className="dk-eyebrow">
@@ -461,7 +605,22 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
           </p>
           <p className="cv-c">
             and the <mark>brands</mark> around them
-            <span className="cv-caret" />
+            <span className="h-arrow-anchor">
+              <button
+                type="button"
+                className="h-arrow"
+                onClick={openAbout}
+                aria-label="Know more about me"
+              >
+                <span className="lbl">about me</span>
+                <span className="ic">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M3.5 12h15.5" />
+                    <path d="M13.4 6 19.6 12l-6.2 6" />
+                  </svg>
+                </span>
+              </button>
+            </span>
           </p>
           <p className="cv-status">
             <i /> open to internship opportunities
@@ -520,6 +679,61 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
               peek={canHover && hover && !anyOut}
             />
           </motion.div>
+        </div>
+      </div>
+
+      <div
+        className={
+          "dk-about" +
+          (aboutStage === "photo" || aboutStage === "copy" ? " ph" : "") +
+          (aboutStage === "copy" ? " cp" : "")
+        }
+      >
+        <div>
+          <figure
+            className={"dk-photo ab-el ab-photo" + (flipped ? " flipped" : "")}
+            onClick={() => setFlipped((v) => !v)}
+            aria-label="Flip the photo"
+          >
+            <div className="card">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/personal/nilesh-photo.JPG" alt="Nilesh Ranjan" width={1280} height={1280} />
+              <div className="back">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/images/personal/fav-vagabond.jpg" alt="" />
+              </div>
+            </div>
+            <figcaption>{flipped ? "a favourite of mine" : "that's me · tap to flip"}</figcaption>
+          </figure>
+        </div>
+        <div>
+          <button type="button" className="dk-back ab-el" style={{ "--d": "0ms" } as React.CSSProperties} onClick={closeAbout}>
+            ← back to the work
+          </button>
+          <h2 className="ab-el" style={{ "--d": "70ms" } as React.CSSProperties}>about</h2>
+          <p className="bio ab-el" style={{ "--d": "140ms" } as React.CSSProperties}>
+            I&apos;m Nilesh, a designer in Delhi. Three years of graphic design behind me, a B.Tech in
+            information technology in front of me, and most of what I know learned by making things
+            and putting them in front of people.
+          </p>
+          <dl className="dk-facts">
+            <div className="ab-el" style={{ "--d": "210ms" } as React.CSSProperties}>
+              <dt>tools</dt>
+              <dd>Figma, Photoshop, Illustrator, Canva</dd>
+            </div>
+            <div className="ab-el" style={{ "--d": "280ms" } as React.CSSProperties}>
+              <dt>studying</dt>
+              <dd>B.Tech IT, BPIT, third year</dd>
+            </div>
+            <div className="ab-el" style={{ "--d": "350ms" } as React.CSSProperties}>
+              <dt>experience</dt>
+              <dd>Three years of graphic design; brand identity at Gravity</dd>
+            </div>
+            <div className="ab-el" style={{ "--d": "420ms" } as React.CSSProperties}>
+              <dt>right now</dt>
+              <dd>Open to internship opportunities</dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>
