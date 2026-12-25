@@ -219,6 +219,9 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
     els.forEach((el, i) => {
       if (!el || !out[i]) return;
       el.style.transition = "none";
+      /* a section that was put back is left visibility:hidden by swallow();
+         without this reset the second open renders the cards invisibly */
+      el.style.visibility = "visible";
       el.style.opacity = "0";
       el.style.transform = `translate(${f.x - slotPos.current[i].x}px, ${f.y - slotPos.current[i].y}px) scale(.1)`;
     });
