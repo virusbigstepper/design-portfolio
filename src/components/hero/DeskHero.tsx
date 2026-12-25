@@ -193,6 +193,9 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
   const slotPos = useRef<{ x: number; y: number }[]>([{ x: 0, y: 0 }, { x: 0, y: 0 }, { x: 0, y: 0 }]);
   const drag = useRef<{ i: number; el: HTMLDivElement; x0: number; y0: number; moved: boolean } | null>(null);
   const pull = useRef<{ x0: number; y0: number; active: boolean; idx: number } | null>(null);
+  /* when the last open/close was triggered, so an impatient second tap cannot
+     reverse a toggle that is still animating */
+  const lastToggle = useRef(0);
 
   const palette = buildPalette(MACOS_FOLDER_BLUE);
 
@@ -237,13 +240,28 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase]);
 
+  /* One tap, one toggle. On a phone the tap has to answer immediately: there is
+     no hover fan to sink first, and the 260ms that the desktop needs to put the
+     fan away reads as "nothing happened", which invites a second tap that then
+     closes what the first one just opened. Taps that land while a toggle is
+     still settling are ignored rather than reversing it. */
+  const toggleSettling = () => performance.now() - lastToggle.current < 620;
+
   const openRing = () => {
     if (phase === "ring") return;
+    if (toggleSettling()) return;
+    lastToggle.current = performance.now();
     setHover(false); // the fan sinks back into the folder first
+    const delay = canHover ? 260 : 0;
+    if (delay === 0) {
+      setOut([true, true, true]);
+      setPhase("ring");
+      return;
+    }
     window.setTimeout(() => {
       setOut([true, true, true]);
       setPhase("ring");
-    }, 260);
+    }, delay);
   };
 
   const emergeOne = (i: number) => {
@@ -271,6 +289,8 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
      section animating into the folder rather than snapping, then the hero
      returns to its closed state so the next click opens it again. */
   const putAllBack = () => {
+    if (toggleSettling()) return;
+    lastToggle.current = performance.now();
     const idxs = out.map((v, i) => (v ? i : -1)).filter((i) => i >= 0);
     if (!idxs.length) {
       setPhase("rest");
