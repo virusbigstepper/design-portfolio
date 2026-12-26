@@ -646,11 +646,8 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
     el.style.transform = "none";
     void el.offsetWidth;
     const range = document.createRange();
-    /* measure the NAME only: the doodle under it is a child of the heading and
-       would otherwise drag the measured box down to its own left edge */
-    const parts = [...el.childNodes].filter(
-      (n) => !(n.nodeType === 1 && (n as HTMLElement).classList.contains("ab-squiggle"))
-    );
+    /* measure the name's own text, not the whole heading box */
+    const parts = [...el.childNodes];
     if (parts.length) {
       range.setStartBefore(parts[0]);
       range.setEndAfter(parts[parts.length - 1]);
@@ -798,19 +795,6 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
           style={inAbout && nameDx ? { transform: `translateX(${nameDx}px)` } : undefined}
         >
           nilesh ranjan<span>.</span>
-          {inAbout ? (
-            <>
-              <br />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/doodles/squiggle.png"
-                alt=""
-                aria-hidden="true"
-                className="ab-squiggle"
-                style={nameTextW ? { width: `${nameTextW}px` } : undefined}
-              />
-            </>
-          ) : null}
         </h1>
         </div>
         <div className="dk-canvas">
