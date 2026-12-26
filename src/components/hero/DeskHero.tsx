@@ -69,14 +69,14 @@ html[data-theme="dark"] .dk{--bg:#121211;--ink:#efece5;--mut:#8d968f;--line:rgba
    its handles clear of the word before it, with the same air the box has on
    its right side, instead of the left edge cutting into "designing" */
 .cv-sel{position:relative;display:inline-block;padding:0 3px;margin-left:.34em}
-.cv-sel::after{content:"";position:absolute;inset:-3px -7px;border:1px solid var(--acc);border-radius:1px}
+.cv-sel::after{content:"";position:absolute;inset:-3px -7px -1px;border:1px solid var(--acc);border-radius:1px}
 .hnd{position:absolute;width:5px;height:5px;background:var(--bg);border:1px solid var(--acc);z-index:2}
 /* the handles sit just inside the box's corners: nothing of the box or its
    handles hangs into the line below */
 .hnd.tl{left:-6px;top:-2px}
 .hnd.tr{right:-6px;top:-2px}
-.hnd.bl{left:-6px;bottom:-2px}
-.hnd.br{right:-6px;bottom:-2px}
+.hnd.bl{left:-6px;bottom:-1px}
+.hnd.br{right:-6px;bottom:-1px}
 /* The greeting line above the name: his portrait, then hello, i'm. */
 .hello-pill{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 5px;border-radius:9999px;
   border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 70%,transparent);
@@ -91,7 +91,7 @@ html[data-theme="dark"] .dk{--bg:#121211;--ink:#efece5;--mut:#8d968f;--line:rgba
   .hello-pill img{width:26px;height:26px}
 }
 .hl{margin:8px auto 0;max-width:720px;font-family:var(--font-serif);font-weight:400;letter-spacing:-.02em;
-  line-height:1.34;font-size:clamp(24px,3.2vw,42px);color:var(--ink)}
+  line-height:1.42;font-size:clamp(24px,3.2vw,42px);color:var(--ink)}
 .hl em{font-style:italic}
 .hl mark{background:#ffd2e6;color:#1b1a17;padding:0 6px;border-radius:2px;display:inline-block;line-height:1.04}
 .hl-wrap{position:relative;max-width:760px;margin:0 auto}
