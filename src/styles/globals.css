@@ -2612,3 +2612,20 @@ html.bg-mono:not([data-theme="dark"]) .scene-haze { animation: none; }
 /* About state shows only about: the page's other blocks are taken out of the
    flow while it is open, so there is nothing below it to scroll into. */
 [data-about-hidden] { display: none !important; }
+
+/* The wavy doodle under the name in the about state: the site's own squiggle,
+   as wide as the name itself, following it when the name slides left. */
+.ab-squiggle {
+  display: inline-block;
+  width: 128px;
+  max-width: 100%;
+  height: auto;
+  margin-top: 10px;
+  opacity: 0.8;
+  pointer-events: none;
+  vertical-align: top;
+}
+@media (max-width: 767px) {
+  .ab-squiggle { margin: 8px 0 4px; }
+}
+html[data-theme="dark"] .ab-squiggle { filter: invert(1) brightness(1.6); opacity: 0.65; }

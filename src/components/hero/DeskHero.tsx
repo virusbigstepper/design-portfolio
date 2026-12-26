@@ -272,6 +272,10 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
   const aboutTimers = useRef<number[]>([]);
   const inAbout = aboutStage === "name" || aboutStage === "photo" || aboutStage === "copy";
   const [flipped, setFlipped] = useState(false);
+  /* Where the name's TEXT starts and how wide it is inside its box, so the
+     wavy doodle under it can follow the name rather than the box. */
+  const [nameTextX, setNameTextX] = useState(0);
+  const [nameTextW, setNameTextW] = useState(0);
   const [hov, setHov] = useState<number | null>(null);
   /* The cards rise out of the pocket on hover only. Touch devices have no
      hover, and tapping the folder opens it, so the peek stays off there. */
@@ -548,8 +552,20 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
     el.style.transform = "none";
     void el.offsetWidth;
     const range = document.createRange();
-    range.selectNodeContents(el);
+    /* measure the NAME only: the doodle under it is a child of the heading and
+       would otherwise drag the measured box down to its own left edge */
+    const parts = [...el.childNodes].filter(
+      (n) => !(n.nodeType === 1 && (n as HTMLElement).classList.contains("ab-squiggle"))
+    );
+    if (parts.length) {
+      range.setStartBefore(parts[0]);
+      range.setEndAfter(parts[parts.length - 1]);
+    } else {
+      range.selectNodeContents(el);
+    }
     const text = range.getBoundingClientRect();
+    setNameTextX(Math.round(text.left - el.getBoundingClientRect().left));
+    setNameTextW(Math.round(text.width));
     el.style.transform = applied;
     el.style.transition = appliedTransition;
     const hero = el.closest(".dk-hero") as HTMLElement | null;
@@ -650,6 +666,19 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
           style={inAbout && nameDx ? { transform: `translateX(${nameDx}px)` } : undefined}
         >
           nilesh ranjan<span>.</span>
+          {inAbout ? (
+            <>
+              <br />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/doodles/squiggle.png"
+                alt=""
+                aria-hidden="true"
+                className="ab-squiggle"
+                style={nameTextW ? { width: `${nameTextW}px` } : undefined}
+              />
+            </>
+          ) : null}
         </h1>
         <div className="dk-eyebrow">
           <p>portfolio — 2025</p>
