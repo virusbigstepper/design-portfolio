@@ -29,6 +29,105 @@ export type HeaderVariant = "plain" | "pill" | "pillOnScroll";
    the circular button; "button" is the circular button on its own. */
 export type MailMode = "text" | "both" | "button";
 
+/* MOCK: the divided navbar - monogram circle, one pill of section links, a
+   filled mail circle on its own. "tone" is how much of it goes blue. */
+export type NavTone = "default" | "blueBar" | "bluePill";
+
+const NAV_LINKS: { label: string; href: string; icon: "folder" | "book" | "spark" | "grid" }[] = [
+  { label: "work", href: "/selected-work", icon: "folder" },
+  { label: "read", href: "/read/random-thoughts", icon: "book" },
+  { label: "make", href: "/make/process", icon: "spark" },
+  { label: "archive", href: "/archive", icon: "grid" },
+];
+
+function NavIcon({ name }: { name: "folder" | "book" | "spark" | "grid" }) {
+  const common = {
+    width: 14,
+    height: 14,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.7,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    "aria-hidden": true,
+  };
+  if (name === "folder")
+    return (
+      <svg {...common}>
+        <path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.5h7A1.5 1.5 0 0 1 19 10v7a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 3 17z" />
+      </svg>
+    );
+  if (name === "book")
+    return (
+      <svg {...common}>
+        <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 1 4 17.5z" />
+        <path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5A1.5 1.5 0 0 0 20 17.5z" />
+      </svg>
+    );
+  if (name === "spark")
+    return (
+      <svg {...common}>
+        <path d="M12 3.5v4M12 16.5v4M3.5 12h4M16.5 12h4M6.2 6.2l2.6 2.6M15.2 15.2l2.6 2.6M17.8 6.2l-2.6 2.6M8.8 15.2l-2.6 2.6" />
+      </svg>
+    );
+  return (
+    <svg {...common}>
+      <rect x="4" y="4" width="6.6" height="6.6" rx="1.2" />
+      <rect x="13.4" y="4" width="6.6" height="6.6" rx="1.2" />
+      <rect x="4" y="13.4" width="6.6" height="6.6" rx="1.2" />
+      <rect x="13.4" y="13.4" width="6.6" height="6.6" rx="1.2" />
+    </svg>
+  );
+}
+
+/* MOCK: the divided bar. Three pieces: the monogram in a circle, one pill
+   holding the section links each with a small line icon (plus the theme,
+   music and resume controls after a hairline), and the filled mail circle. */
+export function DividedBar({ tone = "default" }: { tone?: NavTone }) {
+  const blueBar = tone === "blueBar";
+  return (
+    <header
+      className={
+        "sticky top-0 z-50 px-[var(--spacing-page-x)] py-3 lg:px-[var(--spacing-page-x-lg)] " +
+        (blueBar ? "nav-blue-bar" : "bg-[var(--color-bg)]")
+      }
+    >
+      <div className="flex items-center justify-between gap-3">
+        <a href="/" className="nav-circle interactive" aria-label="Nilesh Ranjan, home">
+          nr
+        </a>
+        <div className={"nav-pill " + (tone !== "default" ? "nav-blue-pill" : "")}>
+          {NAV_LINKS.map((l) => (
+            <a key={l.label} href={l.href} className="nav-link interactive">
+              <NavIcon name={l.icon} />
+              <span>{l.label}</span>
+            </a>
+          ))}
+          <span className="nav-sep" aria-hidden="true" />
+          <ThemeToggle />
+          <HeaderMusicControl iconOnly />
+          <a
+            href="/Nilesh%20Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="View resume (PDF)"
+            className="nav-link interactive"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M6 3.5h7l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1z" />
+              <path d="M13 3.5v5h5" />
+            </svg>
+            <span>cv</span>
+          </a>
+        </div>
+        <MailButton />
+      </div>
+    </header>
+  );
+}
+
 /* MOCK: circular mail button, the site's accent blue, envelope glyph. */
 function MailButton() {
   return (

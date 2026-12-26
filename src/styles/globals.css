@@ -2680,3 +2680,63 @@ html[data-theme="dark"] .mail-btn { color: #0d0d10; }
   transform: rotate(-9deg);
 }
 html[data-theme="dark"] .ab-doodle { filter: invert(1) brightness(1.6); opacity: 0.6; }
+
+/* MOCK: divided navbar. Monogram circle, one pill of links, mail circle. */
+.nav-circle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; flex: none; border-radius: 9999px;
+  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+  font-family: var(--font-display); font-size: 15px; letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+.nav-pill {
+  display: flex; align-items: center; gap: 18px;
+  padding: 9px 18px; border-radius: 9999px;
+  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+  box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 8px 22px rgba(0,0,0,.04);
+  min-width: 0;
+}
+.nav-link {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 12px; letter-spacing: .01em;
+  color: var(--color-text-secondary);
+}
+.nav-link:hover { color: var(--color-text-primary); }
+.nav-sep { width: 1px; height: 16px; background: var(--color-border); flex: none; }
+@media (max-width: 767px) {
+  .nav-pill { gap: 12px; padding: 8px 12px; }
+  .nav-link span { display: none; }
+}
+.nav-blue-bar { background: var(--color-accent); }
+.nav-blue-bar .nav-circle,
+.nav-blue-bar .nav-pill {
+  background: color-mix(in srgb, #fff 14%, transparent);
+  border-color: color-mix(in srgb, #fff 28%, transparent);
+  box-shadow: none;
+}
+.nav-blue-bar .nav-circle,
+.nav-blue-bar .nav-link,
+.nav-blue-bar .nav-link:hover { color: #fff; }
+.nav-blue-bar .nav-sep { background: color-mix(in srgb, #fff 34%, transparent); }
+.nav-blue-pill { background: var(--color-accent); border-color: transparent; }
+.nav-blue-pill .nav-link,
+.nav-blue-pill .nav-link:hover { color: #fff; }
+.nav-blue-pill .nav-sep { background: color-mix(in srgb, #fff 34%, transparent); }
+
+/* MOCK: the wavy doodle under the name in the about state, the site's own
+   squiggle, sitting on the name's left edge. */
+.ab-squiggle {
+  display: inline-block;
+  width: 128px;
+  height: auto;
+  margin-top: 10px;
+  opacity: 0.8;
+  pointer-events: none;
+  vertical-align: top;
+}
+@media (max-width: 767px) {
+  .ab-squiggle { width: 96px; margin: 10px 0 4px; }
+}
+html[data-theme="dark"] .ab-squiggle { filter: invert(1) brightness(1.6); opacity: 0.65; }

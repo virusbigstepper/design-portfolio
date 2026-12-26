@@ -26,7 +26,7 @@ import { useAudio } from "./AudioProvider";
  * title/artist are hidden and only the glyph remains, so the header never
  * overflows.
  */
-export function HeaderMusicControl() {
+export function HeaderMusicControl({ iconOnly = false }: { iconOnly?: boolean }) {
   const { track, playing, toggle } = useAudio();
 
   const isIdle = track === null;
@@ -42,32 +42,38 @@ export function HeaderMusicControl() {
       onClick={toggle}
       aria-label={label}
       aria-pressed={playing}
-      className="group flex items-center gap-1.5 type-label text-[var(--color-text-secondary)] hover:text-[var(--color-accent)] interactive max-w-[9rem] sm:max-w-[11rem] focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] focus-visible:outline-offset-2 focus-visible:rounded-sm"
+      className={
+        "group flex items-center gap-1.5 type-label interactive " +
+        (iconOnly
+          ? "text-current "
+          : "text-[var(--color-text-secondary)] hover:text-[var(--color-accent)] ") +
+        "max-w-[9rem] sm:max-w-[11rem] focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] focus-visible:outline-offset-2 focus-visible:rounded-sm"
+      }
     >
       {isIdle ? (
         <>
           <NoteIcon />
-          <span className="hidden sm:inline truncate">play music</span>
+          {!iconOnly && <span className="hidden sm:inline truncate">play music</span>}
         </>
       ) : playing ? (
         <>
           <PauseIcon />
-          <span className="hidden sm:flex sm:flex-col sm:items-start leading-tight min-w-0">
+          {!iconOnly && (<span className="hidden sm:flex sm:flex-col sm:items-start leading-tight min-w-0">
             <span className="truncate">{track.title}</span>
             <span className="truncate type-micro text-[var(--color-text-muted)] max-h-0 overflow-hidden opacity-0 group-hover:max-h-4 group-hover:opacity-100 group-focus-visible:max-h-4 group-focus-visible:opacity-100 transition-[max-height,opacity] duration-150">
               {track.artist}
             </span>
-          </span>
+          </span>)}
         </>
       ) : (
         <>
           <PlayIcon />
-          <span className="hidden sm:flex sm:flex-col sm:items-start leading-tight min-w-0">
+          {!iconOnly && (<span className="hidden sm:flex sm:flex-col sm:items-start leading-tight min-w-0">
             <span className="truncate">{track.title}</span>
             <span className="truncate type-micro text-[var(--color-text-muted)] max-h-0 overflow-hidden opacity-0 group-hover:max-h-4 group-hover:opacity-100 group-focus-visible:max-h-4 group-focus-visible:opacity-100 transition-[max-height,opacity] duration-150">
               {track.artist}
             </span>
-          </span>
+          </span>)}
         </>
       )}
     </button>

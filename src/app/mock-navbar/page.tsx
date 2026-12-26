@@ -1,5 +1,5 @@
 import { Grid, GridSection } from "@/components/layout/Grid";
-import { StickyHeader, type HeaderVariant, type MailMode } from "@/components/layout/Header";
+import { StickyHeader, DividedBar, type HeaderVariant, type MailMode, type NavTone } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SelectedWork } from "@/components/work/SelectedWork";
 import { DeskHero } from "@/components/hero/DeskHero";
@@ -13,15 +13,17 @@ import { Epigraph } from "@/components/layout/Epigraph";
 export default async function MockNavbar({
   searchParams,
 }: {
-  searchParams: Promise<{ v?: string; m?: string }>;
+  searchParams: Promise<{ v?: string; m?: string; n?: string; t?: string }>;
 }) {
-  const { v, m } = await searchParams;
+  const { v, m, n, t } = await searchParams;
+  const divided = n === "divided";
+  const tone: NavTone = t === "blueBar" ? "blueBar" : t === "bluePill" ? "bluePill" : "default";
   const variant: HeaderVariant = v === "b" ? "pillOnScroll" : "pill";
   const mail: MailMode = m === "button" ? "button" : m === "both" ? "both" : "text";
 
   return (
     <>
-      <StickyHeader variant={variant} mail={mail} />
+      {divided ? <DividedBar tone={tone} /> : <StickyHeader variant={variant} mail={mail} />}
       <DeskHero />
       <Grid>
         <GridSection>
