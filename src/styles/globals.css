@@ -2629,3 +2629,8 @@ html.bg-mono:not([data-theme="dark"]) .scene-haze { animation: none; }
   .ab-squiggle { margin: 8px 0 4px; }
 }
 html[data-theme="dark"] .ab-squiggle { filter: invert(1) brightness(1.6); opacity: 0.65; }
+/* the about state's socials, the same accounts the footer already links to,
+   in the facts list. */
+.dk-socials { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.dk-socials a { color: var(--color-text-secondary); text-decoration: none; }
+.dk-socials a:hover { color: var(--color-accent-text); text-decoration: underline; text-underline-offset: 3px; }
