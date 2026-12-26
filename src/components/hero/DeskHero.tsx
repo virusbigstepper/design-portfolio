@@ -98,13 +98,13 @@ html[data-theme="dark"] .dk{--bg:#121211;--ink:#efece5;--mut:#8d968f;--line:rgba
 .hl em{font-style:italic}
 .hl mark{background:#ffd2e6;color:#1b1a17;padding:0 6px;border-radius:2px;display:inline-block;line-height:1.04}
 .hl-wrap{position:relative;max-width:760px;margin:0 auto}
-.hl-wrap .h-arrow-anchor{display:inline-block;vertical-align:baseline;margin-left:6px}
+.hl-wrap .h-arrow-anchor{display:inline-block;vertical-align:baseline;margin-left:13px}
 .hl-sub{margin:10px auto 0;max-width:640px;font-family:var(--font-sans);font-size:clamp(12px,1.35vw,16px);
   letter-spacing:-.005em;color:var(--mut)}
 @media (max-width:760px){
   .hl{font-size:clamp(18px,4.9vw,24px);line-height:1.7}
   .hl .cv-sel::after{inset:-6px 1px -6px -6px}
-  .hl .h-arrow-anchor{margin-left:6px}
+  .hl .h-arrow-anchor{margin-left:13px}
   .hl-sub{font-size:12px;max-width:330px}
 }
 .cv-c{margin:8px 0 0;font-family:var(--font-sans);font-size:clamp(14px,1.5vw,20px);letter-spacing:-.01em;color:var(--ink)}
@@ -164,35 +164,35 @@ html[data-theme="dark"] .dk .cv-c mark{background:#ffd2e6;color:#1b1a17}
    line's width fixed, so the pill grows out of the arrow into the space to its
    right instead of pushing the sentence sideways. The pill is a hover state and
    nothing else, so coming back out of the about state always lands on the arrow. */
-/* the arrow is part of the sentence: a 14px inline box that starts 6px after the
+/* the arrow is part of the sentence: a 14px inline box that starts 13px after the
    full stop, its centre on the x-height of that last line. The button inside is
    only a hit area, so it can never push the arrow out to the right edge. */
 .h-arrow-anchor{position:relative;display:inline-block;width:14px;height:.48em;
-  margin-left:6px;vertical-align:baseline}
+  margin-left:13px;vertical-align:baseline}
 .h-arrow{position:absolute;left:-8px;top:50%;transform:translateY(-50%);
   display:inline-flex;align-items:center;justify-content:center;gap:0;
-  border:0;padding:0 4px;height:30px;border-radius:999px;background-color:rgba(47,91,255,0);color:var(--acc);
+  border:0;padding:0 3px;height:36px;border-radius:999px;background-color:rgba(47,91,255,0);color:var(--acc);
   cursor:pointer;white-space:nowrap;font-family:var(--font-sans);font-size:12px;font-weight:500;letter-spacing:.01em;
   transition:background-color .2s ease,color .18s ease,
     padding .3s cubic-bezier(.4,0,.2,1),gap .3s cubic-bezier(.4,0,.2,1)}
-.h-arrow .ic{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex:none;
+.h-arrow .ic{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;flex:none;
   border-radius:50%;background-color:transparent;transition:background-color .2s ease}
-.h-arrow svg{display:block;width:13px;height:13px;flex:none;transform:translateX(.25px)}
+.h-arrow svg{display:block;width:20px;height:20px;flex:none;transform:translateX(.25px)}
 .h-arrow .lbl{display:inline-block;max-width:0;overflow:hidden;white-space:nowrap;
   transition:max-width .3s cubic-bezier(.4,0,.2,1)}
 /* the pill only exists where a pointer can hover: on a phone the arrow is the
    control, and a tap goes straight to the about state */
 @media (hover:hover){
-  .h-arrow:hover,.h-arrow:focus-visible{padding:0 13px 0 15px;gap:9px;
+  .h-arrow:hover,.h-arrow:focus-visible{padding:0 12px 0 12px;gap:9px;
     background-color:var(--acc);color:#fff;outline:none}
   .h-arrow:hover .lbl,.h-arrow:focus-visible .lbl{max-width:60px}
   .h-arrow:hover .ic,.h-arrow:focus-visible .ic{background-color:#fff;color:var(--acc)}
 }
 @media (max-width:760px){
   /* the arrow reads the same size, but the button around it is a 44px target */
-  .h-arrow-anchor{margin-left:6px;width:14px;height:.48em}
-  .h-arrow{left:-15px;top:50%;width:44px;height:44px;padding:0}
-  .h-arrow svg{width:14px;height:14px}
+  .h-arrow-anchor{margin-left:13px;width:14px;height:.48em}
+  .h-arrow{left:-13px;top:50%;width:44px;height:44px;padding:0}
+  .h-arrow svg{width:18px;height:18px}
 }
 
 
