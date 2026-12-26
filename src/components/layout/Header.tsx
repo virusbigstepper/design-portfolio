@@ -18,6 +18,7 @@ import { useEffect, useState } from "react";
 import { HeaderMusicControl } from "@/components/audio/HeaderMusicControl";
 import { Grid, GridSection } from "@/components/layout/Grid";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
+import { VirusMark } from "@/components/layout/VirusMark";
 
 /* MOCK: the bar as a floating pill. "plain" is the live bar; "pill" is the
    pill all the time; "pillOnScroll" keeps the plain bar over the hero and
@@ -94,9 +95,7 @@ export function DividedBar({ tone = "default" }: { tone?: NavTone }) {
       }
     >
       <div className="flex items-center justify-between gap-3">
-        <a href="/" className="nav-circle interactive" aria-label="Nilesh Ranjan, home">
-          nr
-        </a>
+        <VirusMark inline hint="virusbigstepper" />
         <div className={"nav-pill " + (tone !== "default" ? "nav-blue-pill" : "")}>
           {NAV_LINKS.map((l) => (
             <a key={l.label} href={l.href} className="nav-link interactive">
