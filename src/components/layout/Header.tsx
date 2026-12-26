@@ -96,7 +96,7 @@ export function DividedBar({
     <header
       className={
         "sticky top-0 z-50 px-[var(--spacing-page-x)] py-3 lg:px-[var(--spacing-page-x-lg)] " +
-        (blueBar ? "nav-blue-bar" : "bg-[var(--color-bg)]")
+        (blueBar ? "nav-blue-bar" : "")
       }
     >
       <div className="flex items-center justify-center gap-3">
