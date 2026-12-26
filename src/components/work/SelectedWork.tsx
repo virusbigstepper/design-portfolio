@@ -191,13 +191,34 @@ export function SelectedWork() {
         structural to the two compositions and cannot close without forcing a
         shared aspect ratio.
       */}
-      {/* Carousels — four slides in one justified band, the same shape as
-          the visual archive below. */}
+      {/*
+        Visual archive — 02, after the brand book, and a strip rather than an
+        equal half. Same six pieces in one row at roughly half the height, so
+        the client projects carry the weight and the personal work reads as
+        range.
+      */}
+      <div className="grid-row-line">
+        <Reveal className="px-[var(--spacing-page-x)] lg:px-[var(--spacing-page-x-lg)] py-6 lg:py-8">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(168px,0.85fr)_5fr] gap-6 lg:gap-4 items-start">
+            <ProjectText
+              number="02"
+              title="visual archive"
+              category={visualArchive.category}
+              description="client work and personal work, side by side."
+              route={visualArchive.route}
+              linkLabel="explore"
+            />
+            <ArchiveGallery bands={[homepageArchive]} />
+          </div>
+        </Reveal>
+      </div>
+      {/* Carousels — 03, last, four slides in one justified band, the same
+          shape as the visual archive above. */}
       <div className="grid-row-line">
         <Reveal className="px-[var(--spacing-page-x)] lg:px-[var(--spacing-page-x-lg)] py-6 lg:py-8">
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(168px,0.85fr)_3fr] gap-6 lg:gap-4 items-start">
             <ProjectText
-              number="02"
+              number="03"
               title="social media carousels"
               category={gravityCarousels.category}
               description="one idea, said properly, one slide at a time."
@@ -234,26 +255,6 @@ export function SelectedWork() {
         </Reveal>
       </div>
 
-      {/*
-        Visual archive — second, and a strip rather than an equal half. Same six
-        pieces in one row at roughly half the height, so the two client projects
-        carry the weight and the personal work reads as range.
-      */}
-      <div className="grid-row-line">
-        <Reveal className="px-[var(--spacing-page-x)] lg:px-[var(--spacing-page-x-lg)] py-6 lg:py-8">
-          <div className="grid grid-cols-1 lg:grid-cols-[minmax(168px,0.85fr)_5fr] gap-6 lg:gap-4 items-start">
-            <ProjectText
-              number="03"
-              title="visual archive"
-              category={visualArchive.category}
-              description="client work and personal work, side by side."
-              route={visualArchive.route}
-              linkLabel="explore"
-            />
-            <ArchiveGallery bands={[homepageArchive]} />
-          </div>
-        </Reveal>
-      </div>
     </section>
   );
 }

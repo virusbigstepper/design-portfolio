@@ -280,7 +280,6 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
      can sit on the text's left edge rather than the box's. */
   const [nameTextX, setNameTextX] = useState(0);
   const [nameTextW, setNameTextW] = useState(0);
-  const [cycleKey, setCycleKey] = useState(0);
   const [hov, setHov] = useState<number | null>(null);
   /* The cards rise out of the pocket on hover only. Touch devices have no
      hover, and tapping the folder opens it, so the peek stays off there. */
@@ -292,6 +291,13 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
   const slotPos = useRef<{ x: number; y: number }[]>([{ x: 0, y: 0 }, { x: 0, y: 0 }, { x: 0, y: 0 }]);
   const drag = useRef<{ i: number; el: HTMLDivElement; x0: number; y0: number; moved: boolean } | null>(null);
   const pull = useRef<{ x0: number; y0: number; active: boolean; idx: number } | null>(null);
+  /* Which gesture last pressed the folder, and what the stage was doing at that
+     moment. A phone can deliver an extra pointerup (and the compatibility
+     events around it) for one tap, and each stray up used to toggle the stage
+     again, so the folder opened and shut in the same gesture. Only a pointerup
+     that belongs to a pointerdown on the folder can change anything, and a
+     gesture that opened the folder can never also close it. */
+  const press = useRef<{ id: number; opened: boolean } | null>(null);
   /* when the last open/close was triggered, so an impatient second tap cannot
      reverse a toggle that is still animating */
   const lastToggle = useRef(0);
@@ -467,6 +473,7 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
 
   /* ---------------- pulling one back out of the folder ---------------- */
   const onFolderDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    press.current = { id: e.pointerId, opened: false };
     if (phase !== "ring") return;
     /* idx -1 means every section is already out: the pointer can still click
        the folder to put them all back, it just has nothing left to pull. */
@@ -499,7 +506,12 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
     el.style.transform = `translate(${f.x - s.x + dx}px, ${f.y - s.y + dy}px) scale(1)`;
   };
 
-  const onFolderUp = () => {
+  const onFolderUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    const pressed = press.current;
+    press.current = null;
+    /* an up with no down of its own on the folder, or the up that already
+       opened it, changes nothing */
+    if (!pressed || pressed.id !== e.pointerId) return;
     if (phase === "rest") {
       openRing();
       return;
@@ -617,32 +629,17 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
 
   useEffect(() => () => clearAboutTimers(), []);
 
-  /* The about photo cycles through his favourites while the about state is
-     open: one every FAV_MS, caption and all, looping. It starts on a
-     favourite so the egg is visible without a tap, stops when he leaves, and
-     a tap flips straight away and restarts the clock from there. Under
-     reduced motion it holds one favourite and lets him tap through them
-     himself. */
+  /* His photo is the resting state. Nothing flips on its own: a click shows one
+     of his favourites with its caption, the next click goes back to the photo,
+     and the click after that picks a fresh favourite. The favourites are warmed
+     while about is open so the first flip never stutters. */
   useEffect(() => {
     if (!inAbout) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduce) setFlipped(true);
-    /* warm every favourite so the first pass never stutters */
     FAV_CLIPS.forEach((f) => {
       if (f.img) { const i = new window.Image(); i.src = f.img; }
       else if (f.v) { const v = document.createElement("video"); v.preload = "auto"; v.muted = true; v.src = f.v; }
     });
   }, [inAbout]);
-
-  useEffect(() => {
-    if (!inAbout) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = window.setInterval(() => {
-      setFavIdx((i) => (i + 1) % FAV_CLIPS.length);
-      setFlipped(true);
-    }, 3000);
-    return () => window.clearInterval(t);
-  }, [inAbout, cycleKey]);
 
   /* MOCK: while the about state is open the rest of the page is out of the
      way, so scrolling inside about never turns up the quote or the work.
@@ -670,12 +667,21 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
     }
   }, [inAbout]);
 
+  /* One click, one state: photo → a favourite → photo → a different favourite.
+     The pick is random each time it enters the favourite state, never the same
+     one twice in a row. */
   const tapPhoto = () => {
-    setFlipped((v) => {
-      if (!v) setFavIdx((i) => (i + 1) % FAV_CLIPS.length);
-      return !v;
+    if (flipped) {
+      setFlipped(false);
+      return;
+    }
+    setFavIdx((i) => {
+      if (FAV_CLIPS.length < 2) return i;
+      let n = i;
+      while (n === i) n = Math.floor(Math.random() * FAV_CLIPS.length);
+      return n;
     });
-    setCycleKey((k) => k + 1);
+    setFlipped(true);
   };
 
   useEffect(() => {
@@ -768,8 +774,8 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
               itemRefs.current[i] = el;
             }}
             className={`dk-item ${f.cls}${hov === i ? " on" : ""}${hov !== null && hov !== i ? " dim" : ""}`}
-            onPointerEnter={() => setHov(i)}
-            onPointerLeave={() => setHov((h) => (h === i ? null : h))}
+            onPointerEnter={(e) => { if (e.pointerType === "mouse") setHov(i); }}
+            onPointerLeave={(e) => { if (e.pointerType === "mouse") setHov((h) => (h === i ? null : h)); }}
             onPointerDown={(e) => onItemDown(e, i)}
             onPointerMove={onItemMove}
             onPointerUp={onItemUp}
@@ -790,8 +796,8 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
         <div
           ref={folderRef}
           className="dk-folder"
-          onPointerEnter={() => setHover(true)}
-          onPointerLeave={() => setHover(false)}
+          onPointerEnter={(e) => { if (e.pointerType === "mouse") setHover(true); }}
+          onPointerLeave={(e) => { if (e.pointerType === "mouse") setHover(false); }}
           onPointerDown={onFolderDown}
           onPointerMove={onFolderMove}
           onPointerUp={onFolderUp}

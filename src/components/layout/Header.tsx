@@ -14,6 +14,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 import { HeaderMusicControl } from "@/components/audio/HeaderMusicControl";
 import { Grid, GridSection } from "@/components/layout/Grid";
@@ -102,10 +103,10 @@ export function DividedBar({
         <VirusMark inline hint={hint} />
         <div className={"nav-pill " + (tone === "bluePill" ? "nav-blue-pill" : "")}>
           {NAV_LINKS.map((l) => (
-            <a key={l.label} href={l.href} className="nav-link interactive">
+            <Link key={l.label} href={l.href} className="nav-link interactive">
               <NavIcon name={l.icon} />
               <span>{l.label}</span>
-            </a>
+            </Link>
           ))}
           <span className="nav-sep" aria-hidden="true" />
           <ThemeToggle />

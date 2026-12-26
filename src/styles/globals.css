@@ -2709,7 +2709,11 @@ html[data-theme="dark"] .ab-doodle { filter: invert(1) brightness(1.6); opacity:
   /* MOCK: on a phone the words stay and the icons go - a folder or a sparkle
      says nothing, the word does. The toggle and the note stay as glyphs, and
      cv stays a glyph too because four words is all the row has room for. */
-  .nav-pill { gap: 9px; padding: 8px 11px; }
+  /* Room to hit each control with a thumb: 44px targets, and enough air
+     between them that a thumb never lands on the neighbour. */
+  .nav-pill { gap: 14px; padding: 4px 12px; }
+  .nav-pill > button,
+  .nav-pill > .nav-link { min-width: 44px; min-height: 44px; justify-content: center; }
   .nav-link { gap: 0; font-size: 11px; flex: none; }
   .nav-link svg { display: none; }
   .nav-link span { display: inline; }

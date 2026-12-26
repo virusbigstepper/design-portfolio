@@ -12,13 +12,15 @@
  *   "placeholder-landscape" | "placeholder-square"  — awaiting real assets
  *   "carousels"                                     — existing carousel covers
  *   "archive"                                       — existing archive artwork
+ *   "brandbook"                                     — the identity book's cover and first pages
  */
 
 export type PreviewKind =
   | "placeholder-landscape"
   | "placeholder-square"
   | "carousels"
-  | "archive";
+  | "archive"
+  | "brandbook";
 
 export interface SelectedWorkEntry {
   number: string;
@@ -58,9 +60,8 @@ const allSelectedWork: SelectedWorkEntryInternal[] = [
     year: "2026",
     description: "Identity exploration and visual direction for Gravity.",
     route: "/work/gravity-identity",
-    hidden: true,
-    preview: "placeholder-square",
-    previewLabel: "gravity identity — awaiting assets",
+    preview: "brandbook",
+    previewLabel: "gravity brand book",
   },
   {
     number: "03",

@@ -85,6 +85,24 @@ function Preview({
       );
     }
 
+    case "brandbook":
+      // The identity book's own pages: cover, mark, primary colour. Same three
+      // the homepage shows, so the book reads the same in both places.
+      return (
+        <div className="grid grid-cols-3 gap-2 lg:gap-2.5 w-full">
+          {["cover", "mark", "colour-primary"].map((page) => (
+            <div key={page} className="art-plate overflow-hidden">
+              <img
+                src={`/images/gravity-brand-book/${page}.png`}
+                alt={`Gravity brand book — ${page}`}
+                className="w-full h-auto"
+                loading="lazy"
+              />
+            </div>
+          ))}
+        </div>
+      );
+
     case "placeholder-square":
       return <Placeholder label={label} aspectRatio="1/1" className="w-full" />;
 
