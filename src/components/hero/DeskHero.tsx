@@ -68,15 +68,15 @@ html[data-theme="dark"] .dk{--bg:#121211;--ink:#efece5;--mut:#8d968f;--line:rgba
 /* the selection box hugs its own words only: the left margin holds the box and
    its handles clear of the word before it, with the same air the box has on
    its right side, instead of the left edge cutting into "designing" */
-.cv-sel{position:relative;display:inline-block;padding:0 3px;margin-left:.34em}
-.cv-sel::after{content:"";position:absolute;inset:-3px -7px -1px;border:1px solid var(--acc);border-radius:1px}
+.cv-sel{position:relative;display:inline-block;padding:0 2px;margin-left:.34em}
+.cv-sel::after{content:"";position:absolute;inset:-3px 1px -1px 1px;border:1px solid var(--acc);border-radius:1px}
 .hnd{position:absolute;width:5px;height:5px;background:var(--bg);border:1px solid var(--acc);z-index:2}
 /* the handles sit just inside the box's corners: nothing of the box or its
    handles hangs into the line below */
-.hnd.tl{left:-6px;top:-2px}
-.hnd.tr{right:-6px;top:-2px}
-.hnd.bl{left:-6px;bottom:-1px}
-.hnd.br{right:-6px;bottom:-1px}
+.hnd.tl{left:3px;top:-1px}
+.hnd.tr{right:3px;top:-1px}
+.hnd.bl{left:3px;bottom:1px}
+.hnd.br{right:3px;bottom:1px}
 /* The greeting line above the name: his portrait, then hello, i'm. */
 .hello-pill{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 5px;border-radius:9999px;
   border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 70%,transparent);
@@ -95,13 +95,13 @@ html[data-theme="dark"] .dk{--bg:#121211;--ink:#efece5;--mut:#8d968f;--line:rgba
 .hl em{font-style:italic}
 .hl mark{background:#ffd2e6;color:#1b1a17;padding:0 6px;border-radius:2px;display:inline-block;line-height:1.04}
 .hl-wrap{position:relative;max-width:760px;margin:0 auto}
-.hl-wrap .h-arrow-anchor{display:inline-block;vertical-align:.06em;margin-left:12px}
+.hl-wrap .h-arrow-anchor{display:inline-block;vertical-align:baseline;margin-left:6px}
 .hl-sub{margin:10px auto 0;max-width:640px;font-family:var(--font-sans);font-size:clamp(12px,1.35vw,16px);
   letter-spacing:-.005em;color:var(--mut)}
 @media (max-width:760px){
   .hl{font-size:clamp(18px,4.9vw,24px);line-height:1.3}
-  .hl .cv-sel::after{inset:-3px -6px}
-  .hl .h-arrow-anchor{margin-left:4px}
+  .hl .cv-sel::after{inset:-3px 1px -1px 1px}
+  .hl .h-arrow-anchor{margin-left:6px}
   .hl-sub{font-size:12px;max-width:330px}
 }
 .cv-c{margin:8px 0 0;font-family:var(--font-sans);font-size:clamp(14px,1.5vw,20px);letter-spacing:-.01em;color:var(--ink)}
@@ -161,9 +161,13 @@ html[data-theme="dark"] .dk .cv-c mark{background:#ffd2e6;color:#1b1a17}
    line's width fixed, so the pill grows out of the arrow into the space to its
    right instead of pushing the sentence sideways. The pill is a hover state and
    nothing else, so coming back out of the about state always lands on the arrow. */
-.h-arrow-anchor{position:relative;display:inline-block;width:30px;height:30px;
-  margin-left:14px;vertical-align:middle}
-.h-arrow{position:absolute;left:0;top:0;display:inline-flex;align-items:center;justify-content:center;gap:0;
+/* the arrow is part of the sentence: a 14px inline box that starts 6px after the
+   full stop, its centre on the x-height of that last line. The button inside is
+   only a hit area, so it can never push the arrow out to the right edge. */
+.h-arrow-anchor{position:relative;display:inline-block;width:14px;height:.48em;
+  margin-left:6px;vertical-align:baseline}
+.h-arrow{position:absolute;left:-8px;top:50%;transform:translateY(-50%);
+  display:inline-flex;align-items:center;justify-content:center;gap:0;
   border:0;padding:0 4px;height:30px;border-radius:999px;background-color:rgba(47,91,255,0);color:var(--acc);
   cursor:pointer;white-space:nowrap;font-family:var(--font-sans);font-size:12px;font-weight:500;letter-spacing:.01em;
   transition:background-color .2s ease,color .18s ease,
@@ -183,8 +187,8 @@ html[data-theme="dark"] .dk .cv-c mark{background:#ffd2e6;color:#1b1a17}
 }
 @media (max-width:760px){
   /* the arrow reads the same size, but the button around it is a 44px target */
-  .h-arrow-anchor{margin-left:10px;width:30px;height:30px}
-  .h-arrow{left:-7px;top:-7px;width:44px;height:44px;padding:0}
+  .h-arrow-anchor{margin-left:6px;width:14px;height:.48em}
+  .h-arrow{left:-15px;top:50%;width:44px;height:44px;padding:0}
   .h-arrow svg{width:14px;height:14px}
 }
 
@@ -634,19 +638,13 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
   const measureName = () => {
     const el = nameRef.current;
     if (!el) return;
-    /* Measure the name where it sits with NO offset on it. getBoundingClientRect
-       includes the transform we already applied, so re-measuring while the about
-       state is open (a resize, or the phone's address bar collapsing on scroll)
-       used to add the offset again and walk the name to the right. */
-    const applied = el.style.transform;
-    const appliedTransition = el.style.transition;
-    /* both have to go: the element carries a 550ms transform transition, so
-       setting transform:none on its own starts an animation back to zero and
-       the rect is read before it has moved anywhere. Turning the transition
-       off and forcing a reflow makes the measurement see the real position. */
-    el.style.transition = "none";
-    el.style.transform = "none";
-    void el.offsetWidth;
+    /* The heading must not move while it is measured. Zeroing the transform to
+       read the name's real position re-ran its 550ms slide, and on a phone that
+       is exactly what made the name recoil when the address bar collapsed on
+       scroll. So the offset already applied is read off the inline style and
+       subtracted from the measured rects instead. */
+    const applied = /translateX\((-?[\d.]+)px\)/.exec(el.style.transform);
+    const dx = applied ? parseFloat(applied[1]) : 0;
     const range = document.createRange();
     /* measure the name's own text, not the whole heading box */
     const parts = [...el.childNodes];
@@ -657,10 +655,9 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
       range.selectNodeContents(el);
     }
     const text = range.getBoundingClientRect();
-    setNameTextX(Math.round(text.left - el.getBoundingClientRect().left));
+    const box = el.getBoundingClientRect();
+    setNameTextX(Math.round(text.left - box.left));
     setNameTextW(Math.round(text.width));
-    el.style.transform = applied;
-    el.style.transition = appliedTransition;
     const hero = el.closest(".dk-hero") as HTMLElement | null;
     if (!hero) return;
     /* the name goes left, its left edge on the about grid's left edge, so it
@@ -672,7 +669,7 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
     const contentW = hr.width - padL - padR;
     const gridW = Math.min(900, contentW);
     const gridLeft = hr.left + padL + Math.max(0, (contentW - gridW) / 2);
-    setNameDx(Math.round(gridLeft - text.left));
+    setNameDx(Math.round(gridLeft - (text.left - dx)));
   };
 
   const clearAboutTimers = () => {
@@ -769,7 +766,15 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
 
   useEffect(() => {
     if (!inAbout) return;
-    const onResize = () => measureName();
+    /* A phone's address bar collapsing on scroll fires resize with the same
+       width. That is not a layout change, and re-measuring on it made the name
+       slide again on the way back up, so only a real width change measures. */
+    let lastW = window.innerWidth;
+    const onResize = () => {
+      if (window.innerWidth === lastW) return;
+      lastW = window.innerWidth;
+      measureName();
+    };
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -786,11 +791,13 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
           </div>
         ) : null}
         <div className="name-row">
-          <span className="hello-pill">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/personal/nilesh-photo.JPG" alt="" />
-            <span>hi, i&apos;m</span>
-          </span>
+          {inAbout ? null : (
+            <span className="hello-pill">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/personal/nilesh-photo.JPG" alt="" />
+              <span>hi, i&apos;m</span>
+            </span>
+          )}
         <h1
           className="dk-name"
           ref={nameRef}
