@@ -757,10 +757,6 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
               </button>
             </span>
           </p>
-          <p className="cv-status">
-            <i /> open to internship opportunities
-          </p>
-          <span className="cv-rule" />
         </div>
       </div>
 

@@ -2737,6 +2737,12 @@ html[data-theme="dark"] .ab-doodle { filter: invert(1) brightness(1.6); opacity:
 
 /* MOCK: the wavy doodle under the name in the about state, the site's own
    squiggle, sitting on the name's left edge. */
+/* About state shows only about: the page's other blocks are taken out of the
+   flow while it is open, so there is nothing below it to scroll into. */
+[data-about-hidden] { display: none !important; }
+
+/* The wavy doodle under the name in the about state: the site's own squiggle,
+   as wide as the name itself, following it when the name slides left. */
 .ab-squiggle {
   display: inline-block;
   width: 128px;
