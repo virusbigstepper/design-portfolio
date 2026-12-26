@@ -94,9 +94,9 @@ export function DividedBar({ tone = "default" }: { tone?: NavTone }) {
         (blueBar ? "nav-blue-bar" : "bg-[var(--color-bg)]")
       }
     >
-      <div className="flex items-center justify-between gap-3">
+      <div className="grid grid-cols-[40px_1fr_40px] items-center gap-3">
         <VirusMark inline hint="virusbigstepper" />
-        <div className={"nav-pill " + (tone !== "default" ? "nav-blue-pill" : "")}>
+        <div className={"nav-pill mx-auto " + (tone !== "default" ? "nav-blue-pill" : "")}>
           {NAV_LINKS.map((l) => (
             <a key={l.label} href={l.href} className="nav-link interactive">
               <NavIcon name={l.icon} />
@@ -121,7 +121,9 @@ export function DividedBar({ tone = "default" }: { tone?: NavTone }) {
             <span>cv</span>
           </a>
         </div>
-        <MailButton />
+        <div className="flex justify-end">
+          <MailButton />
+        </div>
       </div>
     </header>
   );
