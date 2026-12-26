@@ -10,6 +10,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { usePathname } from "next/navigation";
 import { playlist, type Track } from "@/data/playlist";
 
 /**
@@ -138,6 +139,10 @@ export function AudioProvider({ children }: { children: ReactNode }) {
   const historyRef = useRef<number[]>([]);
   const historyIndexRef = useRef(-1);
   const prefsRef = useRef<StoredPrefs>({});
+  /** What the user last asked for: play or not. Kept apart from `audio.paused`
+   *  because the platform can pause the element on its own (a route change on
+   *  some mobile browsers does exactly that), and that is not a decision. */
+  const wantsPlayRef = useRef(false);
   const shuffleRef = useRef(true);
   /** Last non-zero volume, so unmuting restores it instead of jumping to 1.0. */
   const lastNonZeroVolumeRef = useRef(DEFAULT_VOLUME);
@@ -157,6 +162,13 @@ export function AudioProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const audio = new Audio();
     audio.preload = "metadata";
+    /* In the document, not floating loose: a detached element is the first
+       thing a mobile browser suspends when the page moves, and an element
+       inside the document survives client-side navigation. It is invisible
+       and takes no space either way. */
+    audio.setAttribute("aria-hidden", "true");
+    audio.style.display = "none";
+    document.body.appendChild(audio);
     audioRef.current = audio;
 
     const prefs = readPrefs();
@@ -233,6 +245,7 @@ export function AudioProvider({ children }: { children: ReactNode }) {
       audio.removeEventListener("error", onError);
       audio.removeEventListener("ended", onEnded);
       audio.pause();
+      audio.remove();
       audioRef.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -271,6 +284,7 @@ export function AudioProvider({ children }: { children: ReactNode }) {
     // redundant `.load()` lets `.play()` itself drive loading, which browsers
     // handle reliably as part of the user-gesture play() call.
     if (autoplay) {
+      wantsPlayRef.current = true;
       audio
         .play()
         .then(() => setPlaying(true))
@@ -376,10 +390,12 @@ export function AudioProvider({ children }: { children: ReactNode }) {
         return;
       }
 
+      wantsPlayRef.current = true;
       audio
         .play()
         .then(() => setPlaying(true))
         .catch((err) => {
+          wantsPlayRef.current = false;
           setPlaying(false);
           if (process.env.NODE_ENV !== "production") {
             console.error(
@@ -389,9 +405,32 @@ export function AudioProvider({ children }: { children: ReactNode }) {
           }
         });
     } else {
+      wantsPlayRef.current = false;
       audio.pause();
     }
   }, [drawFromBag, loadTrack, trackIndex]);
+
+  /* The track the user started must still be playing after an in-site
+     navigation. Client-side routing keeps this provider and its element
+     alive, but a mobile browser can pause the element on its own when the
+     route changes — so on every route change, if the user's last ask was
+     "play" and the element came back paused, resume it from where it was.
+     A pause the user asked for leaves wantsPlayRef false and is left alone. */
+  const pathname = usePathname();
+  const lastPathRef = useRef(pathname);
+  useEffect(() => {
+    if (lastPathRef.current === pathname) return;
+    lastPathRef.current = pathname;
+    const audio = audioRef.current;
+    if (!audio || !wantsPlayRef.current || !audio.src || !audio.paused) return;
+    audio
+      .play()
+      .then(() => setPlaying(true))
+      .catch(() => {
+        wantsPlayRef.current = false;
+        setPlaying(false);
+      });
+  }, [pathname]);
 
   const toggleShuffle = useCallback(() => {
     setShuffle((prev) => {

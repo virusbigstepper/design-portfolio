@@ -126,20 +126,27 @@ export function DividedBar({
             <span>cv</span>
           </a>
         </div>
-        <MailButton />
+        <MailButton fill />
       </div>
     </header>
   );
 }
 
-/* MOCK: circular mail button, the site's accent blue, envelope glyph. */
-function MailButton() {
+/* MOCK: circular mail button, the site's accent blue, envelope glyph.
+   "fill" makes it the same height as the pill beside it: it stretches to the
+   row's cross size (the pill is the tallest thing in the row) and keeps itself
+   square, so the two read as one bar instead of a circle and a smaller circle.
+   The envelope keeps its share of the circle either way. */
+function MailButton({ fill = false }: { fill?: boolean }) {
   return (
     <a
       href="mailto:nileshranjan2005@gmail.com"
       aria-label="Email Nilesh"
       title="nileshranjan2005@gmail.com"
-      className="mail-btn interactive inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--color-accent)] transition-transform duration-200 hover:scale-[1.08] focus-visible:scale-[1.08]"
+      className={
+        "mail-btn interactive inline-flex shrink-0 items-center justify-center rounded-full bg-[var(--color-accent)] transition-transform duration-200 hover:scale-[1.08] focus-visible:scale-[1.08] " +
+        (fill ? "mail-btn-fill" : "h-8 w-8")
+      }
     >
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
         strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

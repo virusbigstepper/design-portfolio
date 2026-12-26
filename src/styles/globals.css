@@ -2646,6 +2646,17 @@ html[data-theme="dark"] .pill-glass {
    accent blue in light mode; the dark theme's accent is a lighter blue, so
    the glyph flips to near-black there to keep the contrast. */
 .mail-btn { color: #fff; }
+/* MOCK: below this the monogram, the pill and the mail circle cannot all sit
+   on one phone-width line: the pill's own four targets already fill it, and
+   the mark is the one piece there that is decoration rather than navigation.
+   So on a narrow phone the bar is the pill and the mail circle, same height,
+   centred. Above it the mark comes back. */
+@media (max-width: 419px) { .nav-mark { display: none; } }
+/* MOCK: the mail circle is the pill's height, not a smaller circle beside it. */
+.mail-btn-fill { width: 48px; height: 48px; }
+@media (max-width: 767px) { .mail-btn-fill { width: 54px; height: 54px; } }
+/* MOCK: the envelope keeps the same share of the circle at any size. */
+.mail-btn-fill svg { width: 48%; height: 48%; }
 html[data-theme="dark"] .mail-btn { color: #0d0d10; }
 
 /* MOCK: the about photo's favourites. Each one fades in as the cycle
