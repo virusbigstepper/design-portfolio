@@ -895,6 +895,12 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
                 <a href="https://www.behance.net/virusdzns" target="_blank" rel="noopener noreferrer" className="interactive">
                   behance
                 </a>
+                <a href="https://x.com/virusbackatit" target="_blank" rel="noopener noreferrer" className="interactive">
+                  x
+                </a>
+                <a href="https://www.pinterest.com/virusbigstepper/" target="_blank" rel="noopener noreferrer" className="interactive">
+                  pinterest
+                </a>
               </dd>
             </div>
           </dl>
