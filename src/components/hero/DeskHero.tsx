@@ -887,6 +887,20 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
               <dt>right now</dt>
               <dd>Open to internship opportunities</dd>
             </div>
+            <div className="ab-el" style={{ "--d": "490ms" } as React.CSSProperties}>
+              <dt>elsewhere</dt>
+              <dd className="dk-socials">
+                <a href="https://www.instagram.com/virusbigstepper/" target="_blank" rel="noopener noreferrer" className="interactive">
+                  instagram
+                </a>
+                <a href="https://www.linkedin.com/in/nilesh-ranjan-1177742a0/" target="_blank" rel="noopener noreferrer" className="interactive">
+                  linkedin
+                </a>
+                <a href="https://www.behance.net/virusdzns" target="_blank" rel="noopener noreferrer" className="interactive">
+                  behance
+                </a>
+              </dd>
+            </div>
           </dl>
         </div>
       </div>

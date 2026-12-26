@@ -2768,3 +2768,9 @@ html[data-theme="dark"] .ab-squiggle { filter: invert(1) brightness(1.6); opacit
 .nav-mark:hover .virus-hint,
 .nav-mark:focus-visible .virus-hint { transform: translate(-50%, 8px); }
 .nav-blue-bar .nav-mark { background: color-mix(in srgb, #fff 14%, transparent); border-color: color-mix(in srgb, #fff 28%, transparent); }
+
+/* MOCK: the about state's socials, the same three accounts the footer already
+   links to, in the facts list. */
+.dk-socials { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.dk-socials a { color: var(--color-text-secondary); text-decoration: none; }
+.dk-socials a:hover { color: var(--color-accent-text); text-decoration: underline; text-underline-offset: 3px; }
