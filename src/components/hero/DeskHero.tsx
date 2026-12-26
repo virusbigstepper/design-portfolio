@@ -69,36 +69,38 @@ html[data-theme="dark"] .dk{--bg:#121211;--ink:#efece5;--mut:#8d968f;--line:rgba
    its handles clear of the word before it, with the same air the box has on
    its right side, instead of the left edge cutting into "designing" */
 .cv-sel{position:relative;display:inline-block;padding:0 3px;margin-left:.34em}
-.cv-sel::after{content:"";position:absolute;inset:-5px -7px;border:1px solid var(--acc);border-radius:1px}
-.hnd{position:absolute;width:6px;height:6px;background:var(--bg);border:1px solid var(--acc);z-index:2}
-.hnd.tl{left:-10px;top:-8px}
-.hnd.tr{right:-10px;top:-8px}
-.hnd.bl{left:-10px;bottom:-8px}
-.hnd.br{right:-10px;bottom:-8px}
+.cv-sel::after{content:"";position:absolute;inset:-3px -7px;border:1px solid var(--acc);border-radius:1px}
+.hnd{position:absolute;width:5px;height:5px;background:var(--bg);border:1px solid var(--acc);z-index:2}
+/* the handles sit just inside the box's corners: nothing of the box or its
+   handles hangs into the line below */
+.hnd.tl{left:-6px;top:-2px}
+.hnd.tr{right:-6px;top:-2px}
+.hnd.bl{left:-6px;bottom:-2px}
+.hnd.br{right:-6px;bottom:-2px}
 /* The greeting line above the name: his portrait, then hello, i'm. */
 .hello-pill{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 5px;border-radius:9999px;
   border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 70%,transparent);
   font-family:var(--font-sans);font-size:13px;letter-spacing:.01em;color:var(--mut);white-space:nowrap}
 .hello-pill img{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
-.name-row{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:nowrap}
+.name-row{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;flex-wrap:nowrap}
 .name-row .dk-name{margin:0}
 .name-row .dk-name{flex:none}
 @media (max-width:760px){
-  .name-row{gap:10px}
+  .name-row{gap:11px}
   .hello-pill{font-size:11px;gap:6px;padding:4px 10px 4px 4px}
   .hello-pill img{width:26px;height:26px}
 }
 .hl{margin:8px auto 0;max-width:720px;font-family:var(--font-serif);font-weight:400;letter-spacing:-.02em;
-  line-height:1.14;font-size:clamp(24px,3.2vw,42px);color:var(--ink)}
+  line-height:1.34;font-size:clamp(24px,3.2vw,42px);color:var(--ink)}
 .hl em{font-style:italic}
-.hl mark{background:#ffd2e6;color:#1b1a17;padding:1px 6px;border-radius:2px}
+.hl mark{background:#ffd2e6;color:#1b1a17;padding:0 6px;border-radius:2px;display:inline-block;line-height:1.04}
 .hl-wrap{position:relative;max-width:760px;margin:0 auto}
 .hl-wrap .h-arrow-anchor{display:inline-block;vertical-align:.06em;margin-left:12px}
 .hl-sub{margin:10px auto 0;max-width:640px;font-family:var(--font-sans);font-size:clamp(12px,1.35vw,16px);
   letter-spacing:-.005em;color:var(--mut)}
 @media (max-width:760px){
   .hl{font-size:clamp(18px,4.9vw,24px);line-height:1.3}
-  .hl .cv-sel::after{inset:-4px -6px}
+  .hl .cv-sel::after{inset:-3px -6px}
   .hl .h-arrow-anchor{margin-left:4px}
   .hl-sub{font-size:12px;max-width:330px}
 }
