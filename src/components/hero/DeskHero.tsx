@@ -7,6 +7,7 @@ import { MACOS_FOLDER_BLUE, buildPalette } from "@/components/hero/folder/folder
 import { useRouter } from "next/navigation";
 import { FAV_CLIPS } from "@/components/hero/Wordmark";
 import { ScrollDepth } from "@/components/hero/ScrollDepth";
+import { Birds } from "@/components/hero/Birds";
 
 export const DESK_CSS = `
 .dk{--bg:#ffffff;--ink:#1b1a17;--mut:#6f6a5e;--line:rgba(27,26,23,.2);--card:#fdfbf5;--acc:#2f5bff;
@@ -284,6 +285,55 @@ html[data-theme="dark"] .dk .cv-c mark{background:#ffd2e6;color:#1b1a17}
 }
 
 @media (max-width:760px){
+}
+
+/* ---------- birds (MOCK) ---------- */
+/* The real birds from the reference clip, cut out and packed into a sprite
+   strip. Each one flies its own slow path through the white around the type
+   and fades in and out at the ends of that path, so the loop has no seam.
+   z-index 3 puts them behind the folder (4) and the type (6). One opacity on
+   the layer sets how loudly the whole flock speaks. */
+.dk-birds{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden;
+  opacity:.72;transition:opacity .3s ease}
+.dk-birds .b{position:absolute;left:var(--x);top:var(--y);
+  width:var(--s);height:calc(var(--s) * .667);
+  background-image:url(/images/birds-flock.png);background-size:400% 100%;background-repeat:no-repeat;
+  animation:dk-b-fly var(--d) linear var(--delay) infinite,
+            dk-b-flap var(--flap) steps(1,end) var(--delay) infinite}
+@keyframes dk-b-fly{
+  0%{transform:translate3d(0,0,0);opacity:0}
+  10%{opacity:1}
+  86%{opacity:1}
+  100%{transform:translate3d(var(--travel),var(--rise),0);opacity:0}}
+@keyframes dk-b-flap{
+  0%{background-position:0 0}
+  25%{background-position:33.33% 0}
+  50%{background-position:66.66% 0}
+  75%{background-position:100% 0}
+  100%{background-position:0 0}}
+html[data-theme="dark"] .dk-birds{filter:invert(1) brightness(1.15)}
+.dk-hero.about .dk-birds,.dk-hero.clearing .dk-birds{opacity:0}
+
+/* desktop: the white either side of the type and the folder */
+.dk-birds .b:nth-child(1){--x:40px;--y:14%;--travel:180px;--rise:-10px}
+.dk-birds .b:nth-child(2){--x:150px;--y:22%;--travel:160px;--rise:8px}
+.dk-birds .b:nth-child(3){--x:60px;--y:34%;--travel:200px;--rise:-14px}
+.dk-birds .b:nth-child(4){--x:120px;--y:47%;--travel:170px;--rise:6px}
+.dk-birds .b:nth-child(5){--x:1100px;--y:16%;--travel:220px;--rise:-8px}
+.dk-birds .b:nth-child(6){--x:1180px;--y:29%;--travel:180px;--rise:10px}
+
+@media (max-width:760px){
+  /* on a phone there is no white beside the type, so the flock flies through
+     the band between the headline and the folder and thins to four */
+  .dk-birds .b:nth-child(1){--x:-20px;--y:25%;--travel:380px;--rise:-8px}
+  .dk-birds .b:nth-child(2){--x:30px;--y:31%;--travel:340px;--rise:6px}
+  .dk-birds .b:nth-child(3){--x:120px;--y:27%;--travel:320px;--rise:-6px}
+  .dk-birds .b:nth-child(4){--x:200px;--y:35%;--travel:300px;--rise:8px}
+  .dk-birds .b:nth-child(5),.dk-birds .b:nth-child(6){display:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .dk-birds{display:none}
 }
 `;
 
@@ -800,6 +850,7 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
       className={`dk-hero hv-${hv}${inAbout ? " about" : ""}${aboutStage === "clearing" ? " clearing" : ""}`}
     >
       <ScrollDepth host={heroRef} />
+      <Birds />
       <div className={`dk-top dk-top-${variant}`}>
         {inAbout ? (
           <div className="dk-back-row">
