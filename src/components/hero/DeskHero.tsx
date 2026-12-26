@@ -75,6 +75,21 @@ html[data-theme="dark"] .dk{--bg:#121211;--ink:#efece5;--mut:#8d968f;--line:rgba
 .hnd.tr{right:-10px;top:-8px}
 .hnd.bl{left:-10px;bottom:-8px}
 .hnd.br{right:-10px;bottom:-8px}
+/* MOCK: the "hello, i'm" line and the new hero copy */
+.hello-row{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 12px;
+  font-family:var(--font-sans);font-size:12px;letter-spacing:.02em;color:var(--mut)}
+.hello-photo{width:26px;height:26px;border-radius:50%;object-fit:cover;border:1px solid var(--line);flex:none}
+.hl{margin:8px auto 0;max-width:720px;font-family:var(--font-serif);font-weight:400;letter-spacing:-.02em;
+  line-height:1.14;font-size:clamp(24px,3.2vw,42px);color:var(--ink)}
+.hl em{font-style:italic}
+.hl-sub{margin:10px auto 0;max-width:640px;font-family:var(--font-sans);font-size:clamp(12px,1.35vw,16px);
+  letter-spacing:-.005em;color:var(--mut)}
+@media (max-width:760px){
+  .hello-row{font-size:11px;margin-bottom:9px}
+  .hello-photo{width:22px;height:22px}
+  .hl{font-size:clamp(19px,5.2vw,24px);line-height:1.16}
+  .hl-sub{font-size:12px;max-width:330px}
+}
 .cv-c{margin:8px 0 0;font-family:var(--font-sans);font-size:clamp(14px,1.5vw,20px);letter-spacing:-.01em;color:var(--ink)}
 .cv-c mark{background:#ffd2e6;color:#1b1a17;padding:1px 6px;border-radius:2px}
 html[data-theme="dark"] .dk .cv-c mark{background:#ffd2e6;color:#1b1a17}
@@ -267,7 +282,7 @@ const slotNode = (src: string, i: number) => (
 
 
 
-function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: string }) {
+function DeskHeroInner({ variant = "b", hv = "1", mockGreet }: { variant?: "a" | "b"; hv?: string; mockGreet?: "above" | "eyebrow" }) {
   // out[i] === true means section i is out on the page; false means it is inside the folder.
   const [out, setOut] = useState<boolean[]>([false, false, false]);
   const [phase, setPhase] = useState<"rest" | "ring">("rest");
@@ -715,6 +730,13 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
             </button>
           </div>
         ) : null}
+        {mockGreet ? (
+          <div className="hello-row">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/personal/nilesh-photo.JPG" alt="" className="hello-photo" />
+            <span>hello, i&apos;m</span>
+          </div>
+        ) : null}
         <h1
           className="dk-name"
           ref={nameRef}
@@ -735,11 +757,41 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
             </>
           ) : null}
         </h1>
-        <div className="dk-eyebrow">
-          <p>portfolio — 2025</p>
-          <p>delhi, india</p>
-        </div>
+        {mockGreet === "above" ? (
+          <div className="dk-eyebrow">
+            <p>portfolio — 2025</p>
+            <p>delhi, india</p>
+          </div>
+        ) : null}
         <div className="dk-canvas">
+          {mockGreet ? (
+            <>
+              <p className="hl">
+                I design interfaces that <em>feel</em>{" "}simple, even when the system behind them
+                isn&apos;t.
+              </p>
+              <p className="hl-sub">
+                three years of graphic design, now product interfaces and the systems behind them.
+                <span className="h-arrow-anchor">
+                  <button
+                    type="button"
+                    className="h-arrow"
+                    onClick={openAbout}
+                    aria-label="Know more about me"
+                  >
+                    <span className="lbl">about me</span>
+                    <span className="ic">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M3.5 12h15.5" />
+                        <path d="M13.4 6 19.6 12l-6.2 6" />
+                      </svg>
+                    </span>
+                  </button>
+                </span>
+              </p>
+            </>
+          ) : (
+            <>
           <p className="cv-b">
             designing{" "}
             <span className="cv-sel">
@@ -769,6 +821,8 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
               </button>
             </span>
           </p>
+            </>
+          )}
         </div>
       </div>
 
@@ -922,11 +976,11 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
   );
 }
 
-export function DeskHero({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: string }) {
+export function DeskHero({ variant = "b", hv = "1", mockGreet }: { variant?: "a" | "b"; hv?: string; mockGreet?: "above" | "eyebrow" }) {
   return (
     <div className="dk">
       <style dangerouslySetInnerHTML={{ __html: DESK_CSS }} />
-      <DeskHeroInner variant={variant} hv={hv} />
+      <DeskHeroInner variant={variant} hv={hv} mockGreet={mockGreet} />
     </div>
   );
 }
