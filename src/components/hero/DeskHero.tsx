@@ -114,6 +114,12 @@ html[data-theme="dark"] .dk .cv-c mark{background:#ffd2e6;color:#1b1a17}
 .dk-facts div{margin:0}
 .dk-facts dt{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
 .dk-facts dd{margin:0;font-size:13px;line-height:1.5;color:var(--ink)}
+.dk-xp{display:block}
+/* the way out sits at the top of the about state, over the name, so it cannot
+   read as part of the photo it used to sit under */
+.dk-back-row{max-width:900px;margin:0 auto;padding:0 0 18px;text-align:left}
+.dk-back-row .dk-back{margin:0;animation:bfade .35s ease both}
+@keyframes bfade{from{opacity:0}to{opacity:1}}
 .dk-back{margin:0 0 18px;padding:0;border:0;background:none;font:inherit;font-size:11px;letter-spacing:.14em;
   text-transform:uppercase;color:var(--mut);cursor:pointer}
 .dk-back:hover{color:var(--ink)}
@@ -533,9 +539,24 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
   const measureName = () => {
     const el = nameRef.current;
     if (!el) return;
+    /* Measure the name where it sits with NO offset on it. getBoundingClientRect
+       includes the transform we already applied, so re-measuring while the about
+       state is open (a resize, or the phone's address bar collapsing on scroll)
+       used to add the offset again and walk the name to the right. */
+    const applied = el.style.transform;
+    const appliedTransition = el.style.transition;
+    /* both have to go: the element carries a 550ms transform transition, so
+       setting transform:none on its own starts an animation back to zero and
+       the rect is read before it has moved anywhere. Turning the transition
+       off and forcing a reflow makes the measurement see the real position. */
+    el.style.transition = "none";
+    el.style.transform = "none";
+    void el.offsetWidth;
     const range = document.createRange();
     range.selectNodeContents(el);
     const text = range.getBoundingClientRect();
+    el.style.transform = applied;
+    el.style.transition = appliedTransition;
     const hero = el.closest(".dk-hero") as HTMLElement | null;
     if (!hero) return;
     /* the name goes left, its left edge on the about grid's left edge, so it
@@ -559,7 +580,10 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
     clearAboutTimers();
     setFlipped(false);
     setFavIdx(0);
-    measureName();
+    /* the offset is measured once the about layout is on the page, not before
+       it: measuring in the hero's resting layout put the name in the wrong
+       place, and the next resize then moved it again. */
+    setNameDx(0);
     setAboutStage("clearing");
     aboutTimers.current = [
       window.setTimeout(() => setAboutStage("name"), 340),
@@ -639,6 +663,13 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
   };
 
   useEffect(() => {
+    if (aboutStage !== "name") return;
+    const id = window.requestAnimationFrame(() => measureName());
+    return () => window.cancelAnimationFrame(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [aboutStage]);
+
+  useEffect(() => {
     if (!inAbout) return;
     const onResize = () => measureName();
     window.addEventListener("resize", onResize);
@@ -649,6 +680,13 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
   return (
     <section className={`dk-hero hv-${hv}${inAbout ? " about" : ""}${aboutStage === "clearing" ? " clearing" : ""}`}>
       <div className={`dk-top dk-top-${variant}`}>
+        {inAbout ? (
+          <div className="dk-back-row">
+            <button type="button" className="dk-back" onClick={closeAbout}>
+              ← back to the work
+            </button>
+          </div>
+        ) : null}
         <h1
           className="dk-name"
           ref={nameRef}
@@ -790,9 +828,6 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
           </figure>
         </div>
         <div>
-          <button type="button" className="dk-back ab-el" style={{ "--d": "0ms" } as React.CSSProperties} onClick={closeAbout}>
-            ← back to the work
-          </button>
           <h2 className="ab-el" style={{ "--d": "70ms" } as React.CSSProperties}>
             about
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -814,7 +849,10 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
             </div>
             <div className="ab-el" style={{ "--d": "350ms" } as React.CSSProperties}>
               <dt>experience</dt>
-              <dd>Three years of graphic design; brand identity at Gravity</dd>
+              <dd>
+                <span className="dk-xp">Gravity — Jul 2026 – Nov 2026</span>
+                <span className="dk-xp">Freelance — 2022 – Present</span>
+              </dd>
             </div>
             <div className="ab-el" style={{ "--d": "420ms" } as React.CSSProperties}>
               <dt>right now</dt>
