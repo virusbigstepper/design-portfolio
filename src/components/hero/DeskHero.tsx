@@ -68,15 +68,18 @@ html[data-theme="dark"] .dk{--bg:#121211;--ink:#efece5;--mut:#8d968f;--line:rgba
 /* the selection box hugs its own words only: the left margin holds the box and
    its handles clear of the word before it, with the same air the box has on
    its right side, instead of the left edge cutting into "designing" */
-.cv-sel{position:relative;display:inline-block;padding:0 2px;margin-left:.34em}
-.cv-sel::after{content:"";position:absolute;inset:-3px 1px -1px 1px;border:1px solid var(--acc);border-radius:1px}
+.cv-sel{position:relative;display:inline-block;padding:0 2px;margin-left:.62em;margin-right:4px;
+  line-height:1.06}
+.cv-sel::after{content:"";position:absolute;inset:-6px 1px -6px -6px;border:1px solid var(--acc);border-radius:1px}
 .hnd{position:absolute;width:5px;height:5px;background:var(--bg);border:1px solid var(--acc);z-index:2}
 /* the handles sit just inside the box's corners: nothing of the box or its
    handles hangs into the line below */
-.hnd.tl{left:3px;top:-1px}
-.hnd.tr{right:3px;top:-1px}
-.hnd.bl{left:3px;bottom:1px}
-.hnd.br{right:3px;bottom:1px}
+/* centred on the box's corners, half in and half out, the way a Figma handle
+   straddles the corner: 5px squares on the border, never on a glyph */
+.hnd.tl{left:-8.5px;top:-8.5px}
+.hnd.tr{right:-1.5px;top:-8.5px}
+.hnd.bl{left:-8.5px;bottom:-8.5px}
+.hnd.br{right:-1.5px;bottom:-8.5px}
 /* The greeting line above the name: his portrait, then hello, i'm. */
 .hello-pill{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 5px;border-radius:9999px;
   border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 70%,transparent);
@@ -91,7 +94,7 @@ html[data-theme="dark"] .dk{--bg:#121211;--ink:#efece5;--mut:#8d968f;--line:rgba
   .hello-pill img{width:26px;height:26px}
 }
 .hl{margin:8px auto 0;max-width:720px;font-family:var(--font-serif);font-weight:400;letter-spacing:-.02em;
-  line-height:1.42;font-size:clamp(24px,3.2vw,42px);color:var(--ink)}
+  line-height:1.58;font-size:clamp(24px,3.2vw,42px);color:var(--ink)}
 .hl em{font-style:italic}
 .hl mark{background:#ffd2e6;color:#1b1a17;padding:0 6px;border-radius:2px;display:inline-block;line-height:1.04}
 .hl-wrap{position:relative;max-width:760px;margin:0 auto}
@@ -99,8 +102,8 @@ html[data-theme="dark"] .dk{--bg:#121211;--ink:#efece5;--mut:#8d968f;--line:rgba
 .hl-sub{margin:10px auto 0;max-width:640px;font-family:var(--font-sans);font-size:clamp(12px,1.35vw,16px);
   letter-spacing:-.005em;color:var(--mut)}
 @media (max-width:760px){
-  .hl{font-size:clamp(18px,4.9vw,24px);line-height:1.3}
-  .hl .cv-sel::after{inset:-3px 1px -1px 1px}
+  .hl{font-size:clamp(18px,4.9vw,24px);line-height:1.7}
+  .hl .cv-sel::after{inset:-6px 1px -6px -6px}
   .hl .h-arrow-anchor{margin-left:6px}
   .hl-sub{font-size:12px;max-width:330px}
 }
@@ -268,7 +271,7 @@ html[data-theme="dark"] .dk .cv-c mark{background:#ffd2e6;color:#1b1a17}
   .hnd{width:5px;height:5px}
   /* smaller type, same fixed-pixel box inset: the box needs a touch more air
      on the left at this size so its handles clear the word before it */
-  .cv-sel{margin-left:.52em}
+  .cv-sel{margin-left:.62em}
 }
 
 @media (max-width:760px){
