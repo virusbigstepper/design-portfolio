@@ -2609,6 +2609,134 @@ html.bg-mono:not([data-theme="dark"]) .scene-stars,
 html.bg-mono:not([data-theme="dark"]) .scene-shoots { display: none; }
 html.bg-mono:not([data-theme="dark"]) .scene-haze { animation: none; }
 
+/* -------------------------------------------------------------------------
+   MOCK: glass pill for the navbar variant B (pill only after the hero).
+   Semi-transparent surface, a real backdrop blur so the content passing
+   underneath is frosted rather than cut off, a hairline edge and a soft
+   drop shadow. -webkit- prefix kept for iOS Safari, which still needs it
+   (and needs the blur to sit on the same element that has the background).
+   Where backdrop-filter is unsupported the surface turns nearly opaque so
+   the bar stays readable instead of letting text through.
+   ------------------------------------------------------------------------- */
+.pill-glass {
+  background: color-mix(in srgb, var(--color-bg) 64%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid color-mix(in srgb, var(--color-text-primary) 9%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #fff 70%, transparent),
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 10px 30px rgba(0, 0, 0, 0.07);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .pill-glass {
+    background: color-mix(in srgb, var(--color-bg) 94%, transparent);
+  }
+}
+
+html[data-theme="dark"] .pill-glass {
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #fff 8%, transparent),
+    0 1px 2px rgba(0, 0, 0, 0.5),
+    0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* MOCK: the circular mail button in the navbar. White glyph on the site's
+   accent blue in light mode; the dark theme's accent is a lighter blue, so
+   the glyph flips to near-black there to keep the contrast. */
+.mail-btn { color: #fff; }
+html[data-theme="dark"] .mail-btn { color: #0d0d10; }
+
+/* MOCK: the about photo's favourites. Each one fades in as the cycle
+   advances; the card's own flip is untouched. */
+.dk-photo .back .fav-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: favfade 500ms ease both;
+}
+@keyframes favfade { from { opacity: 0.1 } to { opacity: 1 } }
+@media (prefers-reduced-motion: reduce) {
+  .dk-photo .back .fav-media { animation: none }
+}
+
+/* MOCK: about state shows only about. The page's other top-level blocks are
+   taken out of the flow while it is open, so there is nothing below it to
+   scroll into; going back restores them. */
+[data-about-hidden] { display: none !important; }
+
+/* MOCK: one small doodle beside the about heading, the site's own asterisk,
+   kept tiny so it reads as a mark and not as decoration. */
+.ab-doodle {
+  display: inline-block;
+  width: 13px;
+  height: auto;
+  margin-left: 7px;
+  vertical-align: 5px;
+  opacity: 0.72;
+  transform: rotate(-9deg);
+}
+html[data-theme="dark"] .ab-doodle { filter: invert(1) brightness(1.6); opacity: 0.6; }
+
+/* MOCK: divided navbar. Monogram circle, one pill of links, mail circle. */
+.nav-circle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; flex: none; border-radius: 9999px;
+  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+  font-family: var(--font-display); font-size: 15px; letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+.nav-pill {
+  display: flex; align-items: center; gap: 18px;
+  padding: 9px 18px; border-radius: 9999px;
+  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+  box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 8px 22px rgba(0,0,0,.04);
+  min-width: 0;
+}
+.nav-link {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 12px; letter-spacing: .01em;
+  color: var(--color-text-secondary);
+}
+.nav-link:hover { color: var(--color-text-primary); }
+.nav-sep { width: 1px; height: 16px; background: var(--color-border); flex: none; }
+@media (max-width: 767px) {
+  /* MOCK: on a phone the words stay and the icons go - a folder or a sparkle
+     says nothing, the word does. The toggle and the note stay as glyphs, and
+     cv stays a glyph too because four words is all the row has room for. */
+  .nav-pill { gap: 9px; padding: 8px 11px; }
+  .nav-link { gap: 0; font-size: 11px; flex: none; }
+  .nav-link svg { display: none; }
+  .nav-link span { display: inline; }
+  .nav-link-cv span { display: none; }
+  .nav-link-cv svg { display: block; }
+  .nav-sep { display: none; }
+  .nav-mark { width: 40px; height: 40px; }
+  .nav-mark .virus-mark { width: 30px; }
+}
+.nav-blue-bar { background: var(--color-accent); }
+.nav-blue-bar .nav-circle,
+.nav-blue-bar .nav-pill {
+  background: color-mix(in srgb, #fff 14%, transparent);
+  border-color: color-mix(in srgb, #fff 28%, transparent);
+  box-shadow: none;
+}
+.nav-blue-bar .nav-circle,
+.nav-blue-bar .nav-link,
+.nav-blue-bar .nav-link:hover { color: #fff; }
+.nav-blue-bar .nav-sep { background: color-mix(in srgb, #fff 34%, transparent); }
+.nav-blue-pill { background: var(--color-accent); border-color: transparent; }
+.nav-blue-pill .nav-link,
+.nav-blue-pill .nav-link:hover { color: #fff; }
+.nav-blue-pill .nav-sep { background: color-mix(in srgb, #fff 34%, transparent); }
+
+/* MOCK: the wavy doodle under the name in the about state, the site's own
+   squiggle, sitting on the name's left edge. */
 /* About state shows only about: the page's other blocks are taken out of the
    flow while it is open, so there is nothing below it to scroll into. */
 [data-about-hidden] { display: none !important; }
@@ -2629,8 +2757,26 @@ html.bg-mono:not([data-theme="dark"]) .scene-haze { animation: none; }
   .ab-squiggle { margin: 8px 0 4px; }
 }
 html[data-theme="dark"] .ab-squiggle { filter: invert(1) brightness(1.6); opacity: 0.65; }
-/* the about state's socials, the same accounts the footer already links to,
-   in the facts list. */
+
+/* MOCK: the virus mark inside the navbar. Its hint sits under the mark rather
+   than to the left of it, and the circle it lives in matches the bar. */
+.nav-mark {
+  width: 46px; height: 46px; border-radius: 9999px;
+  border: 0; background: transparent; box-shadow: none;
+}
+.nav-mark .virus-mark { width: 34px; opacity: 1; }
+.nav-mark .cd-mark { width: 34px; height: 34px; opacity: 1; }
+.nav-mark:hover .virus-mark, .nav-mark:hover .cd-mark { opacity: 1; }
+.nav-mark .virus-hint {
+  right: auto; left: 50%; bottom: auto; top: 100%;
+  transform: translate(-50%, 4px);
+}
+.nav-mark:hover .virus-hint,
+.nav-mark:focus-visible .virus-hint { transform: translate(-50%, 8px); }
+.nav-blue-bar .nav-mark { background: color-mix(in srgb, #fff 14%, transparent); border-color: color-mix(in srgb, #fff 28%, transparent); }
+
+/* MOCK: the about state's socials, the same three accounts the footer already
+   links to, in the facts list. */
 .dk-socials { display: flex; flex-wrap: wrap; gap: 4px 14px; }
 .dk-socials a { color: var(--color-text-secondary); text-decoration: none; }
 .dk-socials a:hover { color: var(--color-accent-text); text-decoration: underline; text-underline-offset: 3px; }

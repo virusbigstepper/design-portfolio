@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import Folder from "@/components/hero/folder/Folder";
 import { MACOS_FOLDER_BLUE, buildPalette } from "@/components/hero/folder/folderTheme";
 import { useRouter } from "next/navigation";
+import { FAV_CLIPS } from "@/components/hero/Wordmark";
 
 export const DESK_CSS = `
 .dk{--bg:#ffffff;--ink:#1b1a17;--mut:#6f6a5e;--line:rgba(27,26,23,.2);--card:#fdfbf5;--acc:#2f5bff;
@@ -272,10 +273,14 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
   const aboutTimers = useRef<number[]>([]);
   const inAbout = aboutStage === "name" || aboutStage === "photo" || aboutStage === "copy";
   const [flipped, setFlipped] = useState(false);
-  /* Where the name's TEXT starts and how wide it is inside its box, so the
-     wavy doodle under it can follow the name rather than the box. */
+  /* MOCK: which favourite the back face is showing, and a key that restarts
+     the cycle whenever he taps. */
+  const [favIdx, setFavIdx] = useState(0);
+  /* MOCK: where the name's TEXT starts inside its box, so the doodle under it
+     can sit on the text's left edge rather than the box's. */
   const [nameTextX, setNameTextX] = useState(0);
   const [nameTextW, setNameTextW] = useState(0);
+  const [cycleKey, setCycleKey] = useState(0);
   const [hov, setHov] = useState<number | null>(null);
   /* The cards rise out of the pocket on hover only. Touch devices have no
      hover, and tapping the folder opens it, so the peek stays off there. */
@@ -590,6 +595,7 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
   const openAbout = () => {
     clearAboutTimers();
     setFlipped(false);
+    setFavIdx(0);
     /* the offset is measured once the about layout is on the page, not before
        it: measuring in the hero's resting layout put the name in the wrong
        place, and the next resize then moved it again. */
@@ -604,16 +610,43 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
 
   const closeAbout = () => {
     clearAboutTimers();
+    setFlipped(false);
     setAboutStage("clearing");
     aboutTimers.current = [window.setTimeout(() => setAboutStage("rest"), 40)];
   };
 
   useEffect(() => () => clearAboutTimers(), []);
 
-  /* About shows only about: while it is open, every branch of the page that
-     is not on the hero's path is taken out of the flow, so scrolling inside
-     about never turns up the quote or the work below it. Going back restores
-     everything. */
+  /* The about photo cycles through his favourites while the about state is
+     open: one every FAV_MS, caption and all, looping. It starts on a
+     favourite so the egg is visible without a tap, stops when he leaves, and
+     a tap flips straight away and restarts the clock from there. Under
+     reduced motion it holds one favourite and lets him tap through them
+     himself. */
+  useEffect(() => {
+    if (!inAbout) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduce) setFlipped(true);
+    /* warm every favourite so the first pass never stutters */
+    FAV_CLIPS.forEach((f) => {
+      if (f.img) { const i = new window.Image(); i.src = f.img; }
+      else if (f.v) { const v = document.createElement("video"); v.preload = "auto"; v.muted = true; v.src = f.v; }
+    });
+  }, [inAbout]);
+
+  useEffect(() => {
+    if (!inAbout) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = window.setInterval(() => {
+      setFavIdx((i) => (i + 1) % FAV_CLIPS.length);
+      setFlipped(true);
+    }, 3000);
+    return () => window.clearInterval(t);
+  }, [inAbout, cycleKey]);
+
+  /* MOCK: while the about state is open the rest of the page is out of the
+     way, so scrolling inside about never turns up the quote or the work.
+     Everything is restored the moment he goes back. */
   useEffect(() => {
     const hero = document.querySelector(".dk-hero") as HTMLElement | null;
     if (!hero) return;
@@ -621,6 +654,8 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
       document.querySelectorAll("[data-about-hidden]").forEach((el) => el.removeAttribute("data-about-hidden"));
       return;
     }
+    /* walk up from the hero and hide every branch that is not on its path, at
+       every level, so nothing else on the page can be reached by scrolling */
     const keep = (el: Element) =>
       el.matches("header") || el.querySelector("header") || el.tagName === "SCRIPT" || el.tagName === "STYLE";
     let node: HTMLElement = hero;
@@ -634,6 +669,14 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
       node = parent;
     }
   }, [inAbout]);
+
+  const tapPhoto = () => {
+    setFlipped((v) => {
+      if (!v) setFavIdx((i) => (i + 1) % FAV_CLIPS.length);
+      return !v;
+    });
+    setCycleKey((k) => k + 1);
+  };
 
   useEffect(() => {
     if (aboutStage !== "name") return;
@@ -780,22 +823,41 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
         <div>
           <figure
             className={"dk-photo ab-el ab-photo" + (flipped ? " flipped" : "")}
-            onClick={() => setFlipped((v) => !v)}
+            onClick={tapPhoto}
             aria-label="Flip the photo"
           >
             <div className="card">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/images/personal/nilesh-photo.JPG" alt="Nilesh Ranjan" width={1280} height={1280} />
               <div className="back">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/personal/fav-vagabond.jpg" alt="" />
+                {FAV_CLIPS[favIdx].v ? (
+                  <video
+                    key={favIdx}
+                    className="fav-media"
+                    src={FAV_CLIPS[favIdx].v}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="auto"
+                  />
+                ) : (
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img key={favIdx} className="fav-media" src={FAV_CLIPS[favIdx].img} alt="" />
+                )}
               </div>
             </div>
-            <figcaption>{flipped ? "a favourite of mine" : "that's me · tap to flip"}</figcaption>
+            <figcaption>
+              {flipped ? `a favourite of mine · ${FAV_CLIPS[favIdx].t}` : "that's me · tap to flip"}
+            </figcaption>
           </figure>
         </div>
         <div>
-            <h2 className="ab-el" style={{ "--d": "70ms" } as React.CSSProperties}>about</h2>
+          <h2 className="ab-el" style={{ "--d": "70ms" } as React.CSSProperties}>
+            about
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/doodles/asterisk.png" alt="" aria-hidden="true" className="ab-doodle" />
+          </h2>
           <p className="bio ab-el" style={{ "--d": "140ms" } as React.CSSProperties}>
             I&apos;m Nilesh, a designer in Delhi. Three years of graphic design behind me, a B.Tech in
             information technology in front of me, and most of what I know learned by making things

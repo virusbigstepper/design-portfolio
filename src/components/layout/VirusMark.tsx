@@ -105,7 +105,14 @@ const STROKE_FRAME = 22;
 const finePointer = () =>
   typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-export function VirusMark() {
+export function VirusMark({
+  inline = false,
+  hint = "again?",
+}: {
+  /* MOCK: inline puts the same mark in the navbar instead of the corner. */
+  inline?: boolean;
+  hint?: string;
+} = {}) {
   const { playing } = useAudio();
   const spinRef = useRef({ angle: 0, speed: BASE_DEG_PER_S, hovered: false });
   const discRef = useRef<SVGSVGElement | null>(null);
@@ -228,7 +235,12 @@ export function VirusMark() {
       aria-label="Back to top"
       onMouseEnter={() => { if (finePointer()) spinRef.current.hovered = true; }}
       onMouseLeave={() => { spinRef.current.hovered = false; }}
-      className="group fixed bottom-6 lg:bottom-8 right-[var(--spacing-page-x)] lg:right-[var(--spacing-page-x-lg)] z-40 flex items-center justify-center w-11 h-11 focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] focus-visible:outline-offset-4 focus-visible:rounded-full"
+      className={
+        (inline
+          ? "group nav-mark relative z-10 flex items-center justify-center w-10 h-10 "
+          : "group fixed bottom-6 lg:bottom-8 right-[var(--spacing-page-x)] lg:right-[var(--spacing-page-x-lg)] z-40 flex items-center justify-center w-11 h-11 ") +
+        "focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] focus-visible:outline-offset-4 focus-visible:rounded-full"
+      }
     >
       {/*
         Transparent PNG, original geometry preserved — not redrawn, not distorted,
@@ -284,7 +296,7 @@ export function VirusMark() {
           focus). Absolutely positioned so it never affects layout and
           reserves no space. */}
       <span aria-hidden="true" className="virus-hint type-metadata text-[var(--color-text-muted)]">
-        again?
+        {hint}
       </span>
     </button>
   );

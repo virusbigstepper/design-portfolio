@@ -85,9 +85,9 @@ export default function RootLayout({
               gate above and CSS decide visibility and timing. Sits outside
               PageTransition like VirusMark so navigation never replays it. */}
           <Splash />
-          {/* Persistent personal signature mark / home control. Outside the
-              PageTransition so it never re-animates on navigation. */}
-          <VirusMark />
+          {/* MOCK: the corner mark now lives in the navbar, so the fixed one
+              is gone from the layout entirely. */}
+          {/* <VirusMark /> */}
         </AudioProvider>
         <Analytics />
       </body>
