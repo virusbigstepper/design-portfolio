@@ -2608,3 +2608,7 @@ html.bg-mono:not([data-theme="dark"]) .scene-clouds,
 html.bg-mono:not([data-theme="dark"]) .scene-stars,
 html.bg-mono:not([data-theme="dark"]) .scene-shoots { display: none; }
 html.bg-mono:not([data-theme="dark"]) .scene-haze { animation: none; }
+
+/* About state shows only about: the page's other blocks are taken out of the
+   flow while it is open, so there is nothing below it to scroll into. */
+[data-about-hidden] { display: none !important; }

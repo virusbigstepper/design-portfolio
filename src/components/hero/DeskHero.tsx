@@ -594,6 +594,31 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
 
   useEffect(() => () => clearAboutTimers(), []);
 
+  /* About shows only about: while it is open, every branch of the page that
+     is not on the hero's path is taken out of the flow, so scrolling inside
+     about never turns up the quote or the work below it. Going back restores
+     everything. */
+  useEffect(() => {
+    const hero = document.querySelector(".dk-hero") as HTMLElement | null;
+    if (!hero) return;
+    if (!inAbout) {
+      document.querySelectorAll("[data-about-hidden]").forEach((el) => el.removeAttribute("data-about-hidden"));
+      return;
+    }
+    const keep = (el: Element) =>
+      el.matches("header") || el.querySelector("header") || el.tagName === "SCRIPT" || el.tagName === "STYLE";
+    let node: HTMLElement = hero;
+    while (node.parentElement && node.parentElement !== document.body) {
+      const parent: HTMLElement = node.parentElement;
+      [...parent.children].forEach((el) => {
+        if (el === node) return;
+        if (keep(el)) return;
+        el.setAttribute("data-about-hidden", "");
+      });
+      node = parent;
+    }
+  }, [inAbout]);
+
   useEffect(() => {
     if (aboutStage !== "name") return;
     const id = window.requestAnimationFrame(() => measureName());
