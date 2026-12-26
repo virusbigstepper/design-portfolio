@@ -36,9 +36,6 @@ export type NavTone = "default" | "blueBar" | "bluePill";
 
 const NAV_LINKS: { label: string; href: string; icon: "folder" | "book" | "spark" | "grid" }[] = [
   { label: "work", href: "/selected-work", icon: "folder" },
-  { label: "read", href: "/read/random-thoughts", icon: "book" },
-  { label: "make", href: "/make/process", icon: "spark" },
-  { label: "archive", href: "/archive", icon: "grid" },
 ];
 
 function NavIcon({ name }: { name: "folder" | "book" | "spark" | "grid" }) {
