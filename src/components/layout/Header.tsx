@@ -11,11 +11,69 @@
  * a track happens to be loaded yet.
  */
 
+"use client";
+
+import { useEffect, useState } from "react";
+
 import { HeaderMusicControl } from "@/components/audio/HeaderMusicControl";
 import { Grid, GridSection } from "@/components/layout/Grid";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 
-export function Header() {
+/* MOCK: the bar as a floating pill. "plain" is the live bar; "pill" is the
+   pill all the time; "pillOnScroll" keeps the plain bar over the hero and
+   swaps to a tighter pill once the hero is behind you. Nothing moves. */
+export type HeaderVariant = "plain" | "pill" | "pillOnScroll";
+
+const PILL =
+  "flex items-center gap-4 rounded-full border border-[var(--color-border)] " +
+  "bg-[color-mix(in_srgb,var(--color-bg)_98%,transparent)] backdrop-blur-md " +
+  "shadow-[0_1px_2px_rgba(0,0,0,0.05),0_8px_24px_rgba(0,0,0,0.04)]";
+
+function Items({ tight = false }: { tight?: boolean }) {
+  return (
+    <div className={"flex items-center " + (tight ? "gap-3 sm:gap-4" : "gap-4 sm:gap-5")}>
+      <ThemeToggle />
+      <HeaderMusicControl />
+      <a
+        href="/Nilesh%20Resume.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group flex items-center gap-2 type-nav text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] interactive"
+        aria-label="View resume (PDF)"
+      >
+        <span className="link-line">view resume</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+          className="text-[var(--color-accent)] link-nudge" aria-hidden="true">
+          <circle cx="8" cy="8" r="7.5" stroke="currentColor" />
+          <path d="M6 5l3 3-3 3" stroke="currentColor" strokeWidth="1.2"
+            strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </a>
+      <a
+        href="mailto:nileshranjan2005@gmail.com"
+        className="hidden sm:inline type-nav text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] link-line interactive"
+      >
+        nileshranjan2005@gmail.com
+      </a>
+    </div>
+  );
+}
+
+export function Header({ variant = "plain" }: { variant?: HeaderVariant }) {
+  if (variant === "pill") {
+    return (
+      <header className="px-[var(--spacing-page-x)] pt-3 pb-1 lg:px-[var(--spacing-page-x-lg)]">
+        <div className={`${PILL} mx-auto flex w-full max-w-[1180px] items-center justify-between gap-4 px-5 py-2.5 max-sm:w-fit max-sm:justify-center`}>
+          <div className="hidden items-center gap-2 sm:flex">
+            <span className="inline-block w-2 h-2 rounded-full bg-[var(--color-text-primary)]" aria-hidden="true" />
+            <span className="type-body text-[var(--color-text-secondary)]">product &amp; graphic designer</span>
+          </div>
+          <Items />
+        </div>
+      </header>
+    );
+  }
+
   return (
     <header className="grid-row-line sticky top-0 z-50 flex items-center justify-between border-b border-[var(--color-grid-line)] bg-[var(--color-bg)] px-[var(--spacing-page-x)] lg:px-[var(--spacing-page-x-lg)] py-4">
       <div className="flex items-center gap-2">
@@ -28,42 +86,7 @@ export function Header() {
         </span>
       </div>
 
-      <div className="flex items-center gap-4 sm:gap-5">
-        <ThemeToggle />
-        <HeaderMusicControl />
-        <a
-          href="/Nilesh%20Resume.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group flex items-center gap-2 type-nav text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] interactive"
-          aria-label="View resume (PDF)"
-        >
-          <span className="link-line">view resume</span>
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 16 16"
-            fill="none"
-            className="text-[var(--color-accent)] link-nudge"
-            aria-hidden="true"
-          >
-            <circle cx="8" cy="8" r="7.5" stroke="currentColor" />
-            <path
-              d="M6 5l3 3-3 3"
-              stroke="currentColor"
-              strokeWidth="1.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </a>
-        <a
-          href="mailto:nileshranjan2005@gmail.com"
-          className="hidden sm:inline type-nav text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] link-line interactive"
-        >
-          nileshranjan2005@gmail.com
-        </a>
-      </div>
+      <Items />
     </header>
   );
 }
@@ -77,7 +100,64 @@ export function Header() {
  * block is the page, so the bar stays put while the page scrolls under it —
  * no hiding, no shrinking, no drift.
  */
-export function StickyHeader() {
+/* the tighter pill, on its own, centred: what "pillOnScroll" turns into once
+   the hero is behind you. Same items, less air. */
+function TightPill() {
+  return (
+    <div className={`${PILL} gap-3 px-4 py-2`}>
+      <Items tight />
+    </div>
+  );
+}
+
+function ScrollPillHeader() {
+  const [past, setPast] = useState(false);
+
+  useEffect(() => {
+    const hero = document.querySelector(".dk-hero");
+    const check = () => {
+      const bottom = hero ? hero.getBoundingClientRect().bottom : window.innerHeight;
+      setPast(bottom <= 72);
+    };
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
+  }, []);
+
+  return (
+    <div className="sticky top-0 z-50">
+      <div className="relative">
+        <div className={past ? "pointer-events-none opacity-0" : "opacity-100 transition-opacity duration-200"}>
+          <Header />
+        </div>
+        <div
+          className={
+            "absolute inset-x-0 top-0 flex justify-center px-[var(--spacing-page-x)] pt-3 transition-opacity duration-300 " +
+            (past ? "opacity-100" : "pointer-events-none opacity-0")
+          }
+        >
+          <TightPill />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function StickyHeader({ variant = "plain" }: { variant?: HeaderVariant }) {
+  if (variant === "pillOnScroll") return <ScrollPillHeader />;
+
+  if (variant === "pill") {
+    return (
+      <div className="sticky top-0 z-50">
+        <Header variant="pill" />
+      </div>
+    );
+  }
+
   return (
     <div className="sticky top-0 z-50 bg-[var(--color-bg)]">
       <Grid>
