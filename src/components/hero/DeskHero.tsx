@@ -279,6 +279,7 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
   /* MOCK: where the name's TEXT starts inside its box, so the doodle under it
      can sit on the text's left edge rather than the box's. */
   const [nameTextX, setNameTextX] = useState(0);
+  const [nameTextW, setNameTextW] = useState(0);
   const [cycleKey, setCycleKey] = useState(0);
   const [hov, setHov] = useState<number | null>(null);
   /* The cards rise out of the pocket on hover only. Touch devices have no
@@ -569,6 +570,7 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
     }
     const text = range.getBoundingClientRect();
     setNameTextX(Math.round(text.left - el.getBoundingClientRect().left));
+    setNameTextW(Math.round(text.width));
     el.style.transform = applied;
     el.style.transition = appliedTransition;
     const hero = el.closest(".dk-hero") as HTMLElement | null;
@@ -711,7 +713,13 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
             <>
               <br />
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/doodles/squiggle.png" alt="" aria-hidden="true" className="ab-squiggle" />
+              <img
+                src="/images/doodles/squiggle.png"
+                alt=""
+                aria-hidden="true"
+                className="ab-squiggle"
+                style={nameTextW ? { width: `${nameTextW}px` } : undefined}
+              />
             </>
           ) : null}
         </h1>

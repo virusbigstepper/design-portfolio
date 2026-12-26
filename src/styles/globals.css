@@ -2730,6 +2730,7 @@ html[data-theme="dark"] .ab-doodle { filter: invert(1) brightness(1.6); opacity:
 .ab-squiggle {
   display: inline-block;
   width: 128px;
+  max-width: 100%;
   height: auto;
   margin-top: 10px;
   opacity: 0.8;
@@ -2737,7 +2738,7 @@ html[data-theme="dark"] .ab-doodle { filter: invert(1) brightness(1.6); opacity:
   vertical-align: top;
 }
 @media (max-width: 767px) {
-  .ab-squiggle { width: 96px; margin: 10px 0 4px; }
+  .ab-squiggle { margin: 8px 0 4px; }
 }
 html[data-theme="dark"] .ab-squiggle { filter: invert(1) brightness(1.6); opacity: 0.65; }
 
