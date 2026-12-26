@@ -6,6 +6,7 @@ import Folder from "@/components/hero/folder/Folder";
 import { MACOS_FOLDER_BLUE, buildPalette } from "@/components/hero/folder/folderTheme";
 import { useRouter } from "next/navigation";
 import { FAV_CLIPS } from "@/components/hero/Wordmark";
+import { ScrollDepth } from "@/components/hero/ScrollDepth";
 
 export const DESK_CSS = `
 .dk{--bg:#ffffff;--ink:#1b1a17;--mut:#6f6a5e;--line:rgba(27,26,23,.2);--card:#fdfbf5;--acc:#2f5bff;
@@ -29,8 +30,16 @@ html[data-theme="dark"] .dk{--bg:#121211;--ink:#efece5;--mut:#8d968f;--line:rgba
     linear-gradient(to right, var(--gridB) 1px, transparent 1px),
     linear-gradient(to bottom, var(--gridB) 1px, transparent 1px);
   background-size:10px 10px,10px 10px,100px 100px,100px 100px;
-  background-position:-1px -1px;
+  background-position:calc(-1px + var(--sy,0) * .35px) calc(-1px + var(--sy,0) * .35px);
   display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
+/* MOCK: the hero as three depths. The grid moves slowest (0.35 of the page),
+   the folder a little slower than the page, the type a touch faster, so a
+   scroll separates them instead of dragging one flat sheet. --sy is the
+   scroll offset in pixels, written by ScrollDepth. The numbers are the whole
+   effect: 0 would put every layer back on the page. */
+.dk-hero .name-row{transform:translate3d(0,calc(var(--sy,0) * -.04px),0)}
+.dk-hero .hl-wrap{transform:translate3d(0,calc(var(--sy,0) * -.04px),0)}
+.dk-hero .dk-stage{transform:translate3d(0,calc(var(--sy,0) * .06px),0)}
 .dk-top{text-align:center;position:relative;z-index:6}
 .dk-eyebrow{display:flex;justify-content:space-between;margin:16px 0 0}
 .dk-eyebrow p{margin:0;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
@@ -356,6 +365,8 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
   const [aboutStage, setAboutStage] = useState<"rest" | "clearing" | "name" | "photo" | "copy">("rest");
   const [nameDx, setNameDx] = useState(0);
   const nameRef = useRef<HTMLHeadingElement | null>(null);
+  /* MOCK: the hero element, so the scroll depth layer can publish --sy on it. */
+  const heroRef = useRef<HTMLElement | null>(null);
   const aboutTimers = useRef<number[]>([]);
   const inAbout = aboutStage === "name" || aboutStage === "photo" || aboutStage === "copy";
   const [flipped, setFlipped] = useState(false);
@@ -784,7 +795,11 @@ function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: 
   }, [inAbout]);
 
   return (
-    <section className={`dk-hero hv-${hv}${inAbout ? " about" : ""}${aboutStage === "clearing" ? " clearing" : ""}`}>
+    <section
+      ref={heroRef}
+      className={`dk-hero hv-${hv}${inAbout ? " about" : ""}${aboutStage === "clearing" ? " clearing" : ""}`}
+    >
+      <ScrollDepth host={heroRef} />
       <div className={`dk-top dk-top-${variant}`}>
         {inAbout ? (
           <div className="dk-back-row">
