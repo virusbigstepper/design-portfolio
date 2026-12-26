@@ -94,12 +94,12 @@ const CONNECT_LINKS: {
 
 export function Footer() {
   return (
-    <footer className="grid-row-line">
+    <footer className="grid-row-line relative">
       <h2 className="sr-only">Site information</h2>
 
       {/* Revealed as ONE composition — the four columns and the metadata row
           arrive together rather than as a dozen separate animations. */}
-      <Reveal>
+      <Reveal className="relative z-10">
         {/* Four primary columns */}
         <div className="grid grid-cols-2 lg:grid-cols-4 px-[var(--spacing-page-x)] lg:px-[var(--spacing-page-x-lg)] py-10 lg:py-14 gap-y-10 gap-x-6 lg:gap-x-0">
         {/* Column 1 — read more */}
@@ -209,6 +209,25 @@ export function Footer() {
         </div>
       </div>
       </Reveal>
+
+      {/* MOCK: the watercolour stems from the reference pin. Absolutely placed
+          in the footer's own bottom-right corner, in the white to the right of
+          the connect links and above the metadata row, so the footer keeps its
+          height and the columns do not move. Its background is the page's own
+          white and multiply drops it, so the grid lines keep running behind it
+          instead of stopping at a box. Native size is 300x349: it is always
+          shown smaller than that. It is a background layer, not a block: it sits at
+          z-0 with the footer's own content at z-10 above it, so the links and
+          the metadata line read over it and the footer keeps its height at both
+          widths. On a phone the heads fall in the white between the connect
+          links and the metadata line, and only the thin stems cross text. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/images/flowers-sway.gif"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[var(--spacing-page-x)] bottom-[4px] z-0 h-[160px] w-auto select-none mix-blend-multiply lg:right-[var(--spacing-page-x-lg)] lg:bottom-[40px] lg:h-[160px]"
+      />
     </footer>
   );
 }
