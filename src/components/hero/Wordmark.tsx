@@ -67,7 +67,7 @@ import { useAudio } from "@/components/audio/AudioProvider";
 const PHOTO_SRC = "/images/personal/nilesh-photo.JPG";
 /* Back-face pick — one item fills the whole back, chosen at random on every
    flip to the back. `t` feeds the "i love ..." caption under the card. */
-const FAV_CLIPS: { v?: string; img?: string; t: string }[] = [
+export const FAV_CLIPS: { v?: string; img?: string; t: string }[] = [
   { v: "/images/personal/anime-fav-1.mp4", t: "cowboy bebop" },
   { v: "/images/personal/anime-fav-2.mp4", t: "hajime no ippo" },
   { v: "/images/personal/anime-fav-3.mp4", t: "slam dunk" },

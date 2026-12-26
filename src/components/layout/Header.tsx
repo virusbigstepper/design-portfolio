@@ -24,12 +24,35 @@ import { ThemeToggle } from "@/components/layout/ThemeToggle";
    swaps to a tighter pill once the hero is behind you. Nothing moves. */
 export type HeaderVariant = "plain" | "pill" | "pillOnScroll";
 
+/* MOCK: how the mail option shows. "text" is the live treatment (the address
+   as a link on desktop, hidden on phone); "both" keeps that address and adds
+   the circular button; "button" is the circular button on its own. */
+export type MailMode = "text" | "both" | "button";
+
+/* MOCK: circular mail button, the site's accent blue, envelope glyph. */
+function MailButton() {
+  return (
+    <a
+      href="mailto:nileshranjan2005@gmail.com"
+      aria-label="Email Nilesh"
+      title="nileshranjan2005@gmail.com"
+      className="mail-btn interactive inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--color-accent)] transition-transform duration-200 hover:scale-[1.08] focus-visible:scale-[1.08]"
+    >
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="2.5" y="5" width="19" height="14" rx="2.5" />
+        <path d="M3.2 6.4 12 13l8.8-6.6" />
+      </svg>
+    </a>
+  );
+}
+
 const PILL =
   "flex items-center gap-4 rounded-full border border-[var(--color-border)] " +
   "bg-[color-mix(in_srgb,var(--color-bg)_98%,transparent)] backdrop-blur-md " +
   "shadow-[0_1px_2px_rgba(0,0,0,0.05),0_8px_24px_rgba(0,0,0,0.04)]";
 
-function Items({ tight = false }: { tight?: boolean }) {
+function Items({ tight = false, mail = "text" }: { tight?: boolean; mail?: MailMode }) {
   return (
     <div className={"flex items-center " + (tight ? "gap-3 sm:gap-4" : "gap-4 sm:gap-5")}>
       <ThemeToggle />
@@ -49,17 +72,20 @@ function Items({ tight = false }: { tight?: boolean }) {
             strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </a>
-      <a
-        href="mailto:nileshranjan2005@gmail.com"
-        className="hidden sm:inline type-nav text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] link-line interactive"
-      >
-        nileshranjan2005@gmail.com
-      </a>
+      {mail !== "button" && (
+        <a
+          href="mailto:nileshranjan2005@gmail.com"
+          className="hidden sm:inline type-nav text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] link-line interactive"
+        >
+          nileshranjan2005@gmail.com
+        </a>
+      )}
+      {mail !== "text" && <MailButton />}
     </div>
   );
 }
 
-export function Header({ variant = "plain" }: { variant?: HeaderVariant }) {
+export function Header({ variant = "plain", mail = "text" }: { variant?: HeaderVariant; mail?: MailMode }) {
   if (variant === "pill") {
     return (
       <header className="px-[var(--spacing-page-x)] pt-3 pb-1 lg:px-[var(--spacing-page-x-lg)]">
@@ -68,7 +94,7 @@ export function Header({ variant = "plain" }: { variant?: HeaderVariant }) {
             <span className="inline-block w-2 h-2 rounded-full bg-[var(--color-text-primary)]" aria-hidden="true" />
             <span className="type-body text-[var(--color-text-secondary)]">product &amp; graphic designer</span>
           </div>
-          <Items />
+          <Items mail={mail} />
         </div>
       </header>
     );
@@ -86,7 +112,7 @@ export function Header({ variant = "plain" }: { variant?: HeaderVariant }) {
         </span>
       </div>
 
-      <Items />
+      <Items mail={mail} />
     </header>
   );
 }
@@ -100,17 +126,22 @@ export function Header({ variant = "plain" }: { variant?: HeaderVariant }) {
  * block is the page, so the bar stays put while the page scrolls under it —
  * no hiding, no shrinking, no drift.
  */
+/* MOCK: the glass surface for the pill that appears on scroll. The blur,
+   transparency, hairline edge and shadow live in .pill-glass (globals.css)
+   so the -webkit- prefix and the no-support fallback are in one place. */
+const GLASS = "flex items-center gap-4 rounded-full pill-glass";
+
 /* the tighter pill, on its own, centred: what "pillOnScroll" turns into once
    the hero is behind you. Same items, less air. */
-function TightPill() {
+function TightPill({ mail = "text" }: { mail?: MailMode }) {
   return (
-    <div className={`${PILL} gap-3 px-4 py-2`}>
-      <Items tight />
+    <div className={`${GLASS} gap-3 px-4 py-2`}>
+      <Items tight mail={mail} />
     </div>
   );
 }
 
-function ScrollPillHeader() {
+function ScrollPillHeader({ mail = "text" }: { mail?: MailMode }) {
   const [past, setPast] = useState(false);
 
   useEffect(() => {
@@ -132,7 +163,7 @@ function ScrollPillHeader() {
     <div className="sticky top-0 z-50">
       <div className="relative">
         <div className={past ? "pointer-events-none opacity-0" : "opacity-100 transition-opacity duration-200"}>
-          <Header />
+          <Header mail={mail} />
         </div>
         <div
           className={
@@ -140,20 +171,26 @@ function ScrollPillHeader() {
             (past ? "opacity-100" : "pointer-events-none opacity-0")
           }
         >
-          <TightPill />
+          <TightPill mail={mail} />
         </div>
       </div>
     </div>
   );
 }
 
-export function StickyHeader({ variant = "plain" }: { variant?: HeaderVariant }) {
-  if (variant === "pillOnScroll") return <ScrollPillHeader />;
+export function StickyHeader({
+  variant = "plain",
+  mail = "text",
+}: {
+  variant?: HeaderVariant;
+  mail?: MailMode;
+}) {
+  if (variant === "pillOnScroll") return <ScrollPillHeader mail={mail} />;
 
   if (variant === "pill") {
     return (
       <div className="sticky top-0 z-50">
-        <Header variant="pill" />
+        <Header variant="pill" mail={mail} />
       </div>
     );
   }
@@ -162,7 +199,7 @@ export function StickyHeader({ variant = "plain" }: { variant?: HeaderVariant })
     <div className="sticky top-0 z-50 bg-[var(--color-bg)]">
       <Grid>
         <GridSection noBorderTop>
-          <Header />
+          <Header mail={mail} />
         </GridSection>
       </Grid>
     </div>

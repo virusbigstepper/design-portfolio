@@ -2608,3 +2608,75 @@ html.bg-mono:not([data-theme="dark"]) .scene-clouds,
 html.bg-mono:not([data-theme="dark"]) .scene-stars,
 html.bg-mono:not([data-theme="dark"]) .scene-shoots { display: none; }
 html.bg-mono:not([data-theme="dark"]) .scene-haze { animation: none; }
+
+/* -------------------------------------------------------------------------
+   MOCK: glass pill for the navbar variant B (pill only after the hero).
+   Semi-transparent surface, a real backdrop blur so the content passing
+   underneath is frosted rather than cut off, a hairline edge and a soft
+   drop shadow. -webkit- prefix kept for iOS Safari, which still needs it
+   (and needs the blur to sit on the same element that has the background).
+   Where backdrop-filter is unsupported the surface turns nearly opaque so
+   the bar stays readable instead of letting text through.
+   ------------------------------------------------------------------------- */
+.pill-glass {
+  background: color-mix(in srgb, var(--color-bg) 64%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid color-mix(in srgb, var(--color-text-primary) 9%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #fff 70%, transparent),
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 10px 30px rgba(0, 0, 0, 0.07);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .pill-glass {
+    background: color-mix(in srgb, var(--color-bg) 94%, transparent);
+  }
+}
+
+html[data-theme="dark"] .pill-glass {
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #fff 8%, transparent),
+    0 1px 2px rgba(0, 0, 0, 0.5),
+    0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* MOCK: the circular mail button in the navbar. White glyph on the site's
+   accent blue in light mode; the dark theme's accent is a lighter blue, so
+   the glyph flips to near-black there to keep the contrast. */
+.mail-btn { color: #fff; }
+html[data-theme="dark"] .mail-btn { color: #0d0d10; }
+
+/* MOCK: the about photo's favourites. Each one fades in as the cycle
+   advances; the card's own flip is untouched. */
+.dk-photo .back .fav-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: favfade 500ms ease both;
+}
+@keyframes favfade { from { opacity: 0.1 } to { opacity: 1 } }
+@media (prefers-reduced-motion: reduce) {
+  .dk-photo .back .fav-media { animation: none }
+}
+
+/* MOCK: about state shows only about. The page's other top-level blocks are
+   taken out of the flow while it is open, so there is nothing below it to
+   scroll into; going back restores them. */
+[data-about-hidden] { display: none !important; }
+
+/* MOCK: one small doodle beside the about heading, the site's own asterisk,
+   kept tiny so it reads as a mark and not as decoration. */
+.ab-doodle {
+  display: inline-block;
+  width: 13px;
+  height: auto;
+  margin-left: 7px;
+  vertical-align: 5px;
+  opacity: 0.72;
+  transform: rotate(-9deg);
+}
+html[data-theme="dark"] .ab-doodle { filter: invert(1) brightness(1.6); opacity: 0.6; }
