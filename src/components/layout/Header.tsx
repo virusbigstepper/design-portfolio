@@ -96,7 +96,7 @@ export function DividedBar({ tone = "default" }: { tone?: NavTone }) {
     >
       <div className="flex items-center justify-center gap-3">
         <VirusMark inline hint="virusbigstepper" />
-        <div className={"nav-pill " + (tone === "default" || tone === "bluePill" ? "nav-blue-pill" : "")}>
+        <div className={"nav-pill " + (tone === "bluePill" ? "nav-blue-pill" : "")}>
           {NAV_LINKS.map((l) => (
             <a key={l.label} href={l.href} className="nav-link interactive">
               <NavIcon name={l.icon} />
