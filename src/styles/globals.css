@@ -2744,12 +2744,12 @@ html[data-theme="dark"] .ab-squiggle { filter: invert(1) brightness(1.6); opacit
 /* MOCK: the virus mark inside the navbar. Its hint sits under the mark rather
    than to the left of it, and the circle it lives in matches the bar. */
 .nav-mark {
-  width: 40px; height: 40px; border-radius: 9999px;
-  border: 1px solid var(--color-border);
-  background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+  width: 46px; height: 46px; border-radius: 9999px;
+  border: 0; background: transparent; box-shadow: none;
 }
-.nav-mark .virus-mark { width: 22px; }
-.nav-mark .cd-mark { width: 24px; height: 24px; }
+.nav-mark .virus-mark { width: 34px; opacity: 1; }
+.nav-mark .cd-mark { width: 34px; height: 34px; opacity: 1; }
+.nav-mark:hover .virus-mark, .nav-mark:hover .cd-mark { opacity: 1; }
 .nav-mark .virus-hint {
   right: auto; left: 50%; bottom: auto; top: 100%;
   transform: translate(-50%, 4px);
