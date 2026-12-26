@@ -75,19 +75,31 @@ html[data-theme="dark"] .dk{--bg:#121211;--ink:#efece5;--mut:#8d968f;--line:rgba
 .hnd.tr{right:-10px;top:-8px}
 .hnd.bl{left:-10px;bottom:-8px}
 .hnd.br{right:-10px;bottom:-8px}
-/* MOCK: the "hello, i'm" line and the new hero copy */
-.hello-row{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 12px;
-  font-family:var(--font-sans);font-size:12px;letter-spacing:.02em;color:var(--mut)}
-.hello-photo{width:26px;height:26px;border-radius:50%;object-fit:cover;border:1px solid var(--line);flex:none}
+/* The greeting line above the name: his portrait, then hello, i'm. */
+.hello-pill{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 5px;border-radius:9999px;
+  border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 70%,transparent);
+  font-family:var(--font-sans);font-size:13px;letter-spacing:.01em;color:var(--mut);white-space:nowrap}
+.hello-pill img{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
+.name-row{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:nowrap}
+.name-row .dk-name{margin:0}
+.name-row .dk-name{flex:none}
+@media (max-width:760px){
+  .name-row{gap:10px}
+  .hello-pill{font-size:11px;gap:6px;padding:4px 10px 4px 4px}
+  .hello-pill img{width:26px;height:26px}
+}
 .hl{margin:8px auto 0;max-width:720px;font-family:var(--font-serif);font-weight:400;letter-spacing:-.02em;
   line-height:1.14;font-size:clamp(24px,3.2vw,42px);color:var(--ink)}
 .hl em{font-style:italic}
+.hl mark{background:#ffd2e6;color:#1b1a17;padding:1px 6px;border-radius:2px}
+.hl-wrap{position:relative;max-width:760px;margin:0 auto}
+.hl-wrap .h-arrow-anchor{display:inline-block;vertical-align:.06em;margin-left:12px}
 .hl-sub{margin:10px auto 0;max-width:640px;font-family:var(--font-sans);font-size:clamp(12px,1.35vw,16px);
   letter-spacing:-.005em;color:var(--mut)}
 @media (max-width:760px){
-  .hello-row{font-size:11px;margin-bottom:9px}
-  .hello-photo{width:22px;height:22px}
-  .hl{font-size:clamp(19px,5.2vw,24px);line-height:1.16}
+  .hl{font-size:clamp(18px,4.9vw,24px);line-height:1.3}
+  .hl .cv-sel::after{inset:-4px -6px}
+  .hl .h-arrow-anchor{margin-left:4px}
   .hl-sub{font-size:12px;max-width:330px}
 }
 .cv-c{margin:8px 0 0;font-family:var(--font-sans);font-size:clamp(14px,1.5vw,20px);letter-spacing:-.01em;color:var(--ink)}
@@ -282,7 +294,51 @@ const slotNode = (src: string, i: number) => (
 
 
 
-function DeskHeroInner({ variant = "b", hv = "1", mockGreet }: { variant?: "a" | "b"; hv?: string; mockGreet?: "above" | "eyebrow" }) {
+/* The hero headline is one string, so a different line can be dropped in
+   without touching the markup. The selection box and the pink highlight find
+   their phrases inside that string. */
+const HEADLINE =
+  "I design product interfaces, and the brand systems they sit inside.";
+
+function HeadlineParts({ text }: { text: string }) {
+  const targets = [
+    { phrase: "product interfaces", kind: "box" as const },
+    { phrase: "brand systems", kind: "mark" as const },
+  ];
+  const parts: React.ReactNode[] = [];
+  let rest = text;
+  let key = 0;
+  while (rest.length) {
+    let next: { i: number; t: (typeof targets)[number] } | null = null;
+    for (const t of targets) {
+      const i = rest.indexOf(t.phrase);
+      if (i >= 0 && (!next || i < next.i)) next = { i, t };
+    }
+    if (!next) {
+      parts.push(rest);
+      break;
+    }
+    if (next.i > 0) parts.push(rest.slice(0, next.i));
+    const seg = rest.slice(next.i, next.i + next.t.phrase.length);
+    parts.push(
+      next.t.kind === "box" ? (
+        <span key={key++} className="cv-sel">
+          {seg}
+          <i className="hnd tl" />
+          <i className="hnd tr" />
+          <i className="hnd bl" />
+          <i className="hnd br" />
+        </span>
+      ) : (
+        <mark key={key++}>{seg}</mark>
+      )
+    );
+    rest = rest.slice(next.i + next.t.phrase.length);
+  }
+  return <>{parts}</>;
+}
+
+function DeskHeroInner({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: string }) {
   // out[i] === true means section i is out on the page; false means it is inside the folder.
   const [out, setOut] = useState<boolean[]>([false, false, false]);
   const [phase, setPhase] = useState<"rest" | "ring">("rest");
@@ -730,13 +786,12 @@ function DeskHeroInner({ variant = "b", hv = "1", mockGreet }: { variant?: "a" |
             </button>
           </div>
         ) : null}
-        {mockGreet ? (
-          <div className="hello-row">
+        <div className="name-row">
+          <span className="hello-pill">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/personal/nilesh-photo.JPG" alt="" className="hello-photo" />
-            <span>hello, i&apos;m</span>
-          </div>
-        ) : null}
+            <img src="/images/personal/nilesh-photo.JPG" alt="" />
+            <span>hi, i&apos;m</span>
+          </span>
         <h1
           className="dk-name"
           ref={nameRef}
@@ -757,72 +812,31 @@ function DeskHeroInner({ variant = "b", hv = "1", mockGreet }: { variant?: "a" |
             </>
           ) : null}
         </h1>
-        {mockGreet === "above" ? (
-          <div className="dk-eyebrow">
-            <p>portfolio — 2025</p>
-            <p>delhi, india</p>
-          </div>
-        ) : null}
+        </div>
         <div className="dk-canvas">
-          {mockGreet ? (
-            <>
+          <>
+            <div className="hl-wrap">
               <p className="hl">
-                I design interfaces that <em>feel</em>{" "}simple, even when the system behind them
-                isn&apos;t.
-              </p>
-              <p className="hl-sub">
-                three years of graphic design, now product interfaces and the systems behind them.
+                <HeadlineParts text={HEADLINE} />
                 <span className="h-arrow-anchor">
-                  <button
-                    type="button"
-                    className="h-arrow"
-                    onClick={openAbout}
-                    aria-label="Know more about me"
-                  >
-                    <span className="lbl">about me</span>
-                    <span className="ic">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M3.5 12h15.5" />
-                        <path d="M13.4 6 19.6 12l-6.2 6" />
-                      </svg>
-                    </span>
-                  </button>
+                <button
+                  type="button"
+                  className="h-arrow"
+                  onClick={openAbout}
+                  aria-label="Know more about me"
+                >
+                  <span className="lbl">about me</span>
+                  <span className="ic">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M3.5 12h15.5" />
+                      <path d="M13.4 6 19.6 12l-6.2 6" />
+                    </svg>
+                  </span>
+                </button>
                 </span>
               </p>
-            </>
-          ) : (
-            <>
-          <p className="cv-b">
-            designing{" "}
-            <span className="cv-sel">
-              product interfaces
-              <i className="hnd tl" />
-              <i className="hnd tr" />
-              <i className="hnd bl" />
-              <i className="hnd br" />
-            </span>
-          </p>
-          <p className="cv-c">
-            and the <mark>brands</mark> around them
-            <span className="h-arrow-anchor">
-              <button
-                type="button"
-                className="h-arrow"
-                onClick={openAbout}
-                aria-label="Know more about me"
-              >
-                <span className="lbl">about me</span>
-                <span className="ic">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M3.5 12h15.5" />
-                    <path d="M13.4 6 19.6 12l-6.2 6" />
-                  </svg>
-                </span>
-              </button>
-            </span>
-          </p>
-            </>
-          )}
+            </div>
+          </>
         </div>
       </div>
 
@@ -973,11 +987,11 @@ function DeskHeroInner({ variant = "b", hv = "1", mockGreet }: { variant?: "a" |
   );
 }
 
-export function DeskHero({ variant = "b", hv = "1", mockGreet }: { variant?: "a" | "b"; hv?: string; mockGreet?: "above" | "eyebrow" }) {
+export function DeskHero({ variant = "b", hv = "1" }: { variant?: "a" | "b"; hv?: string }) {
   return (
     <div className="dk">
       <style dangerouslySetInnerHTML={{ __html: DESK_CSS }} />
-      <DeskHeroInner variant={variant} hv={hv} mockGreet={mockGreet} />
+      <DeskHeroInner variant={variant} hv={hv} />
     </div>
   );
 }
