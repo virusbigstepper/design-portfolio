@@ -258,9 +258,9 @@ html[data-theme="dark"] .dk .cv-c mark{background:#ffd2e6;color:#1b1a17}
 `;
 
 const FILES = [
-  { no: "01", name: "identity system", client: "gravity", img: "/images/gravity-brand-book/cover.png", cls: "dk-a", href: "/work/gravity-identity" },
-  { no: "02", name: "social media carousels", client: "gravity", img: "/images/gravity-carousels/c1-3.png", cls: "dk-b", href: "/work/gravity-carousels" },
-  { no: "03", name: "visual archive", client: "selected", img: "/images/visual-archive/jb-2.png", cls: "dk-c", href: "/archive" },
+  { no: "01", name: "identity system", img: "/images/gravity-brand-book/cover.png", cls: "dk-a", href: "/work/gravity-identity" },
+  { no: "02", name: "social media carousels", img: "/images/gravity-carousels/c1-3.png", cls: "dk-b", href: "/work/gravity-carousels" },
+  { no: "03", name: "visual archive", img: "/images/visual-archive/jb-2.png", cls: "dk-c", href: "/archive" },
 ];
 
 // What lives inside the folder. One real piece per section, in section order:
@@ -845,10 +845,7 @@ function DeskHeroInner({ variant = "b", hv = "1", mockGreet }: { variant?: "a" |
             <div className="ico">
               <img src={f.img} alt="" />
             </div>
-            <p className="lbl">
-              {f.name}
-              <b>{f.client}</b>
-            </p>
+            <p className="lbl">{f.name}</p>
           </div>
         ))}
 
