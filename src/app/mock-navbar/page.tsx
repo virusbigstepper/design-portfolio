@@ -13,9 +13,10 @@ import { Epigraph } from "@/components/layout/Epigraph";
 export default async function MockNavbar({
   searchParams,
 }: {
-  searchParams: Promise<{ v?: string; m?: string; n?: string; t?: string }>;
+  searchParams: Promise<{ v?: string; m?: string; n?: string; t?: string; h?: string }>;
 }) {
-  const { v, m, n, t } = await searchParams;
+  const { v, m, n, t, h } = await searchParams;
+  const hint = h === "alias" ? "my alias" : h === "thats" ? "thats my alias" : "virusbigstepper";
   const divided = n === "divided";
   const tone: NavTone = t === "blueBar" ? "blueBar" : t === "bluePill" ? "bluePill" : "default";
   const variant: HeaderVariant = v === "b" ? "pillOnScroll" : "pill";
@@ -23,7 +24,7 @@ export default async function MockNavbar({
 
   return (
     <>
-      {divided ? <DividedBar tone={tone} /> : <StickyHeader variant={variant} mail={mail} />}
+      {divided ? <DividedBar tone={tone} hint={hint} /> : <StickyHeader variant={variant} mail={mail} />}
       <DeskHero />
       <Grid>
         <GridSection>

@@ -2706,8 +2706,18 @@ html[data-theme="dark"] .ab-doodle { filter: invert(1) brightness(1.6); opacity:
 .nav-link:hover { color: var(--color-text-primary); }
 .nav-sep { width: 1px; height: 16px; background: var(--color-border); flex: none; }
 @media (max-width: 767px) {
-  .nav-pill { gap: 12px; padding: 8px 12px; }
-  .nav-link span { display: none; }
+  /* MOCK: on a phone the words stay and the icons go - a folder or a sparkle
+     says nothing, the word does. The toggle and the note stay as glyphs, and
+     cv stays a glyph too because four words is all the row has room for. */
+  .nav-pill { gap: 9px; padding: 8px 11px; }
+  .nav-link { gap: 0; font-size: 11px; flex: none; }
+  .nav-link svg { display: none; }
+  .nav-link span { display: inline; }
+  .nav-link-cv span { display: none; }
+  .nav-link-cv svg { display: block; }
+  .nav-sep { display: none; }
+  .nav-mark { width: 40px; height: 40px; }
+  .nav-mark .virus-mark { width: 30px; }
 }
 .nav-blue-bar { background: var(--color-accent); }
 .nav-blue-bar .nav-circle,

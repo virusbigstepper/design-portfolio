@@ -85,7 +85,14 @@ function NavIcon({ name }: { name: "folder" | "book" | "spark" | "grid" }) {
 /* MOCK: the divided bar. Three pieces: the monogram in a circle, one pill
    holding the section links each with a small line icon (plus the theme,
    music and resume controls after a hairline), and the filled mail circle. */
-export function DividedBar({ tone = "default" }: { tone?: NavTone }) {
+export function DividedBar({
+  tone = "default",
+  hint = "virusbigstepper",
+}: {
+  tone?: NavTone;
+  /* MOCK: what the mark says on hover. */
+  hint?: string;
+}) {
   const blueBar = tone === "blueBar";
   return (
     <header
@@ -95,7 +102,7 @@ export function DividedBar({ tone = "default" }: { tone?: NavTone }) {
       }
     >
       <div className="flex items-center justify-center gap-3">
-        <VirusMark inline hint="virusbigstepper" />
+        <VirusMark inline hint={hint} />
         <div className={"nav-pill " + (tone === "bluePill" ? "nav-blue-pill" : "")}>
           {NAV_LINKS.map((l) => (
             <a key={l.label} href={l.href} className="nav-link interactive">
@@ -111,7 +118,7 @@ export function DividedBar({ tone = "default" }: { tone?: NavTone }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="View resume (PDF)"
-            className="nav-link interactive"
+            className="nav-link nav-link-cv interactive"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
               strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
