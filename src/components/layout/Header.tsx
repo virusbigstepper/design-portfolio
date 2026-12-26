@@ -23,7 +23,7 @@ import { VirusMark } from "@/components/layout/VirusMark";
 /* MOCK: the bar as a floating pill. "plain" is the live bar; "pill" is the
    pill all the time; "pillOnScroll" keeps the plain bar over the hero and
    swaps to a tighter pill once the hero is behind you. Nothing moves. */
-export type HeaderVariant = "plain" | "pill" | "pillOnScroll";
+export type HeaderVariant = "divided" | "plain" | "pill" | "pillOnScroll";
 
 /* MOCK: how the mail option shows. "text" is the live treatment (the address
    as a link on desktop, hidden on phone); "both" keeps that address and adds
@@ -281,12 +281,14 @@ function ScrollPillHeader({ mail = "text" }: { mail?: MailMode }) {
 }
 
 export function StickyHeader({
-  variant = "plain",
+  variant = "divided",
   mail = "text",
 }: {
   variant?: HeaderVariant;
   mail?: MailMode;
 }) {
+  if (variant === "divided") return <DividedBar />;
+
   if (variant === "pillOnScroll") return <ScrollPillHeader mail={mail} />;
 
   if (variant === "pill") {

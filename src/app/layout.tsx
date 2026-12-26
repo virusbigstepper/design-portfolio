@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { fontBody, fontDisplay, fontSerif } from "@/lib/fonts";
 import { AudioProvider } from "@/components/audio/AudioProvider";
 import { PageTransition } from "@/components/motion/PageTransition";
-import { VirusMark } from "@/components/layout/VirusMark";
 import { Splash } from "@/components/motion/Splash";
 import "@/styles/globals.css";
 import { Analytics } from "@vercel/analytics/next";
@@ -85,9 +84,8 @@ export default function RootLayout({
               gate above and CSS decide visibility and timing. Sits outside
               PageTransition like VirusMark so navigation never replays it. */}
           <Splash />
-          {/* MOCK: the corner mark now lives in the navbar, so the fixed one
-              is gone from the layout entirely. */}
-          {/* <VirusMark /> */}
+          {/* The personal signature mark now lives in the navbar, so the fixed
+              corner mark is gone from the layout entirely. */}
         </AudioProvider>
         <Analytics />
       </body>
