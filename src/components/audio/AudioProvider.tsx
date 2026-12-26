@@ -55,6 +55,13 @@ import { playlist, type Track } from "@/data/playlist";
  */
 
 const STORAGE_KEY = "portfolio-audio-prefs-v1";
+/* What the player was doing a moment ago, for THIS tab only. Written while a
+   track plays and read back on mount: if the click that opened the new page
+   ended up reloading the document instead of routing to it, the track picks up
+   where it was instead of dying with the old document. Session-scoped and
+   short-lived, so a fresh visit still never starts on its own. */
+const LIVE_KEY = "portfolio-audio-live-v1";
+const LIVE_MAX_AGE_MS = 20000;
 const DEFAULT_VOLUME = 0.2;
 
 interface StoredPrefs {
@@ -105,6 +112,29 @@ function freshBag(n: number, avoid: number | null): number[] {
   return bag;
 }
 
+function writeLive(playing: boolean, trackId: string | null, t: number) {
+  try {
+    sessionStorage.setItem(
+      LIVE_KEY,
+      JSON.stringify({ playing, trackId, t, at: Date.now() }),
+    );
+  } catch {
+    /* storage unavailable: nothing to restore, nothing breaks */
+  }
+}
+
+function readLive(): { playing: boolean; trackId: string | null; t: number; at: number } | null {
+  try {
+    const raw = sessionStorage.getItem(LIVE_KEY);
+    if (!raw) return null;
+    const v = JSON.parse(raw) as { playing?: boolean; trackId?: string | null; t?: number; at?: number };
+    if (typeof v?.at !== "number") return null;
+    return { playing: !!v.playing, trackId: v.trackId ?? null, t: typeof v.t === "number" ? v.t : 0, at: v.at };
+  } catch {
+    return null;
+  }
+}
+
 interface AudioState {
   track: Track | null;
   trackNumber: number; // 1-based position in the playlist, for display
@@ -143,6 +173,8 @@ export function AudioProvider({ children }: { children: ReactNode }) {
    *  because the platform can pause the element on its own (a route change on
    *  some mobile browsers does exactly that), and that is not a decision. */
   const wantsPlayRef = useRef(false);
+  /** The id of whatever track the element currently holds, for the live record. */
+  const currentIdRef = useRef<string | null>(null);
   const shuffleRef = useRef(true);
   /** Last non-zero volume, so unmuting restores it instead of jumping to 1.0. */
   const lastNonZeroVolumeRef = useRef(DEFAULT_VOLUME);
@@ -203,20 +235,72 @@ export function AudioProvider({ children }: { children: ReactNode }) {
         historyIndexRef.current = 0;
         if (restored.src) {
           audio.src = restored.src;
+          currentIdRef.current = restored.id;
         }
       }
     }
 
+    /* Picking the track back up after a document reload that happened mid-song
+       (a route change that fell back to a full load tears the app down, and
+       with it the old player). Only within seconds of the last write, so an
+       ordinary visit still starts silent. */
+    const live = readLive();
+    if (live && live.playing && Date.now() - live.at < LIVE_MAX_AGE_MS) {
+      const liveIdx = live.trackId ? playlist.findIndex((t) => t.id === live.trackId) : -1;
+      const resumed = liveIdx !== -1 ? playlist[liveIdx] : null;
+      if (resumed && resumed.src) {
+        setTrackIndex(liveIdx);
+        historyRef.current = [liveIdx];
+        historyIndexRef.current = 0;
+        currentIdRef.current = resumed.id;
+        audio.src = resumed.src;
+        const resumeAt = live.t;
+        audio.addEventListener(
+          "loadedmetadata",
+          () => {
+            try {
+              if (resumeAt > 0 && Number.isFinite(audio.duration) && resumeAt < audio.duration) {
+                audio.currentTime = resumeAt;
+              }
+            } catch {
+              /* seeking before the media is ready is not fatal */
+            }
+          },
+          { once: true },
+        );
+        wantsPlayRef.current = true;
+        audio
+          .play()
+          .then(() => setPlaying(true))
+          .catch(() => {
+            wantsPlayRef.current = false;
+            setPlaying(false);
+          });
+      }
+    }
+
+    let lastLiveWrite = 0;
     const onTime = () => {
       setCurrentTime(audio.currentTime);
       if (audio.duration && Number.isFinite(audio.duration)) {
         setDuration(audio.duration);
         setProgress(audio.currentTime / audio.duration);
       }
+      const now = Date.now();
+      if (now - lastLiveWrite > 800) {
+        lastLiveWrite = now;
+        writeLive(!audio.paused, currentIdRef.current, audio.currentTime);
+      }
     };
     const onReady = () => setAvailable(true);
-    const onPlay = () => setPlaying(true);
-    const onPause = () => setPlaying(false);
+    const onPlay = () => {
+      setPlaying(true);
+      writeLive(true, currentIdRef.current, audio.currentTime);
+    };
+    const onPause = () => {
+      setPlaying(false);
+      writeLive(false, currentIdRef.current, audio.currentTime);
+    };
     // Missing or undecodable file: keep the control inert for THIS track,
     // without crashing or leaving the rest of the site unaffected.
     const onError = () => {
@@ -264,6 +348,7 @@ export function AudioProvider({ children }: { children: ReactNode }) {
     setCurrentTime(0);
     setDuration(0);
 
+    currentIdRef.current = next.id;
     prefsRef.current = { ...prefsRef.current, lastTrackId: next.id };
     writePrefs(prefsRef.current);
 
