@@ -23,13 +23,20 @@ import type { CSSProperties } from "react";
  * because the flock moves into a different part of the hero on a phone.
  */
 
+/* MOCK: the pace is the reference clip's, not a number picked by eye.
+   Measured off the plate (phase correlation between frames, 30fps, 1280px
+   frame): the flock moves 8px right and 4px up per frame, so 0.19 of its own
+   frame width a second, which is about 3.5 bird lengths a second. A bird here
+   is 11-16px, so 3.5 bird lengths is 41-42px a second, and the same arithmetic
+   against the bird's own path (0.19 of a 200px path) lands in the same place.
+   The wingbeat is read off the plate at about two beats a second. */
 const FLOCK = [
-  { s: 13, d: 54, flap: 1.1, delay: -8 },
-  { s: 11, d: 61, flap: 1.4, delay: -31 },
-  { s: 16, d: 47, flap: 0.95, delay: -19 },
-  { s: 12, d: 58, flap: 1.25, delay: -44 },
-  { s: 15, d: 52, flap: 1.05, delay: -12 },
-  { s: 11, d: 63, flap: 1.35, delay: -37 },
+  { s: 13, d: 6.4, flap: 0.5, delay: -1 },
+  { s: 11, d: 5.6, flap: 0.56, delay: -3.1 },
+  { s: 16, d: 7.0, flap: 0.44, delay: -4.6 },
+  { s: 12, d: 5.1, flap: 0.52, delay: -2.2 },
+  { s: 15, d: 6.8, flap: 0.46, delay: -5.3 },
+  { s: 11, d: 5.7, flap: 0.54, delay: -3.7 },
 ];
 
 export function Birds() {

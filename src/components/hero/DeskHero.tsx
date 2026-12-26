@@ -320,20 +320,20 @@ html[data-theme="dark"] .dk-birds{filter:invert(1) brightness(1.15)}
 .dk-hero.about .dk-birds,.dk-hero.clearing .dk-birds{opacity:0}
 
 /* desktop: the white either side of the type and the folder */
-.dk-birds .b:nth-child(1){--x:40px;--y:14%;--travel:180px;--rise:-10px}
-.dk-birds .b:nth-child(2){--x:150px;--y:22%;--travel:160px;--rise:8px}
-.dk-birds .b:nth-child(3){--x:60px;--y:34%;--travel:200px;--rise:-14px}
-.dk-birds .b:nth-child(4){--x:120px;--y:47%;--travel:170px;--rise:6px}
-.dk-birds .b:nth-child(5){--x:1100px;--y:16%;--travel:220px;--rise:-8px}
-.dk-birds .b:nth-child(6){--x:1180px;--y:29%;--travel:180px;--rise:10px}
+.dk-birds .b:nth-child(1){--x:40px;--y:26%;--travel:240px;--rise:-120px}
+.dk-birds .b:nth-child(2){--x:120px;--y:40%;--travel:210px;--rise:-100px}
+.dk-birds .b:nth-child(3){--x:60px;--y:14%;--travel:260px;--rise:-130px}
+.dk-birds .b:nth-child(4){--x:150px;--y:52%;--travel:190px;--rise:-90px}
+.dk-birds .b:nth-child(5){--x:1100px;--y:18%;--travel:260px;--rise:-120px}
+.dk-birds .b:nth-child(6){--x:1180px;--y:34%;--travel:210px;--rise:-100px}
 
 @media (max-width:760px){
   /* on a phone there is no white beside the type, so the flock flies through
      the band between the headline and the folder and thins to four */
-  .dk-birds .b:nth-child(1){--x:-20px;--y:25%;--travel:380px;--rise:-8px}
-  .dk-birds .b:nth-child(2){--x:30px;--y:31%;--travel:340px;--rise:6px}
-  .dk-birds .b:nth-child(3){--x:120px;--y:27%;--travel:320px;--rise:-6px}
-  .dk-birds .b:nth-child(4){--x:200px;--y:35%;--travel:300px;--rise:8px}
+  .dk-birds .b:nth-child(1){--x:-20px;--y:25%;--travel:380px;--rise:-60px}
+  .dk-birds .b:nth-child(2){--x:30px;--y:31%;--travel:340px;--rise:-50px}
+  .dk-birds .b:nth-child(3){--x:120px;--y:27%;--travel:320px;--rise:-55px}
+  .dk-birds .b:nth-child(4){--x:200px;--y:35%;--travel:300px;--rise:-45px}
   .dk-birds .b:nth-child(5),.dk-birds .b:nth-child(6){display:none}
 }
 
