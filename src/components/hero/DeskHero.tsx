@@ -179,13 +179,18 @@ html[data-theme="dark"] .dk .cv-c mark{background:#ffd2e6;color:#1b1a17}
    only a hit area, so it can never push the arrow out to the right edge. */
 .h-arrow-anchor{position:relative;display:inline-block;width:14px;height:.48em;
   margin-left:13px;vertical-align:baseline}
+/* MOCK: the pill is sized around the circle rather than the circle filling the
+   pill. 46 tall with a 34px circle leaves 6px of air above and below it, and the
+   same 6px on its right, so the circle reads as a disc sitting in the pill
+   instead of the pill's edge. The label gets 18px on its left and 11px of gap,
+   so it is centred in the space the circle leaves. */
 .h-arrow{position:absolute;left:-8px;top:50%;transform:translateY(-50%);
   display:inline-flex;align-items:center;justify-content:center;gap:0;
-  border:0;padding:0 3px;height:36px;border-radius:999px;background-color:rgba(47,91,255,0);color:var(--acc);
-  cursor:pointer;white-space:nowrap;font-family:var(--font-sans);font-size:12px;font-weight:500;letter-spacing:.01em;
+  border:0;padding:0 3px;height:46px;border-radius:999px;background-color:rgba(47,91,255,0);color:var(--acc);
+  cursor:pointer;white-space:nowrap;font-family:var(--font-sans);font-size:13px;font-weight:500;letter-spacing:.01em;
   transition:background-color .2s ease,color .18s ease,
     padding .3s cubic-bezier(.4,0,.2,1),gap .3s cubic-bezier(.4,0,.2,1)}
-.h-arrow .ic{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;flex:none;
+.h-arrow .ic{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:none;
   border-radius:50%;background-color:transparent;transition:background-color .2s ease}
 .h-arrow svg{display:block;width:20px;height:20px;flex:none;transform:translateX(.25px)}
 .h-arrow .lbl{display:inline-block;max-width:0;overflow:hidden;white-space:nowrap;
@@ -193,9 +198,9 @@ html[data-theme="dark"] .dk .cv-c mark{background:#ffd2e6;color:#1b1a17}
 /* the pill only exists where a pointer can hover: on a phone the arrow is the
    control, and a tap goes straight to the about state */
 @media (hover:hover){
-  .h-arrow:hover,.h-arrow:focus-visible{padding:0 12px 0 12px;gap:9px;
+  .h-arrow:hover,.h-arrow:focus-visible{padding:0 6px 0 18px;gap:11px;
     background-color:var(--acc);color:#fff;outline:none}
-  .h-arrow:hover .lbl,.h-arrow:focus-visible .lbl{max-width:60px}
+  .h-arrow:hover .lbl,.h-arrow:focus-visible .lbl{max-width:64px}
   .h-arrow:hover .ic,.h-arrow:focus-visible .ic{background-color:#fff;color:var(--acc)}
 }
 @media (max-width:760px){
