@@ -208,38 +208,49 @@ export function Footer() {
           </div>
         </div>
 
-        {/* MOCK: the watercolour stems from the reference pin. It lives inside
-            the metadata row now, so its top edge is the divider itself and it
-            grows down from that line instead of rising up through the connect
-            column: on a phone the band under the divider is the only place
-            with room, and the heads sit just below the line, clear of behance
-            and the other links.
+        {/* MOCK: the watercolour stems from the reference pin, standing on the
+            divider.
 
-            It is sized by the band rather than by a fixed height (inset-y-0
-            plus h-full), so it always starts exactly on the line and ends on
-            the footer's edge whatever the row's height turns out to be. Width
-            follows the drawing's own aspect (300x349).
+            The drawing's BASE sits on the divider and it grows UPWARD from
+            that line, behind the columns, the way it does at 1440: on a phone
+            the connect column is the bottom-right cell, so the cluster rises
+            through it and its heads reach into the row above. Nothing hangs
+            below the line, and the copyright row stays clean.
 
-            Desktop keeps the earlier placement, in the white to the right of
-            the connect column and above the divider: the band under the
-            divider there is only ~48px tall, which would shrink the drawing
-            to a stamp. Its height is 131px rather than the old 160px because
-            the asset's empty top band is now cropped off: same drawing, same
-            size on screen, same place, minus 63px of nothing.
+            Anchoring: the img is a child of this row and `bottom-full` puts
+            its bottom edge on the row's top padding edge, which is the bottom
+            edge of the divider border, so the stems rest on the line itself
+            rather than under it. The asset's empty top band is already
+            cropped away, so the tallest stem is the asset's own top row.
+
+            It is a background layer: `-z-10` on the phone paints it behind
+            every in-flow line of the footer (headings, links, the player) with
+            no z-index needed on the columns; desktop keeps z-0 because nothing
+            there overlaps it.
+
+            The same `bottom-full` applies at 1440, so the desktop base rests
+            on the divider too instead of crossing it by 8px the way the old
+            `lg:bottom-[40px]` did. Height there stays 131px (160 x 286/349),
+            the same on-screen size it has always had; it simply sits 8px
+            higher now that its base is on the line.
+
+            Height on the phone is picked by eye at 390: 210px tall, 220px wide
+            on the 300x286 asset, which fills the connect column's width and
+            lifts the heads just into the row above.
 
             The artwork is a WebP with the paper keyed out (white to alpha), so
             it needs no blend mode and sits on either surface without a box
             behind it. Dark mode recolours the ink rather than dimming it: at
             its real colour the watercolour composites to a luminance of ~22
             against a #121211 field of 18, i.e. it disappears, so it is drawn
-            in paper white instead (see globals.css). It is a background layer:
-            z-0, with the row's own text lifted to z-10 above it. */}
+            in paper white instead, and dimmed on the phone where it runs
+            behind the links (see globals.css). */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/flowers-sway.webp"
           alt=""
           aria-hidden="true"
-          className="flowers-sway pointer-events-none absolute inset-y-0 right-[var(--spacing-page-x)] z-0 h-full w-auto select-none lg:inset-y-auto lg:right-[var(--spacing-page-x-lg)] lg:bottom-[40px] lg:h-[131px]"
+          className="flowers-sway pointer-events-none absolute bottom-full right-[var(--spacing-page-x)] -z-10 h-[210px] w-auto select-none lg:right-[var(--spacing-page-x-lg)] lg:z-0 lg:h-[131px]"
         />
       </div>
       </Reveal>

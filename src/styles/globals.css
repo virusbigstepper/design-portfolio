@@ -2005,6 +2005,17 @@ html[data-theme="dark"] img.flowers-sway {
   filter: brightness(0) invert(1) sepia(0.3) saturate(1.4) opacity(0.92);
 }
 
+/* On a phone the drawing stands on the divider and rises behind the connect
+   column, so it runs underneath the links themselves. At full strength the
+   paper-white ink competes with the light type sitting on it: legible, but the
+   row turns into a pattern. Dimmed to a ghost there. Desktop keeps full
+   strength because nothing is layered over it at 1440. */
+@media (max-width: 1023px) {
+  html[data-theme="dark"] img.flowers-sway {
+    filter: brightness(0) invert(1) sepia(0.3) saturate(1.4) opacity(0.55);
+  }
+}
+
 /* Hand-drawn marks — the hero squiggle, the asterisk, the smiley, the arrow.
    All four are dark ink PNGs, so on dark they read as nothing at all.
    Inverted, each keeps its exact shape and stroke weight and reads as the
