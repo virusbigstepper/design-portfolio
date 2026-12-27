@@ -75,10 +75,14 @@ html[data-theme="dark"] .dk{--bg:#121211;--ink:#efece5;--mut:#8d968f;--line:rgba
 .cv-status i{width:4px;height:4px;border-radius:50%;background:var(--acc);display:inline-block}
 .cv-b{margin:9px 0 0;font-family:var(--font-serif);font-weight:400;letter-spacing:-.02em;line-height:1.12;
   font-size:clamp(24px,3.2vw,42px);color:var(--ink)}
-/* the selection box hugs its own words only: the left margin holds the box and
-   its handles clear of the word before it, with the same air the box has on
-   its right side, instead of the left edge cutting into "designing" */
-.cv-sel{position:relative;display:inline-block;padding:0 2px;margin-left:.62em;margin-right:4px;
+/* the selection box hugs its own words only. The gap before it is the
+   sentence's own word space plus a 6px margin: the margin is only there to
+   keep the box's handles, which are fixed 5px squares overhanging the border
+   by 8.5px, off the word before it. It used to be .62em on top of the word
+   space, which at the headline's size added another 26px and left the sentence
+   reading as two pieces. Fixed px, not em, because the handles it is clearing
+   are fixed px. */
+.cv-sel{position:relative;display:inline-block;padding:0 2px;margin-left:6px;margin-right:4px;
   line-height:1.06}
 .cv-sel::after{content:"";position:absolute;inset:-6px 1px -6px -6px;border:1px solid var(--acc);border-radius:1px}
 .hnd{position:absolute;width:5px;height:5px;background:var(--bg);border:1px solid var(--acc);z-index:2}
@@ -284,9 +288,9 @@ html[data-theme="dark"] .dk .cv-c mark{background:#ffd2e6;color:#1b1a17}
   .cv-b{font-size:clamp(18px,5.4vw,23px);margin-top:7px}
   .cv-c{font-size:clamp(11px,3.2vw,13px);margin-top:6px}
   .hnd{width:5px;height:5px}
-  /* smaller type, same fixed-pixel box inset: the box needs a touch more air
-     on the left at this size so its handles clear the word before it */
-  .cv-sel{margin-left:.62em}
+  /* same 6px: the handles it clears are fixed px, so the margin that clears
+     them does not need to grow with the type */
+  .cv-sel{margin-left:6px}
 }
 
 @media (max-width:760px){

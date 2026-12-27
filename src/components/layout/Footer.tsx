@@ -190,8 +190,8 @@ export function Footer() {
           only, so this row's content clears the fixed VirusMark control
           (bottom-right, ~68px tall hit area) rather than sitting directly
           beneath it at the very end of the page. */}
-      <div className="grid-row-line px-[var(--spacing-page-x)] lg:px-[var(--spacing-page-x-lg)] py-4 pb-20 lg:pb-4">
-        <div className="flex flex-wrap items-center justify-between gap-y-3 gap-x-6">
+      <div className="relative grid-row-line px-[var(--spacing-page-x)] lg:px-[var(--spacing-page-x-lg)] py-4 pb-20 lg:pb-4">
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-y-3 gap-x-6">
           <span className="type-metadata text-[var(--color-text-muted)]">
             © 2026 nilesh ranjan.
           </span>
@@ -207,27 +207,42 @@ export function Footer() {
             </span>
           </div>
         </div>
+
+        {/* MOCK: the watercolour stems from the reference pin. It lives inside
+            the metadata row now, so its top edge is the divider itself and it
+            grows down from that line instead of rising up through the connect
+            column: on a phone the band under the divider is the only place
+            with room, and the heads sit just below the line, clear of behance
+            and the other links.
+
+            It is sized by the band rather than by a fixed height (inset-y-0
+            plus h-full), so it always starts exactly on the line and ends on
+            the footer's edge whatever the row's height turns out to be. Width
+            follows the drawing's own aspect (300x349).
+
+            Desktop keeps the earlier placement, in the white to the right of
+            the connect column and above the divider: the band under the
+            divider there is only ~48px tall, which would shrink the drawing
+            to a stamp. Its height is 131px rather than the old 160px because
+            the asset's empty top band is now cropped off: same drawing, same
+            size on screen, same place, minus 63px of nothing.
+
+            The artwork is a WebP with the paper keyed out (white to alpha), so
+            it needs no blend mode and sits on either surface without a box
+            behind it. Dark mode recolours the ink rather than dimming it: at
+            its real colour the watercolour composites to a luminance of ~22
+            against a #121211 field of 18, i.e. it disappears, so it is drawn
+            in paper white instead (see globals.css). It is a background layer:
+            z-0, with the row's own text lifted to z-10 above it. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/flowers-sway.webp"
+          alt=""
+          aria-hidden="true"
+          className="flowers-sway pointer-events-none absolute inset-y-0 right-[var(--spacing-page-x)] z-0 h-full w-auto select-none lg:inset-y-auto lg:right-[var(--spacing-page-x-lg)] lg:bottom-[40px] lg:h-[131px]"
+        />
       </div>
       </Reveal>
-
-      {/* MOCK: the watercolour stems from the reference pin. Absolutely placed
-          in the footer's own bottom-right corner, in the white to the right of
-          the connect links and above the metadata row, so the footer keeps its
-          height and the columns do not move. Its background is the page's own
-          white and multiply drops it, so the grid lines keep running behind it
-          instead of stopping at a box. Native size is 300x349: it is always
-          shown smaller than that. It is a background layer, not a block: it sits at
-          z-0 with the footer's own content at z-10 above it, so the links and
-          the metadata line read over it and the footer keeps its height at both
-          widths. On a phone the heads fall in the white between the connect
-          links and the metadata line, and only the thin stems cross text. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/images/flowers-sway.gif"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute right-[var(--spacing-page-x)] bottom-[4px] z-0 h-[160px] w-auto select-none mix-blend-multiply lg:right-[var(--spacing-page-x-lg)] lg:bottom-[40px] lg:h-[160px]"
-      />
     </footer>
   );
 }

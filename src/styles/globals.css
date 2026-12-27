@@ -1995,6 +1995,16 @@ html[data-theme="dark"] .virus-mark {
   filter: invert(1) brightness(1.04);
 }
 
+/* Footer watercolour (mock). The asset is a WebP with the paper keyed out, so
+   it needs no blend mode on either surface. On dark its own colour composites
+   to a luminance of ~22 against a #121211 field of 18 — invisible — so the ink
+   is recoloured to paper white at the drawing's real alpha, which keeps every
+   stroke and its soft edge and reads at ~79 median luminance against 18. The
+   sepia warms it so it still reads as the same drawing rather than a new one. */
+html[data-theme="dark"] img.flowers-sway {
+  filter: brightness(0) invert(1) sepia(0.3) saturate(1.4) opacity(0.92);
+}
+
 /* Hand-drawn marks — the hero squiggle, the asterisk, the smiley, the arrow.
    All four are dark ink PNGs, so on dark they read as nothing at all.
    Inverted, each keeps its exact shape and stroke weight and reads as the
